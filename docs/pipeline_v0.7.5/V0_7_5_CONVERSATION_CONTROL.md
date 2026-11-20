@@ -4,7 +4,7 @@ Chrome showed ordinary ChatGPT with the Chat tab selected, a blank standalone co
 
 ## Observed initial cohort
 
-10 distinct original conversations have one verified submission. The evidence confirms one user and one assistant turn for 7 completed captures. The same prompt and raw image hashes are recorded for every submission. Both trial arms remain unassigned. See the [handoff](V0_7_5_HANDOFF.md) for the current capture and submission gate.
+10 distinct original conversations have one verified submission. The evidence confirms one user and one assistant turn for 7 completed captures. The same prompt and raw image hashes are recorded for every submission. The six matched pairs and treatment assignment are frozen.
 
 ## Project context observed before assignment
 
@@ -18,3 +18,11 @@ interpreting any revision comparison. Record the effective context of each revis
 with its conversation ID and message counts.
 
 [Observed original IDs and project links](../../experiments/pipeline_v0.7.5/run_001/audit/INITIAL_CONVERSATION_PROJECT_OBSERVATION.json)
+
+Before any revision, the ten project-listed conversations were returned to the registered
+standalone context. Their original IDs and initial two-turn transcripts were verified.
+Standalone links for all twelve conversations were visible. The interval of project
+membership is a protocol deviation. Prior access to project context and backend context
+retention remain unverified.
+
+[Restoration and identity evidence](../../experiments/pipeline_v0.7.5/run_001/audit/REVISION_CONVERSATION_CONTEXT.json)
