@@ -1,6 +1,6 @@
 # P3 initial development results
 
-10/12 initial ordinary ChatGPT submissions are recorded. 7/12 initial sources have verified receipts. ANSYS accepted 21/21 recorded development slots.
+12/12 initial ordinary ChatGPT submissions are recorded. 10/12 initial sources have verified receipts. ANSYS accepted 30/30 recorded development slots.
 
 H1 evaluation uses seeds 6100–6102 and target 1640 MPa. The stiffness band runs from 1607.2 to 1672.8 MPa. Each trial is one conversation. Its three outputs are nested development samples.
 
@@ -13,11 +13,11 @@ H1 evaluation uses seeds 6100–6102 and target 1640 MPa. The stiffness band run
 | V075_T05 | CAPTURE_VERIFIED | 100% | 3 | 1664.27 | 1.62% | 2 |
 | V075_T06 | CAPTURE_VERIFIED | 100% | 3 | 1662.12 | 1.35% | 2 |
 | V075_T07 | CAPTURE_VERIFIED | 100% | 3 | 1664.01 | 1.46% | 2 |
-| V075_T08 | SUBMITTED | — | — | — | — | — |
-| V075_T09 | SUBMITTED | — | — | — | — | — |
-| V075_T10 | SUBMITTED | — | — | — | — | — |
-| V075_T11 | UNSUBMITTED | — | — | — | — | — |
-| V075_T12 | UNSUBMITTED | — | — | — | — | — |
+| V075_T08 | CAPTURE_VERIFIED | 100% | 3 | 1657.53 | 1.07% | 3 |
+| V075_T09 | CAPTURE_VERIFIED | 100% | 3 | 1647.01 | 0.67% | 3 |
+| V075_T10 | CAPTURE_VERIFIED | 100% | 3 | 1628.90 | 0.68% | 3 |
+| V075_T11 | SUBMITTED | — | — | — | — | — |
+| V075_T12 | SUBMITTED | — | — | — | — | — |
 
 The mean errors above use accepted development solves. These values inform matching once all 12 development evaluations are recorded. Treatment assignment and revision effects require their own evidence.
 

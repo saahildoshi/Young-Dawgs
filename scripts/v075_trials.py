@@ -234,6 +234,11 @@ def freeze():
         *sorted((RUN / 'protocol').glob('*.json')),
         *(REPO / 'scripts' / name for name in ('v075_trials.py', 'v075_design.py', 'v075_analysis.py',
             'v075_packets.py', 'v074_mechanics.py', 'v071_mechanics.py'))]
+    context_records = sorted((RUN / 'audit').glob('*CONVERSATION*CONTEXT*.json'))
+    project_observation = RUN / 'audit/INITIAL_CONVERSATION_PROJECT_OBSERVATION.json'
+    if project_observation.is_file():
+        context_records.append(project_observation)
+    files.extend(context_records)
     assignment = read(ASSIGNMENT)
     identities = set()
     receipts = []

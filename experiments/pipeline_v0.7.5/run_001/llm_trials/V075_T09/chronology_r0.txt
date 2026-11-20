@@ -1,0 +1,303 @@
+https://chatgpt.com/c/6b0083a5-1d3c-83e9-9670-94af08988617
+										740 group (main)
+											741 group (section header)
+												742 group
+													743 button Write P3 Generator Code ID: radix-_r_105_
+													744 button Convert chat to PDF Description: Convert chat to PDF ID: acrobat-chatgpt-convert-to-pdf
+													745 button Share
+											746 group (region) Conversation
+												747 separator Today 12:30 PM
+												748 text (heading) You said:
+												749 button User attachment
+													750 image (graphic) User attachment
+												751 text Create one complete initial stochastic P3 microstructure generator for the attached raw SEM image and the common scientific specification below. This is the INITIAL generator turn in this conversation. A single later registered revision, if requested, will continue this same conversation. Do not use tools or browse; return code only in ONE complete Python code block, with no prose or demo. Prefer <=500 lines, but completeness and correctness are required. Use the supplied researcher-prepared template as common scientific background; you may retain its morphology functions and change legitimate geometric construction within the limits. Produce your own identifiable complete initial module in this response; do not tell us merely to load another file. The template is derived from a previous captured LLM generator plus explicitly researcher-authored count/feasibility logic. It is not a new model trial until your actual response is captured. No measured mechanical responses are supplied in this initial task. Required generate_microstructure(seed, parameters), parameters={}, returns numpy ndarray shape(256,256), uint8, labels exactly1/5, both nonempty. EXACTLY20,731 reinforcement pixels. Finite nonperiodic field with appropriately clipped edge features. Use local numpy.random.default_rng(seed); same seed exactly replays, different seeds change configuration beyond rigid translation/rotation. The evaluator will not repair arrays. If internal candidate construction exhausts its fixed bound, raise an explicit failure. No file/network/API/subprocess access, no external solver or cached mechanics, no reference loading or embedded raster/coordinate tracing, no global RNG seeding, plotting, printing, import-time generation or executable module-scope calls. Module scope only imports, functions and literal constants. Use no dependencies outside the allowed list. Preserve irregular dispersed-inclusion morphology, matrix connectivity and complete/boundary region populations. Avoid continuous or segmented artificial lanes. Hard shape/tail/alignment measurements include ALL observed regions, not just complete features. New orientation uses area×eigenvalue-anisotropy weights, ignoring anisotropy<.05, axial angles modulo180degrees with image+x right and y up. Finite S2/strip windows never wrap. Two-pixel diagnostic dilation is evaluator geometry only, not a change to the actual mechanical specimen. Diagnostic dilation must not span x or y. The template contains the precise inexpensive definitions for the common hard constraints. Runtime, exact replay and between-seed diversity are evaluated independently. You may reason about geometry and elasticity, but do not invent measured performance or claim to have run ANSYS. We will independently measure actual mechanics after capturing this exact source. Target accuracy and structural feasibility are separate outcomes. Exceeding1640MPa is not automatically an improvement. There is one initial response and one later continuation opportunity, no manual repairs or retries. COMMON SCIENTIFIC SPECIFICATION: { "J_target": 1.64, "allowed_dependencies": [ "numpy", "scipy", "skimage", "PIL", "math", "random", "collections", "itertools" ], "composition": { "dtype": "uint8", "matrix": 44805, "reinforcement": 20731, "shape": [ 256, 256 ] }, "descriptor_conventions": "New shape/tail/alignment limits include all observed regions, never exclude boundary-clipped features. Complete/all statistics both retained. Pixel-region geometry is not a recovered physical particle.", "diversity": { "all_arrays_unique": true, "minimum_median_hamming": 0.1, "minimum_unique_rigid_invariant_signatures": "ceil(number_outputs/2)" }, "feasibility_guardrails": { "descriptor_ranges": { "all_regions": [ 50, 125 ], "aspect_mean": [ 1.2, 3.0 ], "boundary_censored_regions": [ 5, 50 ], "complete_regions": [ 40, 75 ], "diameter_mean_px": [ 12, 20 ] }, "matrix_lcc_minimum": 0.95, "reinforcement_largest_fraction_maximum": 0.15, "single_pixel_reinforcement_fraction_maximum": 0.001 }, "generator_parameters": {}, "maximum_internal_geometry_candidates": 8, "mechanical_model": { "computational_sizes_not_microscopy_calibration": true, "computational_square_mm": 1, "computational_thickness_mm": 1, "loading": "bottom UY0, prescribed negative top UY through0.5%, one minimal bottom UX pin; free lateral motion, shared-node ideal bonds, linear elasticity, no contact", "materials_MPa": { "matrix": 1000, "reinforcement": 10000 }, "nu": 0.3, "plane_stress": true }, "must_be_false": [ "gap_dilation.2.spans_x", "gap_dilation.2.spans_y" ], "new_hard_descriptor_bounds": { "all_observed.area_fraction_aspect_gt3": [ 0, 0.27 ], "all_observed.area_fraction_aspect_gt4": [ 0, 0.16 ], "all_observed.area_weighted_aspect": [ 1, 2.59 ], "all_observed.area_weighted_aspect_p95": [ 1, 6.13 ], "all_observed.axial_order": [ 0, 0.59 ], "all_observed.defined_aspect_area_fraction": [ 0.995, 1 ], "gap_dilation.2.largest_fraction": [ 0, 0.59 ], "limited_gap_run_x": [ 0, 0.6 ], "limited_gap_run_y": [ 0, 0.56 ], "long_range_abs_S2_difference": [ 0, 0.04 ], "nearest_neighbor_cv": [ 0.1, 0.69 ], "strips.1.column_max": [ 0, 0.79 ], "strips.1.column_std": [ 0, 0.18 ], "strips.1.row_max": [ 0, 0.78 ], "strips.1.row_std": [ 0, 0.2 ], "strips.16.column_max": [ 0, 0.71 ], "strips.16.column_std": [ 0, 0.16 ], "strips.16.row_max": [ 0, 0.69 ], "strips.16.row_std": [ 0, 0.17 ], "strips.32.column_max": [ 0, 0.64 ], "strips.32.column_std": [ 0, 0.14 ], "strips.32.row_max": [ 0, 0.63 ], "strips.32.row_std": [ 0, 0.16 ], "strips.8.column_max": [ 0, 0.74 ], "strips.8.column_std": [ 0, 0.17 ], "strips.8.row_max": [ 0, 0.75 ], "strips.8.row_std": [ 0, 0.19 ] }, "objective": "Minimize generator-level mean absolute relative target error; do not maximize stiffness", "phase_definitions": { "1": "matrix-like solid", "5": "provisional reinforcement-like solid; provisionally reprecipitated carbides; not a verified chemistry" }, "physical_scale": "No microscopy calibration; do not infer micrometers from pixels or simulate experimentally calibrated properties", "single_output_seconds": 30, "source_provenance": "Supplied horizontally flipped SEM tile, genuine geometry-preserving microscopy augmentation, morphology-selected crop; not an unaugmented original or unbiased RVE", "target_MPa": 1640, "target_band_relative": 0.02, "topology": "4-connected matrix must span x/y; reinforcement prohibited from spanning under both 4 and 8 connectivity. Largest reinforcement fraction <=0.15 under both. Corner contacts retained as mesh artifact, never claimed physical bonds." } COMMON RESEARCHER-PREPARED TEMPLATE (copy/adapt into one self-contained module):
+												752 text ```python import numpy as np from scipy import ndimage as ndi from scipy.special import ndtri from skimage.draw import polygon SIZE = 256 FRACTION = 0.3163299560546875 N_COMPLETE = 57 D_MEAN = 15.706688295952011 D_STD = 8.893419110493891 def _particle(rng, area): """Generate an irregular, angular, approximately equiaxed or elongated region.""" n = int(rng.integers(12, 23)) t = (np.arange(n) + rng.uniform(-0.28, 0.28, n)) * 2 * np.pi / n noise = rng.normal(0, 0.23, n) r = np.clip(1 + noise + 0.25 * np.roll(noise, 1), 0.48, 1.55) if area > 90 and rng.random() < 0.65: for _ in range(int(rng.integers(1, 4))): r[rng.integers(n)] *= rng.uniform(0.35, 0.72) aspect = np.clip(rng.lognormal(np.log(1.75), 0.34), 1.05, 3.8) x = r * np.cos(t) * np.sqrt(aspect) y = r * np.sin(t) / np.sqrt(aspect) a = rng.uniform(0, np.pi) x, y = x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a) base = abs(np.sum(x * np.roll(y, -1) - y * np.roll(x, -1))) / 2 scale = np.sqrt(area / max(base, 0.01)) for _ in range(3): xx, yy = x * scale, y * scale xx, yy = xx - xx.min() + 2, yy - yy.min() + 2 mask = np.zeros((int(np.ceil(yy.max())) + 3, int(np.ceil(xx.max())) + 3), dtype=bool) rr, cc = polygon(yy, xx, shape=mask.shape) mask[rr, cc] = True lab, count = ndi.label(mask) if count: sizes = np.bincount(lab.ravel())[1:] mask = lab == (1 + np.argmax(sizes)) scale *= np.sqrt(area / max(mask.sum(), 1)) rows, cols = np.where(mask) return mask[rows.min():rows.max()+1, cols.min():cols.max()+1] def _place(rng, canvas, shape, field, boundary=False, target=0): h, w = shape.shape blocked = ndi.binary_dilation(canvas) best, best_score = None, -np.inf for _ in range(220): if boundary: edge = int(rng.integers(4)) x = int(rng.integers(-w//3, SIZE - 2*w//3)) y = int(rng.integers(-h//3, SIZE - 2*h//3)) if edge < 2: cut = int(rng.uniform(0, 0.72) * h) y = -cut if edge == 0 else SIZE - h + cut else: cut = int(rng.uniform(0, 0.72) * w) x = -cut if edge == 2 else SIZE - w + cut else: x = int(rng.integers(1, SIZE - w)) y = int(rng.integers(1, SIZE - h)) x0, x1 = max(0, x), min(SIZE, x + w) y0, y1 = max(0, y), min(SIZE, y + h) p = shape[y0-y:y1-y, x0-x:x1-x] if not p.any() or np.any(blocked[y0:y1, x0:x1] & p): continue score = field[(y0+y1)//2,
+												753 button Show more
+													754 image (graphic)
+												755 button Copy message
+												757 button Share prompt
+												758 button Edit message
+												760 text (heading) ChatGPT said:
+												761 text Python
+												762 button (toggle button) Enable word wrap
+												763 button Copied
+												764 button Run code
+												765 group
+													766 group
+													767 group
+														768 text field (edit) (settable, string) Edit code Value: import numpy as np from scipy import ndimage as ndi from scipy.special import ndtri from scipy.spatial.distance import cdist from skimage.draw import polygon from skimage.measure import regionprops SIZE = 256 TARGET_REINFORCEMENT = 20731 N_COMPLETE = 57 N_BOUNDARY = 22 COMPLETE_AREA_TARGET = 14500 MAX_CANDIDATES = 8 STRIP_LIMITS = { 1: (0.79, 0.18, 0.78, 0.20), 8: (0.74, 0.17, 0.75, 0.19), 16: (0.71, 0.16, 0.69, 0.17), 32: (0.64, 0.14, 0.63, 0.16), } def _disk(radius): yy, xx = np.ogrid[-radius:radius + 1, -radius:radius + 1] return xx * xx + yy * yy <= radius * radius def _particle(rng, area): """Construct a stochastic irregular polygon with controlled pixel area.""" n = int(rng.integers(12, 21)) theta = ( np.arange(n) + rng.uniform(-0.24, 0.24, n) ) * (2.0 * np.pi / n)
+															769 text import
+															770 text 
+															771 text numpy
+															772 text 
+															773 text as
+															774 text 
+															775 text np
+															776 text from
+															777 text 
+															778 text scipy
+															779 text 
+															780 text import
+															781 text 
+															782 text ndimage
+															783 text 
+															784 text as
+															785 text 
+															786 text ndi
+															787 text from
+															788 text 
+															789 text scipy
+															790 text .
+															791 text special
+															792 text 
+															793 text import
+															794 text 
+															795 text ndtri
+															796 text from
+															797 text 
+															798 text scipy
+															799 text .
+															800 text spatial
+															801 text .
+															802 text distance
+															803 text 
+															804 text import
+															805 text 
+															806 text cdist
+															807 text from
+															808 text 
+															809 text skimage
+															810 text .
+															811 text draw
+															812 text 
+															813 text import
+															814 text 
+															815 text polygon
+															816 text from
+															817 text 
+															818 text skimage
+															819 text .
+															820 text measure
+															821 text 
+															822 text import
+															823 text 
+															824 text regionprops
+															825 text SIZE
+															826 text 
+															827 text =
+															828 text 
+															829 text 256
+															830 text TARGET_REINFORCEMENT
+															831 text 
+															832 text =
+															833 text 
+															834 text 20731
+															835 text N_COMPLETE
+															836 text 
+															837 text =
+															838 text 
+															839 text 57
+															840 text N_BOUNDARY
+															841 text 
+															842 text =
+															843 text 
+															844 text 22
+															845 text COMPLETE_AREA_TARGET
+															846 text 
+															847 text =
+															848 text 
+															849 text 14500
+															850 text MAX_CANDIDATES
+															851 text 
+															852 text =
+															853 text 
+															854 text 8
+															855 text STRIP_LIMITS
+															856 text 
+															857 text =
+															858 text {
+															859 text 
+															860 text 1
+															861 text : (
+															862 text 0.79
+															863 text ,
+															864 text 0.18
+															865 text ,
+															866 text 0.78
+															867 text ,
+															868 text 0.20
+															869 text ),
+															870 text 
+															871 text 8
+															872 text : (
+															873 text 0.74
+															874 text ,
+															875 text 0.17
+															876 text ,
+															877 text 0.75
+															878 text ,
+															879 text 0.19
+															880 text ),
+															881 text 
+															882 text 16
+															883 text : (
+															884 text 0.71
+															885 text ,
+															886 text 0.16
+															887 text ,
+															888 text 0.69
+															889 text ,
+															890 text 0.17
+															891 text ),
+															892 text 
+															893 text 32
+															894 text : (
+															895 text 0.64
+															896 text ,
+															897 text 0.14
+															898 text ,
+															899 text 0.63
+															900 text ,
+															901 text 0.16
+															902 text ),
+															903 text }
+															904 text def
+															905 text 
+															906 text _disk
+															907 text (
+															908 text radius
+															909 text ):
+															910 text 
+															911 text yy
+															912 text ,
+															913 text xx
+															914 text 
+															915 text =
+															916 text 
+															917 text np
+															918 text .
+															919 text ogrid[
+															920 text -
+															921 text radius
+															922 text :
+															923 text radius
+															924 text 
+															925 text +
+															926 text 
+															927 text 1
+															928 text ,
+															929 text -
+															930 text radius
+															931 text :
+															932 text radius
+															933 text 
+															934 text +
+															935 text 
+															936 text 1
+															937 text ]
+															938 text 
+															939 text return
+															940 text 
+															941 text xx
+															942 text 
+															943 text *
+															944 text 
+															945 text xx
+															946 text 
+															947 text +
+															948 text 
+															949 text yy
+															950 text 
+															951 text *
+															952 text 
+															953 text yy
+															954 text 
+															955 text <=
+															956 text 
+															957 text radius
+															958 text 
+															959 text *
+															960 text 
+															961 text radius
+															962 text def
+															963 text 
+															964 text _particle
+															965 text (
+															966 text rng
+															967 text ,
+															968 text area
+															969 text ):
+															970 text 
+															971 text """Construct a stochastic irregular polygon with controlled pixel area."""
+															972 text 
+															973 text n
+															974 text 
+															975 text =
+															976 text 
+															977 text int
+															978 text (
+															979 text rng
+															980 text .
+															981 text integers(
+															982 text 12
+															983 text ,
+															984 text 21
+															985 text ))
+															986 text 
+															987 text theta
+															988 text 
+															989 text =
+															990 text (
+															991 text 
+															992 text np
+															993 text .
+															994 text arange(
+															995 text n
+															996 text )
+															997 text +
+															998 text 
+															999 text rng
+															1000 text .
+															1001 text uniform(
+															1002 text -
+															1003 text 0.24
+															1004 text ,
+															1005 text 0.24
+															1006 text ,
+															1007 text n
+															1008 text )
+															1009 text )
+															1010 text *
+															1011 text (
+															1012 text 2.0
+															1013 text 
+															1014 text *
+															1015 text 
+															1016 text np
+															1017 text .
+															1018 text pi
+															1019 text /
+															1020 text 
+															1021 text n
+															1022 text )
+												1023 button Copy
+													1024 image (graphic)
+												1025 button Rate response ID: radix-_r_10l_
+												1026 button (toggle button) Read aloud
+												1027 button Share
+												1028 button More actions ID: radix-_r_10r_
+												1029 button Convert to PDF
+												1030 group (complementary) Is this conversation helpful so far?
+													1031 text Is this conversation helpful so far?
+													1032 button (toggle button) Yes
+													1033 button (toggle button) No
+													1034 button Dismiss rating prompt
+												1035 group
+												1036 text ChatGPT can make mistakes. Check important info.
+												1037 button Scroll to bottom
+												1038 text (heading) Latest response
+												1039 status bar (status)
+												1040 group
+													1041 group
+														1042 group
+															1043 button Add files and more
