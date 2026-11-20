@@ -26,3 +26,5 @@ membership is a protocol deviation. Prior access to project context and backend 
 retention remain unverified.
 
 [Restoration and identity evidence](../../experiments/pipeline_v0.7.5/run_001/audit/REVISION_CONVERSATION_CONTEXT.json)
+
+The composer imported the long revision text as an attachment. The same transport applies to both arms. One user message carries the exact frozen UTF-8 text file and an identical instruction to follow it. Each attachment is verified against its frozen SHA-256 before upload. Backend attachment representation is unknown.
