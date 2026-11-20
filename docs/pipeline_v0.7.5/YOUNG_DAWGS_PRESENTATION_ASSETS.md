@@ -15,6 +15,8 @@
 - [Historical stiffness increases](../../experiments/pipeline_v0.7.2/run_001/figures/HELDOUT_STIFFNESS.png)
 - [Historical morphology drift](../../experiments/pipeline_v0.7.2/run_001/figures/REFERENCE_AND_GENERATED_GEOMETRY.png)
 - [v0.7.4 initial and revised target errors](../../experiments/pipeline_v0.7.4/run_001/figures/P3_PAIRED_SCRIPT_TARGET_ERRORS.png)
+- [v0.7.5 P3 development stiffness and native curves](../../experiments/pipeline_v0.7.5/run_001/figures/P3_DEVELOPMENT_NATIVE.png)
+- [v0.7.5 P3 microscopy and development outputs](../../experiments/pipeline_v0.7.5/run_001/figures/P3_DEVELOPMENT_STRUCTURE.png)
 - [P3 print-ready relief](../../presentation_assets/v0.7.4/P3_REFERENCE_PRINT_READY.stl)
 - [Framed porous through-hole model](../../presentation_assets/v0.7.4/POROUS_METAMATERIAL_PRINT_READY.stl)
 - [Side-by-side STL preview](../../presentation_assets/v0.7.4/P3_VS_POROUS_PRESENTATION_MODELS.png)
