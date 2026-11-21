@@ -119,14 +119,21 @@ def final_figures(script_rows, pairs, meshes):
     panels = []
     fig, axes = plt.subplots(1, 2, figsize=(9, 5), sharey=True, layout='constrained')
     for arm, ax in zip(('IF', 'NF'), axes):
+        endpoints = []
         for row in script_rows:
             if row['arm'] != arm:
                 continue
             values = [row[version]['loss'] * 100 for version in ('initial', 'revised')]
             ax.plot([0, 1], values, 'o-', alpha=.72, color=COLORS[arm], linewidth=1.25)
-            ax.annotate(row['trial_id'][-3:], (1, values[1]), xytext=(5, 0),
-                        textcoords='offset points', fontsize=8)
-        ax.set(title=arm, xticks=[0, 1], xticklabels=['Initial', 'Revision'], xlim=(-.2, 1.27))
+            endpoints.append((values[1], row['trial_id'][-3:]))
+        label_height = -.55
+        for value, label in sorted(endpoints):
+            label_height = max(value, label_height + .44)
+            ax.annotate(label, (1, value), xytext=(1.13, label_height), va='center',
+                        fontsize=8, color=COLORS[arm],
+                        arrowprops={'arrowstyle': '-', 'color': COLORS[arm], 'linewidth': .55})
+        ax.set(title={'IF': 'Informative feedback', 'NF': 'Control'}[arm], xticks=[0, 1],
+               xticklabels=['Initial', 'Revision'], xlim=(-.2, 1.34))
         ax.grid(axis='y', alpha=.23)
     axes[0].set_ylabel('Mean six-attempt loss (%)')
     fig.suptitle('P3 held-out target loss by conversation')
@@ -137,14 +144,15 @@ def final_figures(script_rows, pairs, meshes):
     fig, ax = plt.subplots(figsize=(8.5, 4.6), layout='constrained')
     for i, row in enumerate(pairs):
         values = [row[f'{arm}_improvement'] * 100 for arm in ('IF', 'NF')]
-        ax.plot(values, [i, i], '-', color='#8c8c8c', alpha=.75, zorder=1)
-        for arm, value in zip(('IF', 'NF'), values):
-            ax.scatter(value, i, color=COLORS[arm], zorder=2, label=arm if i == 0 else None)
+        positions = [i - .08, i + .08]
+        ax.plot(values, positions, '-', color='#8c8c8c', alpha=.75, zorder=1)
+        for arm, value, position in zip(('IF', 'NF'), values, positions):
+            ax.scatter(value, position, color=COLORS[arm], zorder=2, label=arm if i == 0 else None)
     ax.axvline(0, linestyle='--', color='#606060', linewidth=1)
     ax.set(yticks=range(len(pairs)), yticklabels=[r['pair_id'] for r in pairs],
            xlabel='Initial loss minus revised loss (percentage points)',
            title='Within-conversation improvement by randomized pair')
-    ax.legend()
+    ax.legend(loc='upper right')
     ax.invert_yaxis()
     panels.append(figures / 'P3_MATCHED_PAIR_IMPROVEMENT.png')
     fig.savefig(panels[-1], dpi=175)
@@ -163,6 +171,7 @@ def final_figures(script_rows, pairs, meshes):
                        alpha=.75, s=27, label=('Initial', 'Revision')[r])
         ax.set(xlabel='H1 apparent modulus (MPa)', ylabel='H2 apparent modulus (MPa)',
                title='Same-specimen H1 and H2 numerical sensitivity')
+        ax.set_aspect('equal', adjustable='box')
         ax.legend()
         panels.append(figures / 'P3_HELDOUT_H1_H2.png')
         fig.savefig(panels[-1], dpi=175)
@@ -279,8 +288,10 @@ are incompletely observed, and these finite models provide no physical-material 
          'Yes' if r['same_direction'] else 'No'] for r in deltas],
        f"""# Mesh confirmation
 
-The same three registered seeds were eligible for H2 in every script version. {len(supported)} of
-72 refinement slots had accepted measurements on both meshes. Median and maximum relative modulus
+H2 used the same three fixed seed slots for every script version and required eligible geometry.
+H1 used one element per pixel and H2 used four, preserving the categorical interfaces and phase
+areas. {len(supported)} of 72 refinement slots had accepted measurements on both meshes.
+Median and maximum relative modulus
 shifts were {pct(median(shifts) if shifts else None)}% and {pct(max(shifts, default=None))}%.
 Target-hit status changed for {changes} of the specimens with both results. The all-attempt
 improvement direction matched for {direction_count} of 12 conversations on the fixed subset.
@@ -290,8 +301,8 @@ The paired feedback contrast was {pct(mesh_effect['H1'])} pp on H1 and {pct(mesh
 change was {pct(abs(mesh_effect['H2'] - mesh_effect['H1']))} pp. Two levels characterize the
 observed numerical sensitivity for the fixed subset. An asymptotic convergence rate remains unknown.
 
-[Specimen-level mesh table]({ARTIFACT}/script_level_analysis/MESH_CONFIRMATION.csv)
-""" + (f' · [Mesh plot]({ARTIFACT}/figures/{panels[2].name})' if len(panels) > 2 else ''))
+[Specimen-level mesh table]({ARTIFACT}/script_level_analysis/MESH_CONFIRMATION.csv)""" +
+       (f' · [Mesh plot]({ARTIFACT}/figures/{panels[2].name})' if len(panels) > 2 else ''))
     scenarios = [(f'{float(k):.0%} failure penalty', v) for k, v in sensitivity['penalty'].items()]
     scenarios += [('Accepted-only uncapped', sensitivity['uncapped_accepted_only']),
                   ('Strict registered turns', sensitivity['strict_counts'])]
@@ -308,7 +319,9 @@ observed numerical sensitivity for the fixed subset. An asymptotic convergence r
        """# Sensitivity of the feedback contrast
 
 The primary estimate includes all randomized conversations and all six attempted seeds per script.
-Each sensitivity estimate applies its stated penalty, eligibility condition or mesh subset.
+The 5%, 10% and 20% conventions use the same value for the accepted-error cap and for failed attempts.
+The accepted-only matched estimate requires a measured result for both script versions of both
+members of a pair. The two incomplete pairs therefore contribute only to the all-attempt analysis.
 """,
        f"""Leave-one-conversation-out contrasts {'include both positive and nonpositive estimates' if len(signs) > 1 else 'remain on the same side of zero'}.
 Accepted-only analyses condition on successful native evaluation. The fixed H1/H2 comparison
