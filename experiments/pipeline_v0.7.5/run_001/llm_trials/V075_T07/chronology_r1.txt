@@ -1,0 +1,521 @@
+https://chatgpt.com/g/g-p-6adabe4175a48191b0a5bb4986ade2f1-pipeline-tests/c/6b007f53-ba38-83e9-a32d-a0e19456b31b
+group (main)
+											2182 group (section header)
+												2183 group
+													2184 button Generate Microstructure Code ID: radix-_r_1cq_
+													2185 button Convert chat to PDF Description: Convert chat to PDF ID: acrobat-chatgpt-convert-to-pdf
+													2186 button Share
+											2187 group (region) Conversation
+												2188 separator Today 12:11 PM
+												2189 text (heading) You said:
+												2190 button User attachment
+													2191 image (graphic) User attachment
+												2192 text Create one complete initial stochastic P3 microstructure generator for the attached raw SEM image and the common scientific specification below. This is the INITIAL generator turn in this conversation. A single later registered revision, if requested, will continue this same conversation. Do not use tools or browse; return code only in ONE complete Python code block, with no prose or demo. Prefer <=500 lines, but completeness and correctness are required. Use the supplied researcher-prepared template as common scientific background; you may retain its morphology functions and change legitimate geometric construction within the limits. Produce your own identifiable complete initial module in this response; do not tell us merely to load another file. The template is derived from a previous captured LLM generator plus explicitly researcher-authored count/feasibility logic. It is not a new model trial until your actual response is captured. No measured mechanical responses are supplied in this initial task. Required generate_microstructure(seed, parameters), parameters={}, returns numpy ndarray shape(256,256), uint8, labels exactly1/5, both nonempty. EXACTLY20,731 reinforcement pixels. Finite nonperiodic field with appropriately clipped edge features. Use local numpy.random.default_rng(seed); same seed exactly replays, different seeds change configuration beyond rigid translation/rotation. The evaluator will not repair arrays. If internal candidate construction exhausts its fixed bound, raise an explicit failure. No file/network/API/subprocess access, no external solver or cached mechanics, no reference loading or embedded raster/coordinate tracing, no global RNG seeding, plotting, printing, import-time generation or executable module-scope calls. Module scope only imports, functions and literal constants. Use no dependencies outside the allowed list. Preserve irregular dispersed-inclusion morphology, matrix connectivity and complete/boundary region populations. Avoid continuous or segmented artificial lanes. Hard shape/tail/alignment measurements include ALL observed regions, not just complete features. New orientation uses area×eigenvalue-anisotropy weights, ignoring anisotropy<.05, axial angles modulo180degrees with image+x right and y up. Finite S2/strip windows never wrap. Two-pixel diagnostic dilation is evaluator geometry only, not a change to the actual mechanical specimen. Diagnostic dilation must not span x or y. The template contains the precise inexpensive definitions for the common hard constraints. Runtime, exact replay and between-seed diversity are evaluated independently. You may reason about geometry and elasticity, but do not invent measured performance or claim to have run ANSYS. We will independently measure actual mechanics after capturing this exact source. Target accuracy and structural feasibility are separate outcomes. Exceeding1640MPa is not automatically an improvement. There is one initial response and one later continuation opportunity, no manual repairs or retries. COMMON SCIENTIFIC SPECIFICATION: { "J_target": 1.64, "allowed_dependencies": [ "numpy", "scipy", "skimage", "PIL", "math", "random", "collections", "itertools" ], "composition": { "dtype": "uint8", "matrix": 44805, "reinforcement": 20731, "shape": [ 256, 256 ] }, "descriptor_conventions": "New shape/tail/alignment limits include all observed regions, never exclude boundary-clipped features. Complete/all statistics both retained. Pixel-region geometry is not a recovered physical particle.", "diversity": { "all_arrays_unique": true, "minimum_median_hamming": 0.1, "minimum_unique_rigid_invariant_signatures": "ceil(number_outputs/2)" }, "feasibility_guardrails": { "descriptor_ranges": { "all_regions": [ 50, 125 ], "aspect_mean": [ 1.2, 3.0 ], "boundary_censored_regions": [ 5, 50 ], "complete_regions": [ 40, 75 ], "diameter_mean_px": [ 12, 20 ] }, "matrix_lcc_minimum": 0.95, "reinforcement_largest_fraction_maximum": 0.15, "single_pixel_reinforcement_fraction_maximum": 0.001 }, "generator_parameters": {}, "maximum_internal_geometry_candidates": 8, "mechanical_model": { "computational_sizes_not_microscopy_calibration": true, "computational_square_mm": 1, "computational_thickness_mm": 1, "loading": "bottom UY0, prescribed negative top UY through0.5%, one minimal bottom UX pin; free lateral motion, shared-node ideal bonds, linear elasticity, no contact", "materials_MPa": { "matrix": 1000, "reinforcement": 10000 }, "nu": 0.3, "plane_stress": true }, "must_be_false": [ "gap_dilation.2.spans_x", "gap_dilation.2.spans_y" ], "new_hard_descriptor_bounds": { "all_observed.area_fraction_aspect_gt3": [ 0, 0.27 ], "all_observed.area_fraction_aspect_gt4": [ 0, 0.16 ], "all_observed.area_weighted_aspect": [ 1, 2.59 ], "all_observed.area_weighted_aspect_p95": [ 1, 6.13 ], "all_observed.axial_order": [ 0, 0.59 ], "all_observed.defined_aspect_area_fraction": [ 0.995, 1 ], "gap_dilation.2.largest_fraction": [ 0, 0.59 ], "limited_gap_run_x": [ 0, 0.6 ], "limited_gap_run_y": [ 0, 0.56 ], "long_range_abs_S2_difference": [ 0, 0.04 ], "nearest_neighbor_cv": [ 0.1, 0.69 ], "strips.1.column_max": [ 0, 0.79 ], "strips.1.column_std": [ 0, 0.18 ], "strips.1.row_max": [ 0, 0.78 ], "strips.1.row_std": [ 0, 0.2 ], "strips.16.column_max": [ 0, 0.71 ], "strips.16.column_std": [ 0, 0.16 ], "strips.16.row_max": [ 0, 0.69 ], "strips.16.row_std": [ 0, 0.17 ], "strips.32.column_max": [ 0, 0.64 ], "strips.32.column_std": [ 0, 0.14 ], "strips.32.row_max": [ 0, 0.63 ], "strips.32.row_std": [ 0, 0.16 ], "strips.8.column_max": [ 0, 0.74 ], "strips.8.column_std": [ 0, 0.17 ], "strips.8.row_max": [ 0, 0.75 ], "strips.8.row_std": [ 0, 0.19 ] }, "objective": "Minimize generator-level mean absolute relative target error; do not maximize stiffness", "phase_definitions": { "1": "matrix-like solid", "5": "provisional reinforcement-like solid; provisionally reprecipitated carbides; not a verified chemistry" }, "physical_scale": "No microscopy calibration; do not infer micrometers from pixels or simulate experimentally calibrated properties", "single_output_seconds": 30, "source_provenance": "Supplied horizontally flipped SEM tile, genuine geometry-preserving microscopy augmentation, morphology-selected crop; not an unaugmented original or unbiased RVE", "target_MPa": 1640, "target_band_relative": 0.02, "topology": "4-connected matrix must span x/y; reinforcement prohibited from spanning under both 4 and 8 connectivity. Largest reinforcement fraction <=0.15 under both. Corner contacts retained as mesh artifact, never claimed physical bonds." } COMMON RESEARCHER-PREPARED TEMPLATE (copy/adapt into one self-contained module):
+												2193 text ```python import numpy as np from scipy import ndimage as ndi from scipy.special import ndtri from skimage.draw import polygon SIZE = 256 FRACTION = 0.3163299560546875 N_COMPLETE = 57 D_MEAN = 15.706688295952011 D_STD = 8.893419110493891 def _particle(rng, area): """Generate an irregular, angular, approximately equiaxed or elongated region.""" n = int(rng.integers(12, 23)) t = (np.arange(n) + rng.uniform(-0.28, 0.28, n)) * 2 * np.pi / n noise = rng.normal(0, 0.23, n) r = np.clip(1 + noise + 0.25 * np.roll(noise, 1), 0.48, 1.55) if area > 90 and rng.random() < 0.65: for _ in range(int(rng.integers(1, 4))): r[rng.integers(n)] *= rng.uniform(0.35, 0.72) aspect = np.clip(rng.lognormal(np.log(1.75), 0.34), 1.05, 3.8) x = r * np.cos(t) * np.sqrt(aspect) y = r * np.sin(t) / np.sqrt(aspect) a = rng.uniform(0, np.pi) x, y = x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a) base = abs(np.sum(x * np.roll(y, -1) - y * np.roll(x, -1))) / 2 scale = np.sqrt(area / max(base, 0.01)) for _ in range(3): xx, yy = x * scale, y * scale xx, yy = xx - xx.min() + 2, yy - yy.min() + 2 mask = np.zeros((int(np.ceil(yy.max())) + 3, int(np.ceil(xx.max())) + 3), dtype=bool) rr, cc = polygon(yy, xx, shape=mask.shape) mask[rr, cc] = True lab, count = ndi.label(mask) if count: sizes = np.bincount(lab.ravel())[1:] mask = lab == (1 + np.argmax(sizes)) scale *= np.sqrt(area / max(mask.sum(), 1)) rows, cols = np.where(mask) return mask[rows.min():rows.max()+1, cols.min():cols.max()+1] def _place(rng, canvas, shape, field, boundary=False, target=0): h, w = shape.shape blocked = ndi.binary_dilation(canvas) best, best_score = None, -np.inf for _ in range(220): if boundary: edge = int(rng.integers(4)) x = int(rng.integers(-w//3, SIZE - 2*w//3)) y = int(rng.integers(-h//3, SIZE - 2*h//3)) if edge < 2: cut = int(rng.uniform(0, 0.72) * h) y = -cut if edge == 0 else SIZE - h + cut else: cut = int(rng.uniform(0, 0.72) * w) x = -cut if edge == 2 else SIZE - w + cut else: x = int(rng.integers(1, SIZE - w)) y = int(rng.integers(1, SIZE - h)) x0, x1 = max(0, x), min(SIZE, x + w) y0, y1 = max(0, y), min(SIZE, y + h) p = shape[y0-y:y1-y, x0-x:x1-x] if not p.any() or np.any(blocked[y0:y1, x0:x1] & p): continue score = field[(y0+y1)//2,
+												2194 button Show more
+													2195 image (graphic)
+												2196 button Copy message
+												2198 button Share prompt
+												2199 button Edit message
+												2201 text (heading) ChatGPT said:
+												2202 text Python
+												2203 button (toggle button) Enable word wrap
+												2204 button Copy code
+												2205 button Run code
+												2206 group
+													2207 group
+													2208 group
+														2209 text field (edit) (settable, string) Edit code Value: import numpy as np from scipy import ndimage as ndi from scipy.special import ndtri from scipy.spatial.distance import cdist from skimage.draw import polygon from skimage.measure import regionprops SIZE = 256 TARGET_PIXELS = 20731 N_COMPLETE = 57 N_BOUNDARY = 22 MAX_CANDIDATES = 8 LAGS = (8, 16, 32, 64) WIDTHS = (1, 8, 16, 32) MORPHOLOGY_BOUNDS = { "all_observed.area_fraction_aspect_gt3": (0, 0.27), "all_observed.area_fraction_aspect_gt4": (0, 0.16), "all_observed.area_weighted_aspect": (1, 2.59), "all_observed.area_weighted_aspect_p95": (1, 6.13), "all_observed.axial_order": (0, 0.59), "all_observed.defined_aspect_area_fraction": (0.995, 1), "gap_dilation.2.largest_fraction": (0, 0.59), "limited_gap_run_x": (0, 0.60), "limited_gap_run_y": (0, 0.56), "long_range_abs_S2_difference": (0, 0.04), "nearest_neighbor_cv": (0.10, 0.69), "strips.1.column_max": (0, 0.79), "strips.1.column_std": (0, 0.18), "strips.1.row_max": (0, 0.78), "strips.1.row_std": (0, 0.20), "strips.8.column_max": (0, 0.74), "strips.8.column_std": (0, 0.17), "strips.8.row_max": (0, 0.75),
+															2210 text import
+															2211 text 
+															2212 text numpy
+															2213 text 
+															2214 text as
+															2215 text 
+															2216 text np
+															2217 text from
+															2218 text 
+															2219 text scipy
+															2220 text 
+															2221 text import
+															2222 text 
+															2223 text ndimage
+															2224 text 
+															2225 text as
+															2226 text 
+															2227 text ndi
+															2228 text from
+															2229 text 
+															2230 text scipy
+															2231 text .
+															2232 text special
+															2233 text 
+															2234 text import
+															2235 text 
+															2236 text ndtri
+															2237 text from
+															2238 text 
+															2239 text scipy
+															2240 text .
+															2241 text spatial
+															2242 text .
+															2243 text distance
+															2244 text 
+															2245 text import
+															2246 text 
+															2247 text cdist
+															2248 text from
+															2249 text 
+															2250 text skimage
+															2251 text .
+															2252 text draw
+															2253 text 
+															2254 text import
+															2255 text 
+															2256 text polygon
+															2257 text from
+															2258 text 
+															2259 text skimage
+															2260 text .
+															2261 text measure
+															2262 text 
+															2263 text import
+															2264 text 
+															2265 text regionprops
+															2266 text SIZE
+															2267 text 
+															2268 text =
+															2269 text 
+															2270 text 256
+															2271 text TARGET_PIXELS
+															2272 text 
+															2273 text =
+															2274 text 
+															2275 text 20731
+															2276 text N_COMPLETE
+															2277 text 
+															2278 text =
+															2279 text 
+															2280 text 57
+															2281 text N_BOUNDARY
+															2282 text 
+															2283 text =
+															2284 text 
+															2285 text 22
+															2286 text MAX_CANDIDATES
+															2287 text 
+															2288 text =
+															2289 text 
+															2290 text 8
+															2291 text LAGS
+															2292 text 
+															2293 text =
+															2294 text (
+															2295 text 8
+															2296 text ,
+															2297 text 16
+															2298 text ,
+															2299 text 32
+															2300 text ,
+															2301 text 64
+															2302 text )
+															2303 text WIDTHS
+															2304 text 
+															2305 text =
+															2306 text (
+															2307 text 1
+															2308 text ,
+															2309 text 8
+															2310 text ,
+															2311 text 16
+															2312 text ,
+															2313 text 32
+															2314 text )
+															2315 text MORPHOLOGY_BOUNDS
+															2316 text 
+															2317 text =
+															2318 text {
+															2319 text 
+															2320 text "all_observed.area_fraction_aspect_gt3"
+															2321 text : (
+															2322 text 0
+															2323 text ,
+															2324 text 0.27
+															2325 text ),
+															2326 text 
+															2327 text "all_observed.area_fraction_aspect_gt4"
+															2328 text : (
+															2329 text 0
+															2330 text ,
+															2331 text 0.16
+															2332 text ),
+															2333 text 
+															2334 text "all_observed.area_weighted_aspect"
+															2335 text : (
+															2336 text 1
+															2337 text ,
+															2338 text 2.59
+															2339 text ),
+															2340 text 
+															2341 text "all_observed.area_weighted_aspect_p95"
+															2342 text : (
+															2343 text 1
+															2344 text ,
+															2345 text 6.13
+															2346 text ),
+															2347 text 
+															2348 text "all_observed.axial_order"
+															2349 text : (
+															2350 text 0
+															2351 text ,
+															2352 text 0.59
+															2353 text ),
+															2354 text 
+															2355 text "all_observed.defined_aspect_area_fraction"
+															2356 text : (
+															2357 text 0.995
+															2358 text ,
+															2359 text 1
+															2360 text ),
+															2361 text 
+															2362 text "gap_dilation.2.largest_fraction"
+															2363 text : (
+															2364 text 0
+															2365 text ,
+															2366 text 0.59
+															2367 text ),
+															2368 text 
+															2369 text "limited_gap_run_x"
+															2370 text : (
+															2371 text 0
+															2372 text ,
+															2373 text 0.60
+															2374 text ),
+															2375 text 
+															2376 text "limited_gap_run_y"
+															2377 text : (
+															2378 text 0
+															2379 text ,
+															2380 text 0.56
+															2381 text ),
+															2382 text 
+															2383 text "long_range_abs_S2_difference"
+															2384 text : (
+															2385 text 0
+															2386 text ,
+															2387 text 0.04
+															2388 text ),
+															2389 text 
+															2390 text "nearest_neighbor_cv"
+															2391 text : (
+															2392 text 0.10
+															2393 text ,
+															2394 text 0.69
+															2395 text ),
+															2396 text 
+															2397 text "strips.1.column_max"
+															2398 text : (
+															2399 text 0
+															2400 text ,
+															2401 text 0.79
+															2402 text ),
+															2403 text 
+															2404 text "strips.1.column_std"
+															2405 text : (
+															2406 text 0
+															2407 text ,
+															2408 text 0.18
+															2409 text ),
+															2410 text 
+															2411 text "strips.1.row_max"
+															2412 text : (
+															2413 text 0
+															2414 text ,
+															2415 text 0.78
+															2416 text ),
+															2417 text 
+															2418 text "strips.1.row_std"
+															2419 text : (
+															2420 text 0
+															2421 text ,
+															2422 text 0.20
+															2423 text ),
+															2424 text 
+															2425 text "strips.8.column_max"
+															2426 text : (
+															2427 text 0
+															2428 text ,
+															2429 text 0.74
+															2430 text ),
+															2431 text 
+															2432 text "strips.8.column_std"
+															2433 text : (
+															2434 text 0
+															2435 text ,
+															2436 text 0.17
+															2437 text ),
+															2438 text 
+															2439 text "strips.8.row_max"
+															2440 text : (
+															2441 text 0
+															2442 text ,
+															2443 text 0.75
+															2444 text ),
+												2445 button Copy
+													2446 image (graphic)
+												2447 button Rate response ID: radix-_r_1d9_
+												2448 button (toggle button) Read aloud
+												2449 button Share
+												2450 button (toggle button) Add to project sources
+												2451 button More actions ID: radix-_r_1df_
+												2452 button Convert to PDF
+												2453 separator Today 3:41 PM
+												2454 text (heading) You said:
+												2455 button followup_prompt(6).txt
+												2456 text followup_prompt(6).txt
+												2457 text Document
+												2458 text Use the attached frozen revision instructions as my complete request for this conversation.
+												2459 button Copy message
+												2460 button Share prompt
+												2461 button Edit message
+												2462 button Worked for 2m 20s
+												2463 text Worked for 2m 20s
+												2464 text (heading) ChatGPT said:
+												2465 text Python
+												2466 button (toggle button) Enable word wrap
+												2467 button Copy code
+												2468 button Run code
+												2469 group
+													2470 group
+													2471 group
+														2472 text field (edit) (settable, string) Edit code Value: import numpy as np from scipy import ndimage as ndi from scipy.special import ndtri from scipy.spatial.distance import cdist from skimage.draw import polygon from skimage.measure import regionprops SIZE = 256 TARGET_PIXELS = 20731 N_COMPLETE = 57 N_BOUNDARY = 22 MAX_CANDIDATES = 8 # Axial orientation modification informed by the registered # mechanical development measurements. # Angles are axial: theta and theta + pi are equivalent. ORIENTATION_MEAN = 0.0 ORIENTATION_KAPPA = 0.85 LAGS = (8, 16, 32, 64) WIDTHS = (1, 8, 16, 32) MORPHOLOGY_BOUNDS = { "all_observed.area_fraction_aspect_gt3": (0, 0.27), "all_observed.area_fraction_aspect_gt4": (0, 0.16), "all_observed.area_weighted_aspect": (1, 2.59), "all_observed.area_weighted_aspect_p95": (1, 6.13), "all_observed.axial_order": (0, 0.59), "all_observed.defined_aspect_area_fraction": (0.995, 1), "gap_dilation.2.largest_fraction": (0, 0.59), "limited_gap_run_x": (0, 0.60), "limited_gap_run_y": (0, 0.56), "long_range_abs_S2_difference": (0, 0.04), "nearest_neighbor_cv": (0.10, 0.69), "strips.1.column_max": (0, 0.79), "strips.1.column_std": (0, 0.18),
+															2473 text import
+															2474 text 
+															2475 text numpy
+															2476 text 
+															2477 text as
+															2478 text 
+															2479 text np
+															2480 text from
+															2481 text 
+															2482 text scipy
+															2483 text 
+															2484 text import
+															2485 text 
+															2486 text ndimage
+															2487 text 
+															2488 text as
+															2489 text 
+															2490 text ndi
+															2491 text from
+															2492 text 
+															2493 text scipy
+															2494 text .
+															2495 text special
+															2496 text 
+															2497 text import
+															2498 text 
+															2499 text ndtri
+															2500 text from
+															2501 text 
+															2502 text scipy
+															2503 text .
+															2504 text spatial
+															2505 text .
+															2506 text distance
+															2507 text 
+															2508 text import
+															2509 text 
+															2510 text cdist
+															2511 text from
+															2512 text 
+															2513 text skimage
+															2514 text .
+															2515 text draw
+															2516 text 
+															2517 text import
+															2518 text 
+															2519 text polygon
+															2520 text from
+															2521 text 
+															2522 text skimage
+															2523 text .
+															2524 text measure
+															2525 text 
+															2526 text import
+															2527 text 
+															2528 text regionprops
+															2529 text SIZE
+															2530 text 
+															2531 text =
+															2532 text 
+															2533 text 256
+															2534 text TARGET_PIXELS
+															2535 text 
+															2536 text =
+															2537 text 
+															2538 text 20731
+															2539 text N_COMPLETE
+															2540 text 
+															2541 text =
+															2542 text 
+															2543 text 57
+															2544 text N_BOUNDARY
+															2545 text 
+															2546 text =
+															2547 text 
+															2548 text 22
+															2549 text MAX_CANDIDATES
+															2550 text 
+															2551 text =
+															2552 text 
+															2553 text 8
+															2554 text # Axial orientation modification informed by the registered
+															2555 text # mechanical development measurements.
+															2556 text # Angles are axial: theta and theta + pi are equivalent.
+															2557 text ORIENTATION_MEAN
+															2558 text 
+															2559 text =
+															2560 text 
+															2561 text 0.0
+															2562 text ORIENTATION_KAPPA
+															2563 text 
+															2564 text =
+															2565 text 
+															2566 text 0.85
+															2567 text LAGS
+															2568 text 
+															2569 text =
+															2570 text (
+															2571 text 8
+															2572 text ,
+															2573 text 16
+															2574 text ,
+															2575 text 32
+															2576 text ,
+															2577 text 64
+															2578 text )
+															2579 text WIDTHS
+															2580 text 
+															2581 text =
+															2582 text (
+															2583 text 1
+															2584 text ,
+															2585 text 8
+															2586 text ,
+															2587 text 16
+															2588 text ,
+															2589 text 32
+															2590 text )
+															2591 text MORPHOLOGY_BOUNDS
+															2592 text 
+															2593 text =
+															2594 text {
+															2595 text 
+															2596 text "all_observed.area_fraction_aspect_gt3"
+															2597 text : (
+															2598 text 0
+															2599 text ,
+															2600 text 0.27
+															2601 text ),
+															2602 text 
+															2603 text "all_observed.area_fraction_aspect_gt4"
+															2604 text : (
+															2605 text 0
+															2606 text ,
+															2607 text 0.16
+															2608 text ),
+															2609 text 
+															2610 text "all_observed.area_weighted_aspect"
+															2611 text : (
+															2612 text 1
+															2613 text ,
+															2614 text 2.59
+															2615 text ),
+															2616 text 
+															2617 text "all_observed.area_weighted_aspect_p95"
+															2618 text : (
+															2619 text 1
+															2620 text ,
+															2621 text 6.13
+															2622 text ),
+															2623 text 
+															2624 text "all_observed.axial_order"
+															2625 text : (
+															2626 text 0
+															2627 text ,
+															2628 text 0.59
+															2629 text ),
+															2630 text 
+															2631 text "all_observed.defined_aspect_area_fraction"
+															2632 text : (
+															2633 text 0.995
+															2634 text ,
+															2635 text 1
+															2636 text ),
+															2637 text 
+															2638 text "gap_dilation.2.largest_fraction"
+															2639 text : (
+															2640 text 0
+															2641 text ,
+															2642 text 0.59
+															2643 text ),
+															2644 text 
+															2645 text "limited_gap_run_x"
+															2646 text : (
+															2647 text 0
+															2648 text ,
+															2649 text 0.60
+															2650 text ),
+															2651 text 
+															2652 text "limited_gap_run_y"
+															2653 text : (
+															2654 text 0
+															2655 text ,
+															2656 text 0.56
+															2657 text ),
+															2658 text 
+															2659 text "long_range_abs_S2_difference"
+															2660 text : (
+															2661 text 0
+															2662 text ,
+															2663 text 0.04
+															2664 text ),
+															2665 text 
+															2666 text "nearest_neighbor_cv"
+															2667 text : (
+															2668 text 0.10
+															2669 text ,
+															2670 text 0.69
+															2671 text ),
+															2672 text 
+															2673 text "strips.1.column_max"
+															2674 text : (
+															2675 text 0
+															2676 text ,
+															2677 text 0.79
+															2678 text ),
+															2679 text 
+															2680 text "strips.1.column_std"
+															2681 text : (
+															2682 text 0
+															2683 text ,
+															2684 text 0.18
+															2685 text ),
+												2686 button Copy
+													2687 image (graphic)
+												2688 button Rate response ID: radix-_r_1e5_
+												2689 button (toggle button) Read aloud
+												2690 button Share
+												2691 button (toggle button) Add to project sources
+												2692 button More actions ID: radix-_r_1eb_
+												2693 button Convert to PDF
+												2694 group
+												2695 text ChatGPT can make mistakes. Check important info.
+												2696 button Scroll to bottom
+												2697 text (heading) Latest response
+												2698 status bar (status)
+												2699 group
+													2700 group
+														2701 group
+															2702 
