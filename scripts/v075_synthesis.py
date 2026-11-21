@@ -23,7 +23,7 @@ def timeline(path):
         ('v0.7.2', 'Stiffness objective', 'Large numerical gains\nwith aligned lanes'),
         ('v0.7.3', 'Morphology limits', 'Shape and spatial checks\nfor lane formation'),
         ('v0.7.4', 'Target matching', 'Eight same-chat pairs\nand F1 mechanics'),
-        ('v0.7.5', 'Replication', 'Twelve planned chats with\npretreatment matching'),
+        ('v0.7.5', 'Replication', 'Twelve same-chat trials\nwith pretreatment matching'),
     ]
     fig, ax = plt.subplots(figsize=(15, 3.8), facecolor='#f6f6f2')
     ax.set_facecolor('#f6f6f2')
@@ -60,6 +60,27 @@ def synthesis():
     f1 = read(V074 / 'f1/MESH_SENSITIVITY.json')['cases']
     p3 = [read(V071 / 'mechanical_response' / f'{name}_H1_attempt001.json')['effective_modulus_MPa']
           for name in ('M2_reference', 'M4_B02')]
+    measured_path = RUN / 'summary/MEASURED_RESULTS.json'
+    measured = read(measured_path) if measured_path.is_file() else None
+    replication = ('**v0.7.5 replication.** The registered design pairs twelve initial scripts after '
+                   'development measurement and randomizes feedback within each pair. The feedback '
+                   'comparison awaits the registered H1 and H2 results.')
+    if measured:
+        h1, h2 = [measured['mechanics'][key] for key in ('H1', 'H2')]
+        mesh = measured['mesh']
+        pair_range = measured['leave_one_out_matched_range']
+        replication = (
+            f'**v0.7.5 replication.** Twelve authentic conversations supplied all initial and revised '
+            f'generators. Six matched pairs received randomized revisions. Native acceptance was '
+            f'{h1["mechanically_accepted"]}/{h1["slots"]} H1 slots and '
+            f'{h2["mechanically_accepted"]}/{h2["slots"]} H2 slots. The complete-attempt matched '
+            f'IF-minus-NF improvement was {100 * measured["matched_effect"]:+.3f} percentage points. '
+            f'The fixed-subset contrasts were {100 * mesh["H1_subset_effect"]:+.3f} pp on H1 and '
+            f'{100 * mesh["H2_subset_effect"]:+.3f} pp on H2. The full set of leave-one-conversation-out '
+            f'estimates ranged from {100 * pair_range[0]:+.3f} to {100 * pair_range[1]:+.3f} pp. '
+            '[Replicated comparison](V0_7_5_FEEDBACK_EFFECT_ANALYSIS.md) · '
+            '[Sensitivity](V0_7_5_SENSITIVITY_ANALYSIS.md) · '
+            '[Conversation evidence](V0_7_5_CONVERSATION_CONTROL.md).')
     report = [
         '# Young Dawgs research synthesis',
         'The project asks whether an LLM can create stochastic microstructures that resemble a reference, predictably change their simulated response, and benefit from measured feedback. These are separate outcomes with different evidence.',
@@ -72,7 +93,7 @@ def synthesis():
         f"IF began closer to target. Excluding NF_01, which had an additional nonscientific turn, changed the IF-minus-NF improvement contrast to {100 * sensitivity['improvement_advantage_IF_minus_NF']:+.4f} percentage points. The pilot left the feedback-specific advantage unresolved. [v0.7.4 pilot](../pipeline_v0.7.4/V0_7_4_P3_INVERSE_DESIGN_RESULTS.md).",
         f"**Cross-family mechanics.** F1 native reference/generated H1 moduli were {f1[0]['H1_MPa']:.4f}/{f1[1]['H1_MPa']:.4f} MPa and H2 moduli were {f1[0]['H2_MPa']:.4f}/{f1[1]['H2_MPa']:.4f} MPa. Explicit void geometry omits continuum elements and the void-strip control passed. The two mesh levels changed the values by 2.54–3.24%. [F1 benchmark](../pipeline_v0.7.4/V0_7_4_F1_MECHANICAL_RESULTS.md).",
         '**Interpretation.** Reference geometry resemblance, simulated response resemblance, stiffness improvement, target matching and feedback efficacy require different comparisons. Both composite families use illustrative isotropic moduli, ideal bonded interfaces, pixel boundaries and finite-domain plane stress. The microscopy dimensions, constituent response, anisotropic fiber law, RVE qualification and damage behavior remain unverified. Independent trial counts and possible account context and backend variation constrain the inference.',
-        '**v0.7.5 replication.** The registered design pairs twelve initial scripts after development measurement and randomizes feedback within each pair. Matched assignment and the feedback comparison remain pending in this historical synthesis. See the versioned trial evidence and analysis for any later measured outcomes.',
+        replication,
     ]
     (DOC / 'YOUNG_DAWGS_RESEARCH_SYNTHESIS.md').write_text('\n\n'.join(report) + '\n', encoding='utf-8', newline='\n')
     timeline_path = RUN / 'figures/RESEARCH_TIMELINE.png'
@@ -84,6 +105,7 @@ def synthesis():
         ('P3 microscopy and representative generated arrays', MICRO / 'analysis/P3_held_REFERENCE_GENERATED.png'),
         ('F1 prepared C/PEEK image', MICRO / 'references/F1/microscopy_input.png'),
         ('F1 evaluator annotation', MICRO / 'references/F1/evaluation_only_labels.npy'),
+        ('F1 microscopy and representative generated arrays', MICRO / 'analysis/F1_held_REFERENCE_GENERATED.png'),
         ('F1 reference and generated phase maps', V074 / 'f1/figures/F1_REFERENCE_AND_GENERATED_PHASES.png'),
         ('Historical porous Design 009 seed 001 array', EXPERIMENTS / 'pipeline_v0.4.1/resolution_validation/design_009/seed_001/1024/microstructure.npy'),
         ('Historical porous source and printable model', ASSETS / 'POROUS_METAMATERIAL_PREVIEW.png'),
@@ -100,6 +122,14 @@ def synthesis():
         ('P3 printing instructions', ASSETS / 'PRINTING_INSTRUCTIONS.md'),
         ('Porous printing instructions', ASSETS / 'POROUS_METAMATERIAL_PRINTING_INSTRUCTIONS.md'),
     ]
+    assets.extend((title, RUN / 'figures' / name) for title, name in (
+        ('P3 development stiffness and native curves', 'P3_DEVELOPMENT_NATIVE.png'),
+        ('P3 SEM tile and development outputs', 'P3_DEVELOPMENT_STRUCTURE.png'),
+        ('P3 initial and revised geometry on the same fixed seed', 'P3_HELDOUT_FIXED_SEED_GEOMETRY.png'),
+        ('v0.7.5 initial and revised target loss', 'P3_HELDOUT_INITIAL_REVISED_LOSS.png'),
+        ('v0.7.5 improvement within randomized matched pairs', 'P3_MATCHED_PAIR_IMPROVEMENT.png'),
+        ('v0.7.5 paired H1/H2 apparent moduli', 'P3_HELDOUT_H1_H2.png'),
+    ) if (RUN / 'figures' / name).is_file())
     lines, inventory = [], []
     for title, path in assets:
         digest = sha(path)
@@ -111,7 +141,7 @@ def synthesis():
     (DOC / 'YOUNG_DAWGS_PRESENTATION_ASSETS.md').write_text(
         '# Young Dawgs presentation assets\n\n' + '\n'.join(lines) + '\n\n'
         'The recommended P3 relief uses a solid backing and a documented 1383-pixel print-safe simplification. The framed porous model preserves the unedited crop and its 19 original interior through-holes, and encloses 16 clipped edge pockets. The historical full-resolution model contains sub-nozzle features. Both recommended STLs passed geometric checks and actual generic slicing. Physical printer results remain untested. These are enlarged educational geometries derived from 2D fields.\n\n'
-        'For a short presentation, start with how the generators reproduce different kinds of geometry. Show native curves, then the stiff but visibly lane-like revisions that motivated stronger constraints. End with the prescribed target and the question of whether measured feedback improves revisions. The v0.7.5 outcome figures depend on completion of the replicated experiment.\n',
+        'For a short presentation, start with how the generators reproduce different kinds of geometry. Show native curves, then the stiff but visibly lane-like revisions that motivated stronger constraints. Close with the matched target-loss comparison and how the fixed H2 subset changes the interpretation.\n',
         encoding='utf-8', newline='\n')
     write(RUN / 'figures/PRESENTATION_SOURCE_MANIFEST.json', {'checked_utc': now(), 'assets': inventory})
     write(RUN / 'summary/HISTORICAL_COMPARISON.json', {
@@ -120,7 +150,8 @@ def synthesis():
         'v073': {'revision_calls': 0, 'reason': 'Registered baseline separation requirement was unmet',
             'source': 'docs/pipeline_v0.7.3/V0_7_3_HANDOFF.md'},
         'v074': {'analysis': comp, 'without_NF01': sensitivity, 'F1_mesh_cases': f1},
-        'v075_feedback_effect': None})
+        'v075_feedback_effect': {key: measured[key] for key in ('matched_effect', 'arm_summaries', 'mechanics',
+            'mesh', 'leave_one_out_matched_range', 'penalty_effects')} if measured else None})
 
 
 if __name__ == '__main__':
