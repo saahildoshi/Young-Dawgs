@@ -1,16 +1,19 @@
 {
   "metrics": {
     "accepted_development_results": 33,
-    "active_tests_passed": 979,
+    "active_tests_passed": 981,
     "archived_replays_passed": 475,
     "assignment_frozen": true,
     "captured_initial_conversations": 12,
     "captured_revisions": 12,
-    "checkpoint_utc": "2026-11-21T02:53:17.381964+00:00",
+    "checkpoint_utc": "2026-11-21T02:58:09.806234+00:00",
     "development_attempts": 36,
     "development_outputs_in_target_band": 26,
     "existing_stl_checks_passed": 11,
-    "heldout_generation_attempts": 0,
+    "heldout_exact_composition": 126,
+    "heldout_feasible": 126,
+    "heldout_generation_attempts": 144,
+    "heldout_structures_generated": 126,
     "historical_raw_availability": {
       "AUTHENTICATED": 875,
       "UNAVAILABLE": 392
@@ -23,12 +26,11 @@
     "new_native_checks_passed": 33,
     "revision_code_audits_passed": 11,
     "revision_submissions": 12,
-    "status": "ALL_SOURCES_FROZEN",
+    "status": "HELDOUT_ARRAYS_FROZEN",
     "submitted_initial_conversations": 12
   },
   "next_actions": {
     "heldout_execution_pending": [
-      "generation",
       "H1",
       "H2"
     ]
@@ -55,8 +57,8 @@
       "status": "PASS"
     },
     "EXACT_COMPOSITION": {
-      "scope": "Thirty-three generated fields passed the per-output contract and morphology. Eleven development generators passed three-seed diversity. T11 produced no valid fields. Held-out evaluation is pending.",
-      "status": "HOLD"
+      "scope": "126 of 144 held-out attempts produced exact-count arrays.",
+      "status": "MEASURED"
     },
     "FEEDBACK_EFFECT_ROBUSTNESS": {
       "status": "NOT_ESTABLISHED"
@@ -113,8 +115,8 @@
       "status": "NOT_RUN"
     },
     "P3_MORPHOLOGY_ENVELOPE": {
-      "scope": "Thirty-three generated fields passed the per-output contract and morphology. Eleven development generators passed three-seed diversity. T11 produced no valid fields. Held-out evaluation is pending.",
-      "status": "HOLD"
+      "scope": "126 of 144 attempts passed structural eligibility.",
+      "status": "MEASURED"
     },
     "PHYSICAL_MATERIAL_CALIBRATION": {
       "status": "NOT_ESTABLISHED"
@@ -155,8 +157,8 @@
       "status": "PASS"
     },
     "STOCHASTIC_DIVERSITY": {
-      "scope": "Thirty-three generated fields passed the per-output contract and morphology. Eleven development generators passed three-seed diversity. T11 produced no valid fields. Held-out evaluation is pending.",
-      "status": "HOLD"
+      "scope": "21 of 24 generator versions passed the diversity check.",
+      "status": "MEASURED"
     },
     "V075_PROTOCOL_FROZEN": {
       "scope": "Prospectively registered before the first model call.",

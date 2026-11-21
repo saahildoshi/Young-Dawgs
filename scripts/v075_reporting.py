@@ -19,6 +19,10 @@ def pct(value):
     return '—' if value is None else f'{100 * value:.3f}'
 
 
+def number(value):
+    return '—' if value is None else f'{value:.3f}'
+
+
 def md(filename, headings, rows, before, after):
     parts = [before.strip(), '', '| ' + ' | '.join(headings) + ' |',
              '| ' + ' | '.join('---' for _ in headings) + ' |']
@@ -128,6 +132,7 @@ def final_report():
     attempts = read(OUTPUT / 'HELDOUT_ATTEMPTS.json')
     meshes = read(OUTPUT / 'MESH_CONFIRMATION.json')
     deltas = read(OUTPUT / 'H1_H2_IMPROVEMENT.json')
+    diagnostics = read(OUTPUT / 'STRUCTURAL_DIAGNOSTICS.json')
     frozen = read(FROZEN)
     scripts = primary['script_rows']
     paired = primary['matched_pairs']
@@ -142,22 +147,26 @@ def final_report():
     exact = sum(r['exact_composition'] for r in rows)
     feasible = sum(r['structural_feasible'] for r in rows)
     hit = sum(r['target_hit'] is True for r in rows)
-    count_all_valid = sum(row['initial']['feasible'] == 6 for row in scripts)
-    count_revised_valid = sum(row['revised']['feasible'] == 6 for row in scripts)
+    qualified = Counter(r['revision'] for r in diagnostics if r['fully_qualified_generator'])
+    diverse = Counter(r['revision'] for r in diagnostics if r['diversity']['passed'])
+    generation_status = Counter(r['generation_status'] for r in rows)
     md('V0_7_5_HELDOUT_RESULTS.md',
        ['Conversation', 'Arm', 'Initial feasible', 'Initial accepted/hits', 'Initial loss (%)',
-        'Revision feasible', 'Revision accepted/hits', 'Revision loss (%)'],
+        'Revision feasible', 'Revision accepted/hits', 'Revision loss (%)', 'Improvement (pp)'],
        [[r['trial_id'], r['arm'], r['initial']['feasible'],
          f'{r["initial"]["accepted"]}/{r["initial"]["target_hits"]}', pct(r['initial']['loss']),
          r['revised']['feasible'], f'{r["revised"]["accepted"]}/{r["revised"]["target_hits"]}',
-         pct(r['revised']['loss'])] for r in scripts],
+         pct(r['revised']['loss']), pct(r['improvement'])] for r in scripts],
        f"""# Held-out P3 outcomes
 
-All 144 registered H1 attempts were accounted for. {generated} returned usable arrays and
-{exact} had exact composition. The morphology gate accepted {feasible}, and native mechanics
-accepted {accepted}. The six-seed morphology criterion passed for {count_all_valid} initial
-and {count_revised_valid} revised
-generators. There were {hit} accepted target-band hits. H1 mechanical dispositions were
+All 144 registered H1 attempts were accounted for. {generated} returned arrays with the
+registered shape, dtype and labels. {exact} had exact composition. The morphology gate
+accepted {feasible}, and native mechanics accepted {accepted}. Full six-output qualifications
+including diversity were {qualified[0]} initial and {qualified[1]} revised generators.
+The diversity check passed for {diverse[0]} initial and {diverse[1]} revised generators.
+There were {hit} accepted target-band hits. Generation dispositions were
+{', '.join(f'{name} ({n})' for name, n in sorted(generation_status.items()))}.
+H1 mechanical dispositions were
 {', '.join(f'{name} ({n})' for name, n in sorted(states.items()))}.
 """,
        f"""Each script has six registered slots. The loss averages capped absolute target errors
@@ -165,11 +174,34 @@ and registered failures across all six. The target-band comparison uses 1607.2�
 
 [Attempt table]({ARTIFACT}/script_level_analysis/HELDOUT_ATTEMPTS.csv) ·
 [Native curves]({ARTIFACT}/script_level_analysis/NATIVE_CURVES.csv) ·
+[Diversity and timing by generator]({ARTIFACT}/script_level_analysis/STRUCTURAL_DIAGNOSTICS.csv) ·
+[Measured descriptor changes]({ARTIFACT}/script_level_analysis/MORPHOLOGY_CHANGE.csv) ·
 [Initial and revised target loss]({ARTIFACT}/figures/{panels[0].name})
+
+Descriptor means use available generated arrays with defined measurements. Generation times
+cover the first call and include its internal search. Internal candidate counts were unavailable
+from the registered output interface. Source and per-attempt files preserve the observable failures.
 """)
+    modulus_rows = [[r['trial_id'], r['arm'],
+        *[value for version in ('initial', 'revised') for value in (
+            number(r[version]['mean_modulus_MPa']), number(r[version]['sample_SD_MPa']),
+            pct(r[version]['conditional_error']), r[version]['unaccepted'])]] for r in scripts]
+    held_path = DOC / 'V0_7_5_HELDOUT_RESULTS.md'
+    modulus_head = ['Conversation', 'Arm']
+    for version in ('Initial', 'Revised'):
+        modulus_head.extend(f'{version} {label}' for label in (
+            'mean (MPa)', 'SD (MPa)', 'accepted-only error (%)', 'unaccepted'))
+    modulus_lines = ['## Per-generator mechanical results', '',
+        '| ' + ' | '.join(modulus_head) + ' |',
+        '| ' + ' | '.join('---' for _ in modulus_head) + ' |']
+    modulus_lines.extend('| ' + ' | '.join(map(str, row)) + ' |' for row in modulus_rows)
+    with held_path.open('a', encoding='utf-8', newline='\n') as report:
+        report.write('\n' + '\n'.join(modulus_lines) + '\n')
     effect = paired['mean']
     final_loss = {arm: mean(r['revised']['loss'] for r in scripts if r['arm'] == arm)
                   for arm in ('IF', 'NF')}
+    initial_loss = {arm: mean(r['initial']['loss'] for r in scripts if r['arm'] == arm)
+                    for arm in ('IF', 'NF')}
     improves = primary['unweighted_conversations']['means']
     md('V0_7_5_FEEDBACK_EFFECT_ANALYSIS.md',
        ['Pair', 'IF', 'IF improvement (pp)', 'NF', 'NF improvement (pp)', 'IF minus NF (pp)'],
@@ -180,6 +212,7 @@ and registered failures across all six. The target-band comparison uses 1607.2�
 The mean matched IF-minus-NF improvement was {pct(effect)} percentage points. Mean improvement
 was {pct(improves['IF'])} pp for IF and {pct(improves['NF'])} pp for NF. Of six pairs,
 {paired['favor_IF']} favored IF, {paired['favor_NF']} favored NF and {paired['ties']} tied.
+Mean initial loss was {pct(initial_loss['IF'])}% for IF and {pct(initial_loss['NF'])}% for NF.
 Mean final loss was {pct(final_loss['IF'])}% for IF and {pct(final_loss['NF'])}% for NF.
 """,
        f"""The pair-effect median was {pct(paired['median'])} pp and sample SD was
@@ -219,13 +252,15 @@ observed numerical sensitivity for the fixed subset. An asymptotic convergence r
     scenarios += [('Accepted-only uncapped', sensitivity['uncapped_accepted_only']),
                   ('Strict registered turns', sensitivity['strict_counts'])]
     scenarios += [(f'Fixed subset {k}', v) for k, v in sensitivity['fixed_H1_H2_subset'].items()]
-    omit = [(row['excluded_trial'], row['matched_pairs']['mean'])
+    omit = [(row['excluded_trial'], row['matched_pairs']['paired_n'],
+             row['matched_pairs']['mean'], row['unweighted_conversations']['IF_minus_NF'])
             for row in sensitivity['leave_one_conversation_out']]
-    signs = {value > 0 for _, value in omit if value is not None}
+    signs = {value > 0 for _, _, value, _ in omit if value is not None}
     md('V0_7_5_SENSITIVITY_ANALYSIS.md',
-       ['Analysis', 'Complete pairs', 'Matched IF minus NF (pp)'],
-       [[label, data['matched_pairs']['paired_n'], pct(data['matched_pairs']['mean'])]
-        for label, data in scenarios] + [[f'Exclude {trial}', 5, pct(value)] for trial, value in omit],
+       ['Analysis', 'Complete pairs', 'Matched IF minus NF (pp)', 'Unweighted arm contrast (pp)'],
+       [[label, data['matched_pairs']['paired_n'], pct(data['matched_pairs']['mean']),
+         pct(data['unweighted_conversations']['IF_minus_NF'])] for label, data in scenarios]
+       + [[f'Exclude {trial}', n, pct(value), pct(arm_effect)] for trial, n, value, arm_effect in omit],
        """# Sensitivity of the feedback contrast
 
 The primary estimate includes all randomized conversations and all six attempted seeds per script.
@@ -240,10 +275,32 @@ interpreting any average as a feedback-specific effect.
 """)
     revisions = [r for r in frozen['responses'] if r['revision'] == 1]
     assert {r['trial_id'] for r in revisions} == set(TRIALS)
-    csv_table(OUTPUT / 'REVISION_INVENTORY.csv', [{k: r.get(k) for k in (
-        'trial_id', 'arm', 'chat_url', 'conversation_id', 'prompt_sha256', 'response_capture_sha256',
-        'code_sha256', 'observed_user_turns', 'observed_assistant_turns', 'strict_turn_count',
-        'observed_project_context')} for r in revisions])
+    observed_context = read(RUN / 'audit/REVISION_CONTEXT_REOBSERVATION.json')['records']
+    project_ids = {r['id'] for r in observed_context if '/g/' in r.get('sidebar', '')}
+    revision_inventory = []
+    for r in revisions:
+        trial = RUN / 'llm_trials' / r['trial_id']
+        first = read(trial / 'RECEIPT_r0.json')
+        revision_inventory.append({**{k: r[k] for k in ('trial_id', 'arm', 'chat_url',
+            'conversation_id', 'prompt_sha256', 'response_capture_sha256', 'code_sha256',
+            'observed_user_turns', 'observed_assistant_turns', 'strict_turn_count')},
+            'same_conversation_verified': first['conversation_id'] == r['conversation_id'],
+            'project_scoped_at_submission': '/g/' in r['observed_chat_url'],
+            'observed_project_membership_during_run': r['conversation_id'] in project_ids,
+            'source_audit_passed': r['audit']['passed'], 'source_audit_failures': r['audit']['failures']})
+    csv_table(OUTPUT / 'REVISION_INVENTORY.csv', revision_inventory)
+    write(OUTPUT / 'REVISION_INVENTORY.json', revision_inventory)
+    changes = []
+    for row in scripts:
+        initial, revised = row['initial'], row['revised']
+        change = {'trial_id': row['trial_id'], 'arm': row['arm'],
+            'all_attempt_improvement': row['improvement']}
+        for metric in ('conditional_error', 'feasibility_rate', 'target_hit_rate',
+                       'mean_modulus_MPa', 'sample_SD_MPa'):
+            a, b = initial[metric], revised[metric]
+            change[metric + '_revised_minus_initial'] = b - a if a is not None and b is not None else None
+        changes.append(change)
+    csv_table(OUTPUT / 'WITHIN_CONVERSATION_CHANGES.csv', changes)
     sources = ('PRIMARY_ANALYSIS.json', 'SENSITIVITY.json', 'HELDOUT_ATTEMPTS.json',
                'MESH_CONFIRMATION.json', 'H1_H2_IMPROVEMENT.json')
     write(OUTPUT / 'FIGURE_PROVENANCE.json', {'created_utc': now(), 'frozen_sha256': sha(FROZEN),

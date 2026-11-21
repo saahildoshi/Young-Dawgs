@@ -71,3 +71,58 @@ def test_invalid_categorical_array_is_preserved_as_failed_attempt(tmp_path):
     assert np.array_equal(np.load(raw, allow_pickle=False), [1, 7])
     assert result['returned_array']['sha256'] == sha(raw)
     assert not (dest / 'seed_6100.npy').exists()
+
+
+def test_script_aggregation_uses_only_requested_mesh_and_seed_subset():
+    from scripts.v075_analysis import analyses
+    from scripts.v075_protocol import TRIALS
+
+    a, b = TRIALS[:2]
+    assignment = {'arms': {a: 'IF', b: 'NF'}, 'pairs': [{'pair_id': 'P1', 'IF': a, 'NF': b}]}
+    records = []
+    for trial in (a, b):
+        for revision in (0, 1):
+            for level, seed, modulus in ((1, 7100, 1640), (1, 7103, 1700), (2, 7100, 1640)):
+                failed = trial == a and revision == 0 and level == 1 and seed == 7100
+                records.append({'trial_id': trial, 'revision': revision, 'seed': seed,
+                    'mesh_level': level, 'apparent_modulus_MPa': None if failed else modulus,
+                    'structural_feasible': not failed})
+    initial = analyses(assignment, records, .10, 1, seeds=[7100], eligible={a, b})
+    refined = analyses(assignment, records, .10, 2, seeds=[7100], eligible={a, b})
+    assert initial['matched_pairs']['mean'] == pytest.approx(.10)
+    assert refined['matched_pairs']['mean'] == 0
+    assert initial['script_rows'][0]['initial']['conditional_error'] is None
+    assert initial['script_rows'][0]['initial']['unaccepted'] == 1
+    assert initial['script_rows'][0]['revised']['target_hit_rate'] == 1
+
+
+def test_frozen_trials_link_original_chats_packets_and_evaluator_only_seeds():
+    import re
+
+    from scripts.v070_protocol import read, sha
+    from scripts.v075_packets import MEASURED_MARKER
+    from scripts.v075_protocol import RUN, TRIALS
+    from scripts.v075_trials import ASSIGNMENT, verify_freeze
+
+    frozen = verify_freeze()
+    assignment = read(ASSIGNMENT)
+    seeds_file = RUN / 'protocol/EVALUATOR_ONLY_SEEDS.json'
+    seeds = read(seeds_file)
+    assert set(seeds['development']).isdisjoint(seeds['heldout'])
+    assert seeds['H2'] == seeds['heldout'][:3]
+    initial = read(RUN / 'feedback_packets/INITIAL_FROZEN.json')
+    assert initial['evaluator_seed_sha256'] == sha(seeds_file)
+    for trial in TRIALS:
+        old, new = [r for r in frozen['responses'] if r['trial_id'] == trial]
+        assert old['conversation_id'] == new['conversation_id']
+        assert old['raw_image_sha256'] == initial['raw_image_sha256']
+        assert old['strict_turn_count'] and new['strict_turn_count']
+        folder = RUN / 'llm_trials' / trial
+        prompt_path = folder / 'followup_prompt.txt'
+        prompt = prompt_path.read_text(encoding='utf-8')
+        packet = read(folder / 'FOLLOWUP_PACKET_FROZEN.json')
+        measured = assignment['arms'][trial] == 'IF'
+        assert (MEASURED_MARKER in prompt) is measured
+        assert (packet['measured_mechanics'] is not None) is measured
+        assert sha(prompt_path) == packet['prompt_sha256'] == new['prompt_sha256']
+        assert not any(re.search(rf'"seed"\s*:\s*{seed}\b', prompt) for seed in seeds['heldout'])
