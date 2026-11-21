@@ -35,4 +35,6 @@ All 12 follow-up messages were sent in their original conversations under standa
 
 After eight revisions were submitted, all twelve chats reappeared under Pipeline Tests. The first eight replies were preserved through their original IDs. Four replies were recovered after that observation. To match the first eight submissions, the four unsent chats were moved out of the project before their revision messages were sent. The eight completed chats were left in the project. The moves, long attachment transport, and gap between submissions limit claims about hidden context and routing.
 
+The first eight revisions were submitted between 3:23 and 3:49 p.m. Eastern on November 20. The remaining four were submitted between 9:45 and 9:47 p.m. Eastern that day. The later group contained three controls and one informative revision. The visible effort and transport matched across both groups. Backend routing and any effect of the time gap remain unknown.
+
 [Second project observation](../../experiments/pipeline_v0.7.5/run_001/audit/REVISION_CONTEXT_REOBSERVATION.json) · [Frozen conversation and source evidence](../../experiments/pipeline_v0.7.5/run_001/frozen_scripts/ALL_V075_SCRIPTS_AND_CONVERSATIONS_FROZEN.json)

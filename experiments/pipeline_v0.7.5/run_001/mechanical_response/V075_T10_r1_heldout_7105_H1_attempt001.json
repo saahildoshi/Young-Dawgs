@@ -1,0 +1,269 @@
+{
+  "RVE_qualified": false,
+  "R_squared": 1.0,
+  "accepted": true,
+  "analytical_modulus_MPa": null,
+  "analytical_relative_error": null,
+  "checks": {
+    "authenticated_native_inputs_unchanged": true,
+    "complete_finite_fields": true,
+    "exact_native_constraint_inventory": true,
+    "final_boundary_kinematics": true,
+    "five_sets_and_exact_mesh_counts": true,
+    "horizontal_pin_negligible": true,
+    "independent_exports_identical": true,
+    "linear_fit": true,
+    "native_checkpoint_displacements": true,
+    "native_element_connectivity": true,
+    "native_element_ids_and_materials": true,
+    "native_energy_vs_work": true,
+    "native_node_ids_and_coordinates": true,
+    "native_phase_area_inventory": true,
+    "native_plane182_options": true,
+    "native_plane_stress_constitutive_and_engineering_shear": true,
+    "native_volume": true,
+    "positive_energy_stiffness": true,
+    "reaction_balance": true,
+    "reaction_signs": true,
+    "readback_process": true,
+    "source_process": true,
+    "summed_element_energy": true,
+    "volume_mean_axial_stress_vs_boundary_reaction": true
+  },
+  "constraint_inventory": {
+    "expected_constraint_count": 515,
+    "missing": [],
+    "native_constraint_count": 515,
+    "passed": true,
+    "unexpected": []
+  },
+  "curve_columns": [
+    "load_step",
+    "native_time",
+    "top_uy_min",
+    "top_uy_max",
+    "bottom_uy_absmax",
+    "top_rf_y",
+    "bottom_rf_y",
+    "pin_rf_x",
+    "strain_energy",
+    "volume",
+    "nodes",
+    "elements"
+  ],
+  "effective_modulus_MPa": 1658.7545946962398,
+  "engineering_strains": [
+    0.001,
+    0.002,
+    0.003,
+    0.004,
+    0.005
+  ],
+  "execution": {
+    "peak_tree_rss_bytes": 1039888384,
+    "runtime_seconds": 20.671534900029656
+  },
+  "field_columns": [
+    "element",
+    "material",
+    "sxx",
+    "syy",
+    "sxy",
+    "seqv",
+    "exx",
+    "eyy",
+    "engineering_gxy",
+    "szz",
+    "strain_energy",
+    "volume"
+  ],
+  "field_location": "ETABLE average element centroid, no cross-material nodal averaging; percentiles over equal-volume elements",
+  "fit_intercept_MPa": 6.268185400798952e-14,
+  "independent_readback_directory": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v075\\run_001\\V075_T10_r1_heldout_7105_H1_attempt001_read01",
+  "material_properties": {
+    "1": {
+      "E_MPa": 1000.0,
+      "nu": 0.3
+    },
+    "2": {
+      "E_MPa": 10000.0,
+      "nu": 0.3
+    }
+  },
+  "max_energy_relative_error": 2.0204192688303818e-10,
+  "max_pin_force_relative": 1.0658398563666146e-12,
+  "max_reaction_imbalance": 1.9954397843613865e-12,
+  "mesh": {
+    "all_adjacent_edges_share_nodes": true,
+    "area_mm2": 1.0,
+    "boundary_counts": {
+      "bottom": 257,
+      "left": 257,
+      "right": 257,
+      "top": 257
+    },
+    "elements": 65536,
+    "image_row0_at_top": true,
+    "material_area_fractions": {
+      "1": 0.6836700439453125,
+      "2": 0.3163299560546875
+    },
+    "material_elements": {
+      "1": 44805,
+      "2": 20731
+    },
+    "mesh_id": "4c93d8124bdd16dc3d7e6d0db62225712982702fab5698772ec8ba16c3644171",
+    "minimum_element_area_mm2": 1.52587890625e-05,
+    "no_duplicate_nodes": true,
+    "no_removed_pixels": true,
+    "nodes": 66049,
+    "passed": true,
+    "positive_mappings": true,
+    "shared_material_interface_edges": 5968,
+    "whole_domain_connected": true
+  },
+  "mesh_id": "4c93d8124bdd16dc3d7e6d0db62225712982702fab5698772ec8ba16c3644171",
+  "mesh_level": 1,
+  "native_curve": [
+    [
+      1.0,
+      0.001,
+      -0.001,
+      -0.001,
+      0.0,
+      -1.658754594696283,
+      1.658754594699548,
+      1.728808218001525e-12,
+      0.0008293772974921343,
+      1.0,
+      66049.0,
+      65536.0
+    ],
+    [
+      2.0,
+      0.002,
+      -0.002,
+      -0.002,
+      0.0,
+      -3.317509189392566,
+      3.317509189399096,
+      3.45761643600305e-12,
+      0.003317509189968537,
+      1.0,
+      66049.0,
+      65536.0
+    ],
+    [
+      3.0,
+      0.003,
+      -0.003,
+      -0.003,
+      0.0,
+      -4.976263784088734,
+      4.976263784098664,
+      5.303900276875523e-12,
+      0.00746439567462498,
+      1.0,
+      66049.0,
+      65536.0
+    ],
+    [
+      4.0,
+      0.004,
+      -0.004,
+      -0.004,
+      0.0,
+      -6.635018378785133,
+      6.635018378798192,
+      6.9152328720061e-12,
+      0.01327003675987415,
+      1.0,
+      66049.0,
+      65536.0
+    ],
+    [
+      5.0,
+      0.005,
+      -0.005,
+      -0.005,
+      0.0,
+      -8.2937729734812,
+      8.293772973497731,
+      8.684649990798286e-12,
+      0.02073443243326256,
+      1.0,
+      66049.0,
+      65536.0
+    ]
+  ],
+  "native_database_sha256": "7515ca8604da60318f2e8c6cc2c4966f2c20f260682b88822a0210e4ada14de0",
+  "native_fields_sha256": "9efdebb2b983e97a1eceac694e257ec12b00f4b32691508180e872e645dac08d",
+  "native_result_sha256": "6b9c222c87e8ad56793145bca0990826a3c0c5ed9694d33c8eaea143f9bd2184",
+  "nominal_stresses_MPa": [
+    1.658754594696283,
+    3.317509189392566,
+    4.976263784088734,
+    6.635018378785133,
+    8.2937729734812
+  ],
+  "normalized_effective_modulus": 1.6587545946962399,
+  "phase_results": {
+    "1": {
+      "constitutive_relative_error": 6.199147979129186e-08,
+      "elastic_energy_Nmm": 0.01836339984267532,
+      "elastic_energy_fraction": 0.8856475768884039,
+      "elements": 44805,
+      "equivalent_percentiles_MPa": {
+        "max": 19.82067607695348,
+        "p50": 6.832342199947949,
+        "p90": 9.694266389771576,
+        "p95": 10.604206111836357,
+        "p99": 12.880005934290812
+      },
+      "equivalent_percentiles_over_nominal": {
+        "max": 2.3898262154424534,
+        "p50": 0.8237918040189813,
+        "p90": 1.1688608333949293,
+        "p95": 1.278574437200369,
+        "p99": 1.5529730528522778
+      },
+      "mean_axial_strain": -0.006778160410451881,
+      "mean_equivalent_MPa": 6.995083332285156,
+      "mean_sxx_MPa": -0.02484658945876972,
+      "mean_syy_MPa": -6.785614386789773,
+      "volume": 0.6836700439453125,
+      "volume_fraction": 0.6836700439453125
+    },
+    "2": {
+      "constitutive_relative_error": 4.888655679496456e-08,
+      "elastic_energy_Nmm": 0.002371032590587241,
+      "elastic_energy_fraction": 0.11435242311159607,
+      "elements": 20731,
+      "equivalent_percentiles_MPa": {
+        "max": 34.73576782420368,
+        "p50": 11.3755732925468,
+        "p90": 15.72853149977465,
+        "p95": 17.363979083591374,
+        "p99": 21.397208311592554
+      },
+      "equivalent_percentiles_over_nominal": {
+        "max": 4.1881744213724,
+        "p50": 1.371580018999731,
+        "p90": 1.896426578116571,
+        "p95": 2.093616396194057,
+        "p99": 2.5799124692716737
+      },
+      "mean_axial_strain": -0.0011569399858873,
+      "mean_equivalent_MPa": 11.819431227690265,
+      "mean_sxx_MPa": 0.053699843145849795,
+      "mean_syy_MPa": -11.553289905072587,
+      "volume": 0.3163299560546875,
+      "volume_fraction": 0.3163299560546875
+    }
+  },
+  "physical_calibration": false,
+  "relative_fit_max_residual": 1.3279134164265435e-14,
+  "secant_modulus_MPa": 1658.75459469624,
+  "source_directory": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v075\\run_001\\V075_T10_r1_heldout_7105_H1_attempt001",
+  "specimen_id": "V075_T10_r1_heldout_7105"
+}
