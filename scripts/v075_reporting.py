@@ -4,9 +4,12 @@ from collections import Counter
 from statistics import mean, median
 
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+from PIL import Image
 
 from scripts.v070_protocol import read, sha, write
 from scripts.v073_analysis import csv_table
+from scripts.v075_execute import STRUCTURES, verify_structure_freeze
 from scripts.v075_protocol import DOC, REPO, RUN, TRIALS, now
 from scripts.v075_trials import ASSIGNMENT, FROZEN
 
@@ -68,6 +71,47 @@ held-out endpoint.
 [Allocation and random draws]({ARTIFACT}/assignment/MATCHED_ASSIGNMENT_FROZEN.json) ·
 [Pretreatment measurements]({ARTIFACT}/assignment/PRETREATMENT_FROZEN.json)
 """)
+
+
+def structural_figure():
+    frozen = verify_structure_freeze()
+    assignment = read(ASSIGNMENT)['arms']
+    seed = read(RUN / 'protocol/EVALUATOR_ONLY_SEEDS.json')['heldout'][0]
+    fig = plt.figure(figsize=(15, 8.7), layout='constrained', facecolor='white')
+    sources = {STRUCTURES.relative_to(REPO).as_posix(): sha(STRUCTURES)}
+    for tile, trial in zip(fig.subfigures(3, 4).flat, TRIALS):
+        tile.patch.set_facecolor('#f4f6f8')
+        tile.suptitle(f'{trial}  |  {assignment[trial]}', color='#263c56', fontsize=11, weight='bold')
+        for revision, axis in enumerate(tile.subplots(1, 2)):
+            folder = RUN / 'structures' / trial / f'r{revision}/heldout'
+            path = folder / f'seed_{seed}.json'
+            relative = path.relative_to(REPO).as_posix()
+            sources[relative] = frozen['files'][relative]
+            row = read(path)
+            axis.set_title(('Initial', 'Revised')[revision], fontsize=8, color='#425568')
+            axis.set_box_aspect(1)
+            axis.axis('off')
+            if row['status'] == 'GENERATED':
+                png = path.with_suffix('.png')
+                relative = png.relative_to(REPO).as_posix()
+                sources[relative] = frozen['files'][relative]
+                with Image.open(png) as source:
+                    axis.imshow(source.convert('RGB'), interpolation='nearest')
+            else:
+                message = {'CODE_AUDIT_FAILED': 'Source audit\nfailed',
+                    'EXECUTION_ERROR': 'Construction\nfailed'}.get(row['status'], row['status'])
+                axis.text(.5, .5, message, transform=axis.transAxes, va='center', ha='center',
+                          color='#544638', fontsize=9)
+    fig.suptitle(f'P3 held-out geometry  |  Fixed seed {seed} for every generator',
+                 fontsize=17, weight='bold', color='#263c56')
+    fig.legend(handles=[Patch(facecolor='#2d4664', label='Matrix, label 1'),
+                        Patch(facecolor='#ebaa37', label='Provisional reinforcement, label 5')],
+               loc='outside lower center', ncols=2, frameon=False, fontsize=9)
+    output = RUN / 'figures/P3_HELDOUT_FIXED_SEED_GEOMETRY.png'
+    fig.savefig(output, dpi=165)
+    plt.close(fig)
+    write(RUN / 'figures/P3_HELDOUT_GEOMETRY_PROVENANCE.json', {'seed': seed, 'sources': sources,
+          'figure': output.relative_to(REPO).as_posix(), 'figure_sha256': sha(output)})
 
 
 def final_figures(script_rows, pairs, meshes):
@@ -310,8 +354,13 @@ interpreting any average as a feedback-specific effect.
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--assignment-only', action='store_true')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--assignment-only', action='store_true')
+    group.add_argument('--geometry-only', action='store_true')
     args = parser.parse_args()
-    assignment_report()
-    if not args.assignment_only:
+    if args.geometry_only:
+        structural_figure()
+    elif args.assignment_only:
+        assignment_report()
+    else:
         final_report()
