@@ -206,14 +206,100 @@
       "revised_error_advantage_NF_minus_IF": 0.003388328289757629
     }
   },
-  "v075": {
-    "accepted_native_development": 33,
-    "development_target_hits": 26,
-    "initial_submissions": 12,
-    "matched_feedback_effect": null,
-    "source": "experiments/pipeline_v0.7.5/run_001/summary/CHECKPOINT.json",
-    "status": "READY_SAME_CONVERSATION_REVISIONS",
-    "verified_initial_sources": 12
-  },
-  "v075_feedback_effect": null
+  "v075_feedback_effect": {
+    "arm_summaries": {
+      "IF": {
+        "improved": 4,
+        "mean_improvement": -0.006486106072931222,
+        "versions": {
+          "initial": {
+            "accepted": 36,
+            "accepted_only_mean_error": 0.0161272586183917,
+            "accepted_only_scripts": 6,
+            "all_attempt_mean_loss": 0.0161272586183917,
+            "attempted": 36,
+            "feasible": 36,
+            "target_hits": 27
+          },
+          "revised": {
+            "accepted": 30,
+            "accepted_only_mean_error": 0.007136037629587505,
+            "accepted_only_scripts": 5,
+            "all_attempt_mean_loss": 0.022613364691322923,
+            "attempted": 36,
+            "feasible": 30,
+            "target_hits": 29
+          }
+        },
+        "worsened": 2
+      },
+      "NF": {
+        "improved": 1,
+        "mean_improvement": -0.004611649126569429,
+        "versions": {
+          "initial": {
+            "accepted": 30,
+            "accepted_only_mean_error": 0.015112671882395979,
+            "accepted_only_scripts": 5,
+            "all_attempt_mean_loss": 0.02926055990199665,
+            "attempted": 36,
+            "feasible": 30,
+            "target_hits": 21
+          },
+          "revised": {
+            "accepted": 30,
+            "accepted_only_mean_error": 0.020646650834279294,
+            "accepted_only_scripts": 5,
+            "all_attempt_mean_loss": 0.03387220902856608,
+            "attempted": 36,
+            "feasible": 30,
+            "target_hits": 15
+          }
+        },
+        "worsened": 5
+      }
+    },
+    "leave_one_out_matched_range": [
+      -0.007124712542702275,
+      0.008695645816819572
+    ],
+    "matched_effect": -0.001874456946361793,
+    "mechanics": {
+      "H1": {
+        "hit_count": 92,
+        "mechanically_accepted": 126,
+        "slots": 144,
+        "statuses": {
+          "ACCEPTED_NATIVE_RESULT": 126,
+          "NOT_SOLVED_STRUCTURALLY_INFEASIBLE": 18
+        },
+        "structurally_feasible": 126
+      },
+      "H2": {
+        "hit_count": 52,
+        "mechanically_accepted": 63,
+        "slots": 72,
+        "statuses": {
+          "ACCEPTED_NATIVE_RESULT": 63,
+          "NOT_SOLVED_STRUCTURALLY_INFEASIBLE": 9
+        },
+        "structurally_feasible": 63
+      }
+    },
+    "mesh": {
+      "H1_subset_effect": -0.0045540148439020805,
+      "H2_subset_effect": -0.008970057259848134,
+      "above_2_percent": 0,
+      "conversations_same_improvement_direction": 7,
+      "max_relative_shift": 0.0061426724871954915,
+      "median_relative_shift": 0.004842366593608614,
+      "paired_specimen_count": 63,
+      "target_status_changed": 1
+    },
+    "penalty_effects": {
+      "0.05": 0.005686193112280199,
+      "0.1": -0.001874456946361793,
+      "0.2": -0.018541123613028464
+    }
+  }
 }
