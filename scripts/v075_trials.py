@@ -241,19 +241,35 @@ def freeze():
         context_records.append(project_observation)
     files.extend(context_records)
     assignment = read(ASSIGNMENT)
+    transport = read(RUN / 'protocol/REVISION_MESSAGE_TRANSPORT.json')
+    message = transport['user_message_body']
+    message_hash = hashlib.sha256(message.encode('utf-8')).hexdigest()
     identities = set()
     receipts = []
     for trial in TRIALS:
         d = RUN / 'llm_trials' / trial
         old, new = [read(d / f'RECEIPT_r{rev}.json') for rev in (0, 1)]
         assert old['conversation_id'] == new['conversation_id'] and new['arm'] == assignment['arms'][trial]
+        draft = read(d / 'DRAFT_r1.json')
+        assert draft['attachment_prompt_sha256'] == new['prompt_sha256']
+        assert draft['message_body_sha256'] == new['message_body_sha256'] == message_hash
+        assert draft['message_body'] == new['message_body'] == message
         identities.add(old['conversation_id'])
         for rev, record in enumerate((old, new)):
             for name, key in [(f'generator_r{rev}.py', 'code_sha256'), (f'returned_code_r{rev}.txt', 'response_capture_sha256'),
                               (f'chronology_r{rev}.txt', 'chronology_sha256')]:
                 assert sha(d / name) == record[key]
                 files.append(d / name)
-            files += [d / f'RECEIPT_r{rev}.json', d / f'SUBMISSION_r{rev}.json']
+            chronology = (d / f'chronology_r{rev}.txt').read_text(encoding='utf-8')
+            capture_url = chronology.splitlines()[0].strip()
+            if capture_url.startswith('https://'):
+                assert conversation_id(capture_url) == record['conversation_id']
+            assert capture_identity(record, chronology, rev, old['chat_url'])['strict_turn_count'] == record['strict_turn_count']
+            submission_ui = d / ('revision_submission_ui.txt' if rev else 'initial_submission_ui.txt')
+            if rev:
+                assert message in submission_ui.read_text(encoding='utf-8')
+            files += [d / f'RECEIPT_r{rev}.json', d / f'SUBMISSION_r{rev}.json',
+                      d / f'DRAFT_r{rev}.json', submission_ui]
             receipts.append(record)
         assert sha(d / 'followup_prompt.txt') == new['prompt_sha256']
         files += [d / 'followup_prompt.txt', d / 'FOLLOWUP_PACKET_FROZEN.json']

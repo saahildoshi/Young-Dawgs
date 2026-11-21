@@ -6,6 +6,15 @@ from scripts.v073_analysis import csv_table
 from scripts.v075_design import arm_effect, paired_effect, score, target_error
 from scripts.v075_protocol import RUN, TRIALS, now
 from scripts.v075_trials import ASSIGNMENT, FROZEN, verify_freeze
+from metamaterial_eval.composites.morphology_v073 import flattened
+
+
+MORPHOLOGY_METRICS = (
+    'complete.regions', 'all_observed.regions', 'all_observed.area_weighted_aspect',
+    'all_observed.area_weighted_aspect_p95', 'all_observed.area_fraction_aspect_gt3',
+    'all_observed.axial_order', 'all_observed.vertical_alignment', 'nearest_neighbor_cv',
+    'interface_density', 'long_range_abs_S2_difference', 'gap_dilation.2.largest_fraction',
+)
 
 
 def compare(assignment, rows, exact_test=False):
@@ -26,9 +35,14 @@ def analyses(assignment, records, penalty, level, seeds=None, eligible=None, exa
                         and row['mesh_level'] == level and (seeds is None or row['seed'] in seeds)]
             values = [row['apparent_modulus_MPa'] for row in selected]
             valid = [v for v in values if v is not None]
+            attempted = len(values)
+            feasible = sum(row['structural_feasible'] for row in selected)
+            hits = sum(target_error(v) <= .02 for v in valid)
             versions.append({'loss': score(values, penalty), 'attempted': len(values), 'accepted': len(valid),
-                'conditional_error': score(values, None), 'feasible': sum(row['structural_feasible'] for row in selected),
-                'target_hits': sum(target_error(v) <= .02 for v in valid),
+                'conditional_error': score(values, None), 'feasible': feasible, 'target_hits': hits,
+                'feasibility_rate': feasible / attempted if attempted else None,
+                'target_hit_rate': hits / attempted if attempted else None,
+                'unaccepted': attempted - len(valid),
                 'mean_modulus_MPa': mean(valid) if valid else None,
                 'sample_SD_MPa': stdev(valid) if len(valid) > 1 else None})
         initial, revised = versions
@@ -38,17 +52,34 @@ def analyses(assignment, records, penalty, level, seeds=None, eligible=None, exa
     return {'script_rows': rows, **compare(assignment, rows, exact_test)}
 
 
+def structural_diagnostics(trial, revision, arm, structure):
+    generated = [r for r in structure['rows'] if r['status'] == 'GENERATED']
+    descriptors = [flattened(r['morphology_v073']) for r in generated]
+    metrics = {}
+    for name in MORPHOLOGY_METRICS:
+        values = [d[name] for d in descriptors if d[name] is not None]
+        metrics[name] = {'n': len(values), 'mean': mean(values) if values else None}
+    times = [r['generation_seconds'] for r in structure['rows'] if r.get('generation_seconds') is not None]
+    return {'trial_id': trial, 'revision': revision, 'arm': arm, 'generated': len(generated),
+        'attempted': structure['attempted'], 'feasible': structure['feasible'],
+        'fully_qualified_generator': structure['fully_qualified_generator'],
+        'diversity': structure['diversity'], 'generation_timing_count': len(times),
+        'mean_generation_seconds': mean(times) if times else None,
+        'max_generation_seconds': max(times, default=None), 'morphology': metrics}
+
+
 def build():
     frozen = verify_freeze()
     assignment = read(ASSIGNMENT)
     p = read(RUN / 'protocol/PROTOCOL.json')
     seeds = read(RUN / 'protocol/EVALUATOR_ONLY_SEEDS.json')
-    records, curves, refined = [], [], []
+    records, curves, refined, diagnostics = [], [], [], []
     for trial in TRIALS:
         for revision in (0, 1):
             folder = RUN / 'structures' / trial / f'r{revision}/heldout'
             structure = read(folder / 'SUMMARY.json')
             descriptors = {r['seed']: r for r in structure['rows']}
+            diagnostics.append(structural_diagnostics(trial, revision, assignment['arms'][trial], structure))
             by_mesh = {}
             for level, partition in ((1, 'heldout'), (2, 'H2')):
                 campaign = read(RUN / 'mechanical_campaigns' / f'{trial}_r{revision}_heldout_H{level}.json')
@@ -62,6 +93,7 @@ def build():
                     eligible = case['status'] == 'ACCEPTED_NATIVE_RESULT'
                     assert (e is not None) == eligible
                     row = {**case, 'arm': assignment['arms'][trial], 'generation_status': d['status'],
+                        'generation_error': d.get('error'),
                         'exact_composition': d.get('phase_counts') == {'1': 44805, '5': 20731},
                         'generation_seconds': d.get('generation_seconds'), 'deterministic': d.get('deterministic'),
                         'diversity_pass': structure['diversity']['passed'], 'mechanical_accepted': eligible,
@@ -73,6 +105,8 @@ def build():
                         result = read(RUN / 'mechanical_response' / f'{trial}_r{revision}_heldout_{seed}_H{level}_attempt001.json')
                         assert result['accepted'] and all(result['checks'].values())
                         assert result['effective_modulus_MPa'] == e
+                        assert result['native_result_sha256'] == case['native_RST_sha256']
+                        assert len(result['engineering_strains']) == len(result['nominal_stresses_MPa']) == 5
                         for step, (strain, stress) in enumerate(zip(result['engineering_strains'], result['nominal_stresses_MPa']), 1):
                             curves.append({'trial_id': trial, 'revision': revision, 'seed': seed, 'mesh_level': level,
                                 'step': step, 'engineering_compression': strain, 'nominal_compression_MPa': stress,
@@ -103,10 +137,20 @@ def build():
         deltas.append({'trial_id': trial, 'H1_refined_subset_improvement': a,
             'H2_refined_subset_improvement': b, 'same_direction': (a > 0) == (b > 0) and (a < 0) == (b < 0)})
     output = RUN / 'script_level_analysis'
+    morphology_changes = []
+    for initial, revised in zip(diagnostics[::2], diagnostics[1::2]):
+        assert initial['trial_id'] == revised['trial_id']
+        for name in MORPHOLOGY_METRICS:
+            a, b = initial['morphology'][name], revised['morphology'][name]
+            morphology_changes.append({'trial_id': initial['trial_id'], 'arm': initial['arm'],
+                'descriptor': name, 'initial_n': a['n'], 'initial_mean': a['mean'],
+                'revised_n': b['n'], 'revised_mean': b['mean'],
+                'revised_minus_initial': b['mean'] - a['mean'] if a['n'] and b['n'] else None})
     for path, data in [('HELDOUT_ATTEMPTS', records), ('NATIVE_CURVES', curves), ('MESH_CONFIRMATION', refined),
                        ('SCRIPT_LEVEL_OUTCOMES', primary['script_rows']),
                        ('MATCHED_PAIR_OUTCOMES', primary['matched_pairs']['pairs']),
-                       ('H1_H2_IMPROVEMENT', deltas)]:
+                       ('H1_H2_IMPROVEMENT', deltas), ('STRUCTURAL_DIAGNOSTICS', diagnostics),
+                       ('MORPHOLOGY_CHANGE', morphology_changes)]:
         write(output / f'{path}.json', data)
         csv_table(output / f'{path}.csv', data)
     write(output / 'PRIMARY_ANALYSIS.json', primary)

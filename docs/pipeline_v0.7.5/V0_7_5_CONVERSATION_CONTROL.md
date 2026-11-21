@@ -4,7 +4,7 @@ Chrome showed ordinary ChatGPT with the Chat tab selected, a blank standalone co
 
 ## Observed initial cohort
 
-10 distinct original conversations have one verified submission. The evidence confirms one user and one assistant turn for 7 completed captures. The same prompt and raw image hashes are recorded for every submission. The six matched pairs and treatment assignment are frozen.
+Twelve distinct original conversations each have one verified initial user message and one preserved initial assistant reply. The same prompt and raw image hashes are recorded for every submission. The six matched pairs and treatment assignment are frozen.
 
 ## Project context observed before assignment
 
@@ -28,3 +28,11 @@ retention remain unverified.
 [Restoration and identity evidence](../../experiments/pipeline_v0.7.5/run_001/audit/REVISION_CONVERSATION_CONTEXT.json)
 
 The composer imported the long revision text as an attachment. The same transport applies to both arms. One user message carries the exact frozen UTF-8 text file and an identical instruction to follow it. Each attachment is verified against its frozen SHA-256 before upload. Backend attachment representation is unknown.
+
+## Completed revisions
+
+All 12 follow-up messages were sent in their original conversations under standalone URLs with the High label visible. The response evidence verifies two user and two assistant turns for each ID. There were six informative packets and six controls. Trial 5's response executed two SciPy calls at module scope and failed its source audit. Its response and assignment remain in the complete-attempt analysis.
+
+After eight revisions were submitted, all twelve chats reappeared under Pipeline Tests. The first eight replies were preserved through their original IDs. Four replies were recovered after that observation. To match the first eight submissions, the four unsent chats were moved out of the project before their revision messages were sent. The eight completed chats were left in the project. The moves, long attachment transport, and gap between submissions limit claims about hidden context and routing.
+
+[Second project observation](../../experiments/pipeline_v0.7.5/run_001/audit/REVISION_CONTEXT_REOBSERVATION.json) · [Frozen conversation and source evidence](../../experiments/pipeline_v0.7.5/run_001/frozen_scripts/ALL_V075_SCRIPTS_AND_CONVERSATIONS_FROZEN.json)

@@ -1,0 +1,395 @@
+https://chatgpt.com/c/6b00a724-6288-83e9-9fde-ff94a64b7157
+group (main)
+											12057 group (section header)
+												12058 group
+													12059 text Stochastic P3 Generator Code
+													12060 button Chat actions ID: radix-_r_1hl_
+													12061 button Share
+											12062 group (region) Conversation
+												12063 separator Today 3:01 PM
+												12064 text (heading) You said:
+												12065 button User attachment
+													12066 image (graphic) User attachment
+												12067 text Create one complete initial stochastic P3 microstructure generator for the attached raw SEM image and the common scientific specification below. This is the INITIAL generator turn in this conversation. A single later registered revision, if requested, will continue this same conversation. Do not use tools or browse; return code only in ONE complete Python code block, with no prose or demo. Prefer <=500 lines, but completeness and correctness are required. Use the supplied researcher-prepared template as common scientific background; you may retain its morphology functions and change legitimate geometric construction within the limits. Produce your own identifiable complete initial module in this response; do not tell us merely to load another file. The template is derived from a previous captured LLM generator plus explicitly researcher-authored count/feasibility logic. It is not a new model trial until your actual response is captured. No measured mechanical responses are supplied in this initial task. Required generate_microstructure(seed, parameters), parameters={}, returns numpy ndarray shape(256,256), uint8, labels exactly1/5, both nonempty. EXACTLY20,731 reinforcement pixels. Finite nonperiodic field with appropriately clipped edge features. Use local numpy.random.default_rng(seed); same seed exactly replays, different seeds change configuration beyond rigid translation/rotation. The evaluator will not repair arrays. If internal candidate construction exhausts its fixed bound, raise an explicit failure. No file/network/API/subprocess access, no external solver or cached mechanics, no reference loading or embedded raster/coordinate tracing, no global RNG seeding, plotting, printing, import-time generation or executable module-scope calls. Module scope only imports, functions and literal constants. Use no dependencies outside the allowed list. Preserve irregular dispersed-inclusion morphology, matrix connectivity and complete/boundary region populations. Avoid continuous or segmented artificial lanes. Hard shape/tail/alignment measurements include ALL observed regions, not just complete features. New orientation uses area×eigenvalue-anisotropy weights, ignoring anisotropy<.05, axial angles modulo180degrees with image+x right and y up. Finite S2/strip windows never wrap. Two-pixel diagnostic dilation is evaluator geometry only, not a change to the actual mechanical specimen. Diagnostic dilation must not span x or y. The template contains the precise inexpensive definitions for the common hard constraints. Runtime, exact replay and between-seed diversity are evaluated independently. You may reason about geometry and elasticity, but do not invent measured performance or claim to have run ANSYS. We will independently measure actual mechanics after capturing this exact source. Target accuracy and structural feasibility are separate outcomes. Exceeding1640MPa is not automatically an improvement. There is one initial response and one later continuation opportunity, no manual repairs or retries. COMMON SCIENTIFIC SPECIFICATION: { "J_target": 1.64, "allowed_dependencies": [ "numpy", "scipy", "skimage", "PIL", "math", "random", "collections", "itertools" ], "composition": { "dtype": "uint8", "matrix": 44805, "reinforcement": 20731, "shape": [ 256, 256 ] }, "descriptor_conventions": "New shape/tail/alignment limits include all observed regions, never exclude boundary-clipped features. Complete/all statistics both retained. Pixel-region geometry is not a recovered physical particle.", "diversity": { "all_arrays_unique": true, "minimum_median_hamming": 0.1, "minimum_unique_rigid_invariant_signatures": "ceil(number_outputs/2)" }, "feasibility_guardrails": { "descriptor_ranges": { "all_regions": [ 50, 125 ], "aspect_mean": [ 1.2, 3.0 ], "boundary_censored_regions": [ 5, 50 ], "complete_regions": [ 40, 75 ], "diameter_mean_px": [ 12, 20 ] }, "matrix_lcc_minimum": 0.95, "reinforcement_largest_fraction_maximum": 0.15, "single_pixel_reinforcement_fraction_maximum": 0.001 }, "generator_parameters": {}, "maximum_internal_geometry_candidates": 8, "mechanical_model": { "computational_sizes_not_microscopy_calibration": true, "computational_square_mm": 1, "computational_thickness_mm": 1, "loading": "bottom UY0, prescribed negative top UY through0.5%, one minimal bottom UX pin; free lateral motion, shared-node ideal bonds, linear elasticity, no contact", "materials_MPa": { "matrix": 1000, "reinforcement": 10000 }, "nu": 0.3, "plane_stress": true }, "must_be_false": [ "gap_dilation.2.spans_x", "gap_dilation.2.spans_y" ], "new_hard_descriptor_bounds": { "all_observed.area_fraction_aspect_gt3": [ 0, 0.27 ], "all_observed.area_fraction_aspect_gt4": [ 0, 0.16 ], "all_observed.area_weighted_aspect": [ 1, 2.59 ], "all_observed.area_weighted_aspect_p95": [ 1, 6.13 ], "all_observed.axial_order": [ 0, 0.59 ], "all_observed.defined_aspect_area_fraction": [ 0.995, 1 ], "gap_dilation.2.largest_fraction": [ 0, 0.59 ], "limited_gap_run_x": [ 0, 0.6 ], "limited_gap_run_y": [ 0, 0.56 ], "long_range_abs_S2_difference": [ 0, 0.04 ], "nearest_neighbor_cv": [ 0.1, 0.69 ], "strips.1.column_max": [ 0, 0.79 ], "strips.1.column_std": [ 0, 0.18 ], "strips.1.row_max": [ 0, 0.78 ], "strips.1.row_std": [ 0, 0.2 ], "strips.16.column_max": [ 0, 0.71 ], "strips.16.column_std": [ 0, 0.16 ], "strips.16.row_max": [ 0, 0.69 ], "strips.16.row_std": [ 0, 0.17 ], "strips.32.column_max": [ 0, 0.64 ], "strips.32.column_std": [ 0, 0.14 ], "strips.32.row_max": [ 0, 0.63 ], "strips.32.row_std": [ 0, 0.16 ], "strips.8.column_max": [ 0, 0.74 ], "strips.8.column_std": [ 0, 0.17 ], "strips.8.row_max": [ 0, 0.75 ], "strips.8.row_std": [ 0, 0.19 ] }, "objective": "Minimize generator-level mean absolute relative target error; do not maximize stiffness", "phase_definitions": { "1": "matrix-like solid", "5": "provisional reinforcement-like solid; provisionally reprecipitated carbides; not a verified chemistry" }, "physical_scale": "No microscopy calibration; do not infer micrometers from pixels or simulate experimentally calibrated properties", "single_output_seconds": 30, "source_provenance": "Supplied horizontally flipped SEM tile, genuine geometry-preserving microscopy augmentation, morphology-selected crop; not an unaugmented original or unbiased RVE", "target_MPa": 1640, "target_band_relative": 0.02, "topology": "4-connected matrix must span x/y; reinforcement prohibited from spanning under both 4 and 8 connectivity. Largest reinforcement fraction <=0.15 under both. Corner contacts retained as mesh artifact, never claimed physical bonds." } COMMON RESEARCHER-PREPARED TEMPLATE (copy/adapt into one self-contained module):
+												12068 text ```python import numpy as np from scipy import ndimage as ndi from scipy.special import ndtri from skimage.draw import polygon SIZE = 256 FRACTION = 0.3163299560546875 N_COMPLETE = 57 D_MEAN = 15.706688295952011 D_STD = 8.893419110493891 def _particle(rng, area): """Generate an irregular, angular, approximately equiaxed or elongated region.""" n = int(rng.integers(12, 23)) t = (np.arange(n) + rng.uniform(-0.28, 0.28, n)) * 2 * np.pi / n noise = rng.normal(0, 0.23, n) r = np.clip(1 + noise + 0.25 * np.roll(noise, 1), 0.48, 1.55) if area > 90 and rng.random() < 0.65: for _ in range(int(rng.integers(1, 4))): r[rng.integers(n)] *= rng.uniform(0.35, 0.72) aspect = np.clip(rng.lognormal(np.log(1.75), 0.34), 1.05, 3.8) x = r * np.cos(t) * np.sqrt(aspect) y = r * np.sin(t) / np.sqrt(aspect) a = rng.uniform(0, np.pi) x, y = x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a) base = abs(np.sum(x * np.roll(y, -1) - y * np.roll(x, -1))) / 2 scale = np.sqrt(area / max(base, 0.01)) for _ in range(3): xx, yy = x * scale, y * scale xx, yy = xx - xx.min() + 2, yy - yy.min() + 2 mask = np.zeros((int(np.ceil(yy.max())) + 3, int(np.ceil(xx.max())) + 3), dtype=bool) rr, cc = polygon(yy, xx, shape=mask.shape) mask[rr, cc] = True lab, count = ndi.label(mask) if count: sizes = np.bincount(lab.ravel())[1:] mask = lab == (1 + np.argmax(sizes)) scale *= np.sqrt(area / max(mask.sum(), 1)) rows, cols = np.where(mask) return mask[rows.min():rows.max()+1, cols.min():cols.max()+1] def _place(rng, canvas, shape, field, boundary=False, target=0): h, w = shape.shape blocked = ndi.binary_dilation(canvas) best, best_score = None, -np.inf for _ in range(220): if boundary: edge = int(rng.integers(4)) x = int(rng.integers(-w//3, SIZE - 2*w//3)) y = int(rng.integers(-h//3, SIZE - 2*h//3)) if edge < 2: cut = int(rng.uniform(0, 0.72) * h) y = -cut if edge == 0 else SIZE - h + cut else: cut = int(rng.uniform(0, 0.72) * w) x = -cut if edge == 2 else SIZE - w + cut else: x = int(rng.integers(1, SIZE - w)) y = int(rng.integers(1, SIZE - h)) x0, x1 = max(0, x), min(SIZE, x + w) y0, y1 = max(0, y), min(SIZE, y + h) p = shape[y0-y:y1-y, x0-x:x1-x] if not p.any() or np.any(blocked[y0:y1, x0:x1] & p): continue score = field[(y0+y1)//2,
+												12069 button Show more
+													12070 image (graphic)
+												12071 button Copy message
+												12072 button Share prompt
+												12073 button Edit message
+												12074 button Worked for 5m 41s
+													12075 image (graphic)
+												12076 text (heading) ChatGPT said:
+												12077 text Python
+												12078 button (toggle button) Enable word wrap
+												12079 button Copy code
+												12080 button Run code
+												12081 group
+													12082 group
+													12083 group
+														12084 text field (edit) (settable, string) Edit code Value: import numpy as np from scipy import ndimage as ndi from scipy.special import ndtri from scipy.spatial.distance import cdist from skimage.draw import polygon from skimage.measure import regionprops # --------------------------------------------------------------------- # P3 stochastic microstructure generator # --------------------------------------------------------------------- SIZE = 256 TARGET_REINFORCEMENT = 20731 TARGET_MATRIX = 44805 FRACTION = 0.3163299560546875 N_COMPLETE = 57 D_MEAN = 15.706688295952011 D_STD = 8.893419110493891 MAX_CANDIDATES = 8 MAX_PLACEMENT_TRIALS = 220 MAX_COUNT_CORRECTION = 2048 LAGS = (8, 16, 32, 64) WIDTHS = (1, 8, 16, 32) MORPHOLOGY_BOUNDS = { 'all_observed.area_fraction_aspect_gt3': (0.0, 0.27), 'all_observed.area_fraction_aspect_gt4': (0.0, 0.16), 'all_observed.area_weighted_aspect': (1.0, 2.59), 'all_observed.area_weighted_aspect_p95': (1.0, 6.13), 'all_observed.axial_order': (0.0, 0.59), 'all_observed.defined_aspect_area_fraction': (0.995, 1.0), 'gap_dilation.2.largest_fraction': (0.0, 0.59),
+															12085 text import
+															12086 text 
+															12087 text numpy
+															12088 text 
+															12089 text as
+															12090 text 
+															12091 text np
+															12092 text from
+															12093 text 
+															12094 text scipy
+															12095 text 
+															12096 text import
+															12097 text 
+															12098 text ndimage
+															12099 text 
+															12100 text as
+															12101 text 
+															12102 text ndi
+															12103 text from
+															12104 text 
+															12105 text scipy
+															12106 text .
+															12107 text special
+															12108 text 
+															12109 text import
+															12110 text 
+															12111 text ndtri
+															12112 text from
+															12113 text 
+															12114 text scipy
+															12115 text .
+															12116 text spatial
+															12117 text .
+															12118 text distance
+															12119 text 
+															12120 text import
+															12121 text 
+															12122 text cdist
+															12123 text from
+															12124 text 
+															12125 text skimage
+															12126 text .
+															12127 text draw
+															12128 text 
+															12129 text import
+															12130 text 
+															12131 text polygon
+															12132 text from
+															12133 text 
+															12134 text skimage
+															12135 text .
+															12136 text measure
+															12137 text 
+															12138 text import
+															12139 text 
+															12140 text regionprops
+															12141 text # ---------------------------------------------------------------------
+															12142 text # P3 stochastic microstructure generator
+															12143 text # ---------------------------------------------------------------------
+															12144 text SIZE
+															12145 text 
+															12146 text =
+															12147 text 
+															12148 text 256
+															12149 text TARGET_REINFORCEMENT
+															12150 text 
+															12151 text =
+															12152 text 
+															12153 text 20731
+															12154 text TARGET_MATRIX
+															12155 text 
+															12156 text =
+															12157 text 
+															12158 text 44805
+															12159 text FRACTION
+															12160 text 
+															12161 text =
+															12162 text 
+															12163 text 0.3163299560546875
+															12164 text N_COMPLETE
+															12165 text 
+															12166 text =
+															12167 text 
+															12168 text 57
+															12169 text D_MEAN
+															12170 text 
+															12171 text =
+															12172 text 
+															12173 text 15.706688295952011
+															12174 text D_STD
+															12175 text 
+															12176 text =
+															12177 text 
+															12178 text 8.893419110493891
+															12179 text MAX_CANDIDATES
+															12180 text 
+															12181 text =
+															12182 text 
+															12183 text 8
+															12184 text MAX_PLACEMENT_TRIALS
+															12185 text 
+															12186 text =
+															12187 text 
+															12188 text 220
+															12189 text MAX_COUNT_CORRECTION
+															12190 text 
+															12191 text =
+															12192 text 
+															12193 text 2048
+															12194 text LAGS
+															12195 text 
+															12196 text =
+															12197 text (
+															12198 text 8
+															12199 text ,
+															12200 text 16
+															12201 text ,
+															12202 text 32
+															12203 text ,
+															12204 text 64
+															12205 text )
+															12206 text WIDTHS
+															12207 text 
+															12208 text =
+															12209 text (
+															12210 text 1
+															12211 text ,
+															12212 text 8
+															12213 text ,
+															12214 text 16
+															12215 text ,
+															12216 text 32
+															12217 text )
+															12218 text MORPHOLOGY_BOUNDS
+															12219 text 
+															12220 text =
+															12221 text {
+															12222 text 
+															12223 text 'all_observed.area_fraction_aspect_gt3'
+															12224 text : (
+															12225 text 0.0
+															12226 text ,
+															12227 text 0.27
+															12228 text ),
+															12229 text 
+															12230 text 'all_observed.area_fraction_aspect_gt4'
+															12231 text : (
+															12232 text 0.0
+															12233 text ,
+															12234 text 0.16
+															12235 text ),
+															12236 text 
+															12237 text 'all_observed.area_weighted_aspect'
+															12238 text : (
+															12239 text 1.0
+															12240 text ,
+															12241 text 2.59
+															12242 text ),
+															12243 text 
+															12244 text 'all_observed.area_weighted_aspect_p95'
+															12245 text : (
+															12246 text 1.0
+															12247 text ,
+															12248 text 6.13
+															12249 text ),
+															12250 text 
+															12251 text 'all_observed.axial_order'
+															12252 text : (
+															12253 text 0.0
+															12254 text ,
+															12255 text 0.59
+															12256 text ),
+															12257 text 
+															12258 text 'all_observed.defined_aspect_area_fraction'
+															12259 text : (
+															12260 text 0.995
+															12261 text ,
+															12262 text 1.0
+															12263 text ),
+															12264 text 
+															12265 text 'gap_dilation.2.largest_fraction'
+															12266 text : (
+															12267 text 0.0
+															12268 text ,
+															12269 text 0.59
+															12270 text ),
+												12271 button Copy
+													12272 image (graphic)
+												12273 button Feedback ID: radix-_r_1i5_
+												12274 button (toggle button) Read aloud
+												12275 button Share
+												12276 button More actions ID: radix-_r_1ib_
+												12277 button Convert to PDF
+												12278 separator Today 9:47 PM
+												12279 text (heading) You said:
+												12280 button followup_prompt(20261121-024655).txt
+												12281 text followup_prompt(20261121-024655).txt
+												12282 text Document
+												12283 text Use the attached frozen revision instructions as my complete request for this conversation.
+												12284 button Copy message
+												12285 button Share prompt
+												12286 button Edit message
+												12462 button Worked for 23s
+												12463 text Worked for 23s
+												12289 text (heading) ChatGPT said:
+												12290 text Python
+												12291 button (toggle button) Enable word wrap
+												12292 button Copy code
+												12293 button Run code
+												12294 group
+													12295 group
+													12296 group
+														12297 text field (edit) (settable, string) Edit code Value: import numpy as np from scipy import ndimage as ndi from scipy.special import ndtri from scipy.spatial.distance import cdist from skimage.draw import polygon from skimage.measure import regionprops # --------------------------------------------------------------------- # Revised stochastic P3 microstructure generator # --------------------------------------------------------------------- SIZE = 256 TARGET_REINFORCEMENT = 20731 TARGET_MATRIX = 44805 N_COMPLETE = 57 D_MEAN = 15.706688295952011 D_STD = 8.893419110493891 MAX_CANDIDATES = 8 MAX_PLACEMENT_TRIALS = 220 MAX_COUNT_CORRECTION = 2048 LAGS = (8, 16, 32, 64) WIDTHS = (1, 8, 16, 32) # Revision: moderately favor horizontal particle orientations. # # The registered development geometries were structurally feasible, # but their measured apparent moduli exceeded the target. # Researcher-controlled horizontal-orientation geometries exhibited # lower apparent moduli and smaller target errors than the corresponding # baseline and vertical-orientation geometries. # # This motivates changing the particle-orientation distribution rather
+															12298 text import
+															12299 text 
+															12300 text numpy
+															12301 text 
+															12302 text as
+															12303 text 
+															12304 text np
+															12305 text from
+															12306 text 
+															12307 text scipy
+															12308 text 
+															12309 text import
+															12310 text 
+															12311 text ndimage
+															12312 text 
+															12313 text as
+															12314 text 
+															12315 text ndi
+															12316 text from
+															12317 text 
+															12318 text scipy
+															12319 text .
+															12320 text special
+															12321 text 
+															12322 text import
+															12323 text 
+															12324 text ndtri
+															12325 text from
+															12326 text 
+															12327 text scipy
+															12328 text .
+															12329 text spatial
+															12330 text .
+															12331 text distance
+															12332 text 
+															12333 text import
+															12334 text 
+															12335 text cdist
+															12336 text from
+															12337 text 
+															12338 text skimage
+															12339 text .
+															12340 text draw
+															12341 text 
+															12342 text import
+															12343 text 
+															12344 text polygon
+															12345 text from
+															12346 text 
+															12347 text skimage
+															12348 text .
+															12349 text measure
+															12350 text 
+															12351 text import
+															12352 text 
+															12353 text regionprops
+															12354 text # ---------------------------------------------------------------------
+															12355 text # Revised stochastic P3 microstructure generator
+															12356 text # ---------------------------------------------------------------------
+															12357 text SIZE
+															12358 text 
+															12359 text =
+															12360 text 
+															12361 text 256
+															12362 text TARGET_REINFORCEMENT
+															12363 text 
+															12364 text =
+															12365 text 
+															12366 text 20731
+															12367 text TARGET_MATRIX
+															12368 text 
+															12369 text =
+															12370 text 
+															12371 text 44805
+															12372 text N_COMPLETE
+															12373 text 
+															12374 text =
+															12375 text 
+															12376 text 57
+															12377 text D_MEAN
+															12378 text 
+															12379 text =
+															12380 text 
+															12381 text 15.706688295952011
+															12382 text D_STD
+															12383 text 
+															12384 text =
+															12385 text 
+															12386 text 8.893419110493891
+															12387 text MAX_CANDIDATES
+															12388 text 
+															12389 text =
+															12390 text 
+															12391 text 8
+															12392 text MAX_PLACEMENT_TRIALS
+															12393 text 
+															12394 text =
+															12395 text 
+															12396 text 220
+															12397 text MAX_COUNT_CORRECTION
+															12398 text 
+															12399 text =
+															12400 text 
+															12401 text 2048
+															12402 text LAGS
+															12403 text 
+															12404 text =
+															12405 text (
+															12406 text 8
+															12407 text ,
+															12408 text 16
+															12409 text ,
+															12410 text 32
+															12411 text ,
+															12412 text 64
+															12413 text )
+															12414 text WIDTHS
+															12415 text 
+															12416 text =
+															12417 text (
+															12418 text 1
+															12419 text ,
+															12420 text 8
+															12421 text ,
+															12422 text 16
+															12423 text ,
+															12424 text 32
+															12425 text )
+															12426 text # Revision: moderately favor horizontal particle orientations.
+															12427 text #
+															12428 text # The registered development geometries were structurally feasible,
+															12429 text # but their measured apparent moduli exceeded the target.
+															12430 text # Researcher-controlled horizontal-orientation geometries exhibited
+															12431 text # lower apparent moduli and smaller target errors than the corresponding
+															12432 text # baseline and vertical-orientation geometries.
+															12433 text #
+															12434 text # This motivates changing the particle-orientation distribution rather
+												12464 button Copy
+													12465 image (graphic)
+												12466 button Feedback ID: radix-_r_1l3_
+												12467 button (toggle button) Read aloud
+												12468 button Share
+												12469 button More actions ID: radix-_r_1l9_
+												12470 button Convert to PDF
+												12435 group
+												12436 text ChatGPT can make mistakes. Check important info.
+												12437 button Scroll to bottom
+												12438 text (heading) Latest response
+												12439 group
+													12440 group
+														12441 group
+															12442 
