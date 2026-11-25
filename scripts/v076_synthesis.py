@@ -37,14 +37,17 @@ def calibrate_mesh_effect(primary, balanced):
     for pair in primary['pairs']:
         reference = [identities[pair[arm]] for arm in ('IF', 'NF')]
         selected = [r['configurations'][i] for r in reference for i in (0, 2)]
-        if any(cfg is None or cfg not in measure for cfg in selected):
+        # Exact matched initial configurations cancel from the paired contrast at both meshes.
+        compared = selected[1::2] if selected[0] is not None and selected[0] == selected[2] else selected
+        if any(cfg is None or cfg not in measure for cfg in compared):
             continue
         estimates = {}
         for detail in ('H1_full', 'H2_full'):
-            score = [measure[cfg][detail][pair['target']]['0.1'] for cfg in selected]
+            score = [measure[cfg][detail][pair['target']]['0.1'] for cfg in compared]
             if all(entry['accepted'] for entry in score):
-                a, b, c, d = [x['mean_loss'] for x in score]
-                estimates[detail] = (a - b) - (c - d)
+                values = [x['mean_loss'] for x in score]
+                estimates[detail] = values[1] - values[0] if len(values) == 2 else (
+                    values[0] - values[1] - values[2] + values[3])
         if len(estimates) == 2:
             rows.append({'pair_id': pair['pair_id'], 'target': pair['target'], **estimates,
                          'direction_reversal': estimates['H1_full'] * estimates['H2_full'] < 0})
