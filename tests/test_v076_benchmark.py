@@ -11,7 +11,7 @@ from scripts.v070_protocol import read, sha
 from scripts.v076_analysis import matched_summary, summarize
 from scripts.v076_catalog import CATALOG, POLICY, SOURCE, generator, prospective
 from scripts.v076_design import match_allocate, target_scores, trajectory
-from scripts.v076_mechanics import identity_key, scalar_deck
+from scripts.v076_mechanics import authenticate_response, identity_key, scalar_deck
 from scripts.v076_protocol import PARENT, PARENT_SHA, RUN, SEEDS, TARGETS
 from scripts.v076_trials import compact_structures, conversation_id, initial_text, packet_text, parse_decision
 
@@ -54,6 +54,20 @@ class FixedCatalogTests(unittest.TestCase):
 
 
 class MechanicsAndDesignTests(unittest.TestCase):
+    def test_altered_native_identity_fails_authentication(self):
+        with TemporaryDirectory() as directory:
+            base = Path(directory)
+            rst = base / 'elastic.rst'
+            db = base / 'model.db'
+            rst.write_bytes(b'fixture result identity')
+            db.write_bytes(b'fixture database identity')
+            record = {'accepted': True, 'source_directory': directory,
+                      'native_result_sha256': sha(rst), 'native_database_sha256': sha(db)}
+            self.assertEqual(authenticate_response(record), record)
+            db.write_bytes(b'replaced fixture database')
+            with self.assertRaisesRegex(ValueError, 'Cached native model'):
+                authenticate_response(record)
+
     def test_cache_identity_uses_mesh_seed_source_and_route(self):
         values = {'level': 2, 'seed': 8100, 'array_sha256': 'original', 'route': 'scalar', 'protocol': 'frozen'}
         self.assertEqual(identity_key(values), identity_key(dict(reversed(tuple(values.items())))))
