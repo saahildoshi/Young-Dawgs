@@ -1,6 +1,7 @@
 """Generate a research handoff only from frozen decisions and authenticated outcomes."""
 import csv
 from collections import Counter
+import re
 from statistics import mean
 
 import numpy as np
@@ -14,7 +15,7 @@ from scripts.v076_evaluation import BALANCED, HELDOUT
 from scripts.v076_mechanics import PROTOCOL, ROUTE
 from scripts.v076_native_report import doc
 from scripts.v076_protocol import DOC, RUN, START, TARGETS, V075, git, now
-from scripts.v076_trials import REGISTERED, verify_registration
+from scripts.v076_trials import ASSIGNMENT, CORRECTION, REGISTERED, trial_path, verify_registration
 
 METHODS = {'IF': 'LLM-IF', 'NF': 'LLM-NF', 'random': 'Random search', 'model_based': 'Model-based'}
 STATUS = RUN / 'summary/SCIENTIFIC_STATUS.json'
@@ -68,6 +69,44 @@ def conventional_comparison(trajectories):
                 comparisons[target][f'{arm}_versus_{method}'] = {'matched_starts': len(pairs), 'pairs': pairs,
                     'mean_LLM_advantage': mean(r['LLM_advantage'] for r in pairs) if pairs else None}
     return comparisons
+
+
+RATIONALE_TERMS = {
+    'alignment': r'align|orient|anisotrop',
+    'elongation': r'elongat|aspect|major.axis',
+    'dispersion': r'dispers|spatial|placement|cluster|spacing',
+    'load_transfer': r'load.transfer|load.bearing|load.path',
+    'target_correction': r'target|correct.*bias|toward.*mpa',
+    'retaining_a_design': r'retain|keep|remain|preserv',
+    'response_to_measurement': r'measured|overshot|exceed|positive bias|deviation|above the target',
+}
+
+
+def rationale_and_budget(primary):
+    tags = []
+    for row in primary['trajectories']:
+        if row['method'] in {'IF', 'NF'}:
+            for decision, rationale in enumerate(row['rationales'], 1):
+                if rationale:
+                    tags.append({'trial_id': row['trial_id'], 'target': row['target'],
+                        'arm': row['method'], 'turn': decision, 'visible_rationale': rationale,
+                        'lexical_terms_present': [label for label, pattern in RATIONALE_TERMS.items()
+                                                  if re.search(pattern, rationale, re.I)],
+                        'retained_configuration': decision > 1 and
+                            row['configurations'][decision - 1] == row['configurations'][decision - 2]})
+    write(RUN / 'analysis/EXPLORATORY_RATIONALE_TAGS.json', {
+        'code': RATIONALE_TERMS, 'notes': 'Overlapping case-insensitive lexical tags. Keywords may refer to absence or speculation. Unsupported causal claims were not adjudicated by a blinded human rater. Evidence is the visible rationales only.',
+        'tags': tags})
+    summaries = {}
+    for method in METHODS:
+        group = [r for r in primary['trajectories'] if r['method'] == method]
+        summaries[method] = {'trajectories': len(group),
+            'logical_development_queries': sum(r['logical_queries'] for r in group),
+            'cached_development_realization_requests': sum(r['development_cache_hits'] for r in group),
+            'unique_queried_configurations': len({x for r in group for x in r['configurations'][:2] if x is not None}),
+            'visible_response_count': sum(len(r.get('decision_status', [])) for r in group)}
+    write(RUN / 'analysis/BUDGET_ACCOUNTING.json', summaries)
+    return summaries
 
 
 def structure_property(hold):
@@ -265,17 +304,59 @@ def verify_prior_and_native():
     return receipt
 
 
+def verify_intervention(reg):
+    assignment = read(ASSIGNMENT)
+    correction = read(CORRECTION)
+    if correction['frozen_assignment_sha256'] != sha(ASSIGNMENT) or correction['treatment_messages_already_submitted'] != 0:
+        raise ValueError('Correction timing or attribution changed')
+    operation = re.compile(r'^https://chatgpt\.com/c/[a-f0-9-]{36}$')
+    current = set()
+    receipts = []
+    for trial in reg['initial_order']:
+        arm = assignment['arms'][trial]
+        identity = []
+        for turn in (1, 2, 3):
+            decision = read(trial_path(trial, f'DECISION_{turn}.json'))
+            metadata = decision['metadata']
+            url = metadata['observed_url']
+            if not operation.fullmatch(url) or metadata['observed_user_turns'] != turn or metadata['observed_assistant_turns'] != turn:
+                raise ValueError(f'Invalid observed chronology for {trial}, turn {turn}')
+            identity.append(url)
+            if turn == 1:
+                expected = reg['initial_prompts'][reg['trials_in_initial_submission_order'][trial]]
+            else:
+                expected = read(trial_path(trial, f'PACKET_{turn}.json'))
+                prompt = (REPO / expected['path']).read_text(encoding='utf-8')
+                offered = 'Measured development mechanics (null means no accepted measurement):' in prompt
+                if expected['arm'] != arm or not expected['base_matches_NF'] or (arm == 'NF' and offered):
+                    raise ValueError(f'Control arm protocol deviation for {trial}')
+                prior = read(trial_path(trial, f'DECISION_{turn - 1}.json'))
+                if arm == 'IF' and prior['decision'] is not None and not offered:
+                    raise ValueError(f'IF omitted a registered measurement packet for {trial}')
+            if metadata['submitted_prompt_sha256'] != expected['sha256'] or sha(REPO / expected['path']) != expected['sha256']:
+                raise ValueError(f'An exact transmitted prompt changed for {trial}, turn {turn}')
+            receipts.append({'trial_id': trial, 'turn': turn, 'arm': arm, 'canonical_url': url,
+                'prompt_sha256': expected['sha256'], 'capability': 'Ordinary Chat',
+                'original_visible_response_sha256': decision['original_capture_sha256']})
+        if len(set(identity)) != 1 or identity[0] in current:
+            raise ValueError(f'Conversation identity failure for {trial}')
+        current.add(identity[0])
+    write(RUN / 'audit/INTERVENTION_AND_CONTINUITY.json', {'verified_utc': now(), 'conversations': len(current),
+        'actual_scientific_turns': len(receipts), 'protocol_correction_sha256': sha(CORRECTION), 'turns': receipts})
+
+
 def synthesize():
     reg = verify_registration()
     assert_final_seal()
     held = read(HELDOUT)
     result = read(ANALYSIS)
     primary = result['primary']
-    reference = read(BALANCED)
+    verify_intervention(reg)
     structure_property(held)
     comparison, mesh = document_results(result, held)
     classifications = scientific_boundary(result, held, mesh)
     audit = verify_prior_and_native()
+    budgets = rationale_and_budget(primary)
     receipts = [read(p) for p in (RUN / 'native_result_manifests').glob('*/EXECUTION.json')]
     counters = Counter(r['kind'] for r in receipts)
     llm = [r for r in primary['trajectories'] if r['method'] in {'IF', 'NF'}]
@@ -291,7 +372,11 @@ def synthesize():
         'Both treatment arms used identical initial prompts per target and identical structural continuation '
         'fields. The IF appendix contains actual native measurements from that conversation’s designs. '
         'NF received no mechanical measurement from the experiment. All assignment and final-decision '
-        'evidence was recorded before the corresponding downstream measurements.\n')
+        'evidence was recorded before the corresponding downstream measurements.\n\n'
+        'Before any feedback was sent, a documented correction replaced the draft arithmetic preferred-angle '
+        'average with a doubled-angle estimate in both arms and retained the source route precision in IF. '
+        'The original draft packets, initial choices, and allocation remain archived. The original draft '
+        'packets were never sent.\n')
     doc('V0_7_6_REPRODUCIBILITY.md',
         '# v0.7.6 reproducibility\n\n'
         'The versioned experiment directory retains the request, seed registry, parameter vectors, generated '
@@ -313,6 +398,11 @@ def synthesize():
         'separate hashes. Older raw availability is explicitly recorded. The focused regression suite is run '
         'separately from licensed mechanical validation.\n')
     outcome = primary['overall']
+    budget_lines = ['| Method | Trajectories | Logical development queries | Cached realization requests |',
+                    '|---|---:|---:|---:|']
+    for method, row in budgets.items():
+        budget_lines.append(f'| {METHODS[method]} | {row["trajectories"]} | {row["logical_development_queries"]} | '
+                            f'{row["cached_development_realization_requests"]} |')
     doc('V0_7_6_HANDOFF.md',
         '# v0.7.6 research handoff\n\n'
         f'The frozen P3 catalog contains {len(read(CATALOG)["entries"])} geometry-qualified designs, '
@@ -325,7 +415,23 @@ def synthesize():
         f'Mechanical feedback advantage is **{classifications["MECHANICAL_FEEDBACK_ADVANTAGE_SUPPORTED"]}** '
         'under the registered scientific checks. The measured method outcomes and limitations are in the '
         'held-out, feedback, numerical verification, and optimizer reports. All conclusions concern '
-        'the registered finite catalog under the computational material model.\n')
+        'the registered finite catalog under the computational material model.\n\n'
+        + '\n'.join(budget_lines) + '\n')
+    doc('DR_WANG_RESEARCH_SUMMARY.md',
+        '# P3 controlled inverse-design benchmark\n\n'
+        'The v0.7.6 study asks whether mechanical feedback improves selection from a fixed parametric '
+        'microstructure catalog. The design separates model decisions from generator validity by holding '
+        'the generator and candidate space constant. The two tasks target apparent vertical moduli of '
+        '1640 and 1740 MPa in a computational, small-strain model. Licensed H2 ANSYS solves and independent '
+        'RST reopening supplied all objective measurements.\n\n'
+        f'Across {outcome["pairs"]} randomized conversation pairs, the mean informative-feedback advantage '
+        f'was {pp(outcome["mean_effect"])} percentage points (two-sided randomization p = '
+        f'{outcome["exact_two_sided_p"]:.4g}). The table presents held-out accuracy alongside '
+        'budget-matched random and model-based controls.\n\n'
+        + trace_table(primary['methods_by_target']) + '\n\n'
+        'This evidence concerns the fixed P3 morphology catalog, those two targets, the three-turn decision '
+        'budget, and the registered mechanical assumptions. Numerical sensitivity and the selected '
+        'microscopy crop limit extrapolation. See the manuscript methods and figures for details.\n')
     with (RUN / 'analysis/TRAJECTORY_TABLE.csv').open('w', encoding='utf-8', newline='') as stream:
         keys = ['trial_id', 'method', 'target', 'initial', 'second', 'final', 'logical_queries',
                 'initial_loss', 'second_loss', 'final_loss', 'improvement', 'observed_catalog_regret']

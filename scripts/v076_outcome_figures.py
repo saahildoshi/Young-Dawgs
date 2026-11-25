@@ -7,12 +7,12 @@ from matplotlib import pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
-from scripts.v070_protocol import read
+from scripts.v070_protocol import read, write
 from scripts.v076_analysis import ANALYSIS
 from scripts.v076_catalog import CATALOG
 from scripts.v076_evaluation import HELDOUT
 from scripts.v076_native_report import FIG, PALETTE, figure
-from scripts.v076_protocol import TARGETS
+from scripts.v076_protocol import TARGETS, V075
 
 METHODS = ('IF', 'NF', 'random', 'model_based')
 METHOD_LABEL = ('LLM-IF', 'LLM-NF', 'Random search', 'Model-based')
@@ -134,7 +134,35 @@ def trajectories_and_benchmark(primary):
     figure(fig, '08_optimizer_comparison')
 
 
+def historical_reliability(cohorts):
+    prior = read(V075 / 'summary/MEASURED_RESULTS.json')['mechanics']
+    measured = [row for name, cohort in cohorts.items() if name != 'INVALID_DECISION'
+                for row in cohort['attempts']]
+    attempted = len(measured)
+    feasible = sum(row['structural_feasible'] for row in measured)
+    fig, ax = plt.subplots(figsize=(8.1, 3.5), layout='constrained')
+    names = ['v0.7.5 code revision · H1', 'v0.7.5 code revision · H2 subset',
+             'v0.7.6 fixed catalog · evaluated H2']
+    values = [(prior[mesh]['structurally_feasible'], prior[mesh]['slots']) for mesh in ('H1', 'H2')]
+    values.append((feasible, attempted))
+    for idx, (num, den) in enumerate(values):
+        ax.barh(idx, 100 * num / den, color=PALETTE[idx])
+        ax.text(100 * num / den - 1.2, idx, f'{num}/{den}', ha='right', va='center',
+                color='white', weight='bold')
+    ax.set(xlim=(0, 104), yticks=range(3), yticklabels=names,
+           xlabel='Structurally feasible share of held-out attempts (%)',
+           title='Historical comparison across different designs and cohorts')
+    ax.invert_yaxis()
+    figure(fig, '11_descriptive_historical_reliability')
+    write(FIG / '11_descriptive_historical_reliability_DATA.json',
+          {'comparison_design': 'Descriptive across separate experiments and seed cohorts',
+           'groups': {name: {'passed': num, 'attempted': den}
+                      for name, (num, den) in zip(names, values)}})
+
+
 if __name__ == '__main__':
     result = read(ANALYSIS)
-    geometry_mechanics(read(HELDOUT)['heldout_cohorts'])
+    cohorts = read(HELDOUT)['heldout_cohorts']
+    geometry_mechanics(cohorts)
     trajectories_and_benchmark(result['primary'])
+    historical_reliability(cohorts)
