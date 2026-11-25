@@ -242,7 +242,10 @@ def document_results(result, held):
         'Positive values indicate lower held-out loss for the LLM. These same-start comparisons are '
         'descriptive. A trajectory may share native outcomes or even the final configuration with another '
         'trajectory. Both conventional algorithms were registered prospectively and observed two development '
-        'queries per trajectory. A cached query consumed the same information budget.\n\n'
+        'queries per trajectory. A cached query consumed the same information budget. Use '
+        'TRAJECTORY_TABLE.csv for chronological development losses. The archived analysis JSON lists the '
+        'conventional development losses in configuration-key order. The chronological export follows the '
+        'original query receipts.\n\n'
         + '\n'.join(baseline) + '\n')
     md = (
         '# Results\n\n'
