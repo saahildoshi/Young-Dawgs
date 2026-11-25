@@ -2,7 +2,6 @@
 import argparse
 import csv
 from pathlib import Path
-from statistics import mean
 
 import matplotlib
 matplotlib.use('Agg')
@@ -13,7 +12,7 @@ from scripts.v070_protocol import REPO, read, sha, write
 from scripts.v076_cohorts import CATALOG_TARGET_CHECK
 from scripts.v076_evaluation import REFINEMENT
 from scripts.v076_mechanics import PROTOCOL, ROUTE
-from scripts.v076_protocol import BASE, DOC, RUN, TARGETS, now
+from scripts.v076_protocol import DOC, RUN
 
 FIG = RUN / 'figures'
 PALETTE = ['#263c59', '#a5432c', '#197564', '#886b37']

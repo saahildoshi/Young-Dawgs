@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 from statistics import mean
+from tempfile import TemporaryDirectory
 from time import perf_counter
 from urllib.parse import urlsplit
 
@@ -106,7 +107,7 @@ def initial_text(target, catalog):
         'changes the strength of a fixed spatial placement field. One is the parent amplitude. '
         'Every listed configuration passed the same geometric screening. The following structural '
         'means describe a separate calibration ensemble.\n'
-        + '\n'.join(lines) + '\n\n' + SCHEMA + '\n'
+        + '\n'.join(lines) + '\n\n' + SCHEMA
     )
 
 
@@ -261,6 +262,25 @@ def capture(trial, turn, capture_file, evidence_file, meta_file):
     print(trial, turn, disposition, decision['configuration_id'] if decision else None, flush=True)
 
 
+def capture_batch(batch_file):
+    """Ingest exact displayed messages and their separately observed browser metadata."""
+    registration = verify_registration()
+    records = read(batch_file)
+    with TemporaryDirectory() as temp:
+        staging = Path(temp)
+        for item in records:
+            trial, turn = item['trial'], item['turn']
+            paths = [staging / name for name in ('response.txt', 'chronology.txt', 'metadata.json')]
+            submission = prompt_info(registration, trial, turn)
+            expected = (REPO / submission['path']).read_text(encoding='utf-8')
+            if item['submitted_text'] != expected:
+                raise ValueError(f'Browser submission text differs from frozen input: {trial}, {turn}')
+            paths[0].write_bytes(item['response_text'].encode('utf-8'))
+            paths[1].write_bytes(item['ui_evidence'].encode('utf-8'))
+            write(paths[2], {**item['metadata'], 'submitted_prompt_sha256': submission['sha256']})
+            capture(trial, turn, *paths)
+
+
 def selected(trial, turn):
     record = read(trial_path(trial, f'DECISION_{turn}.json'))
     if record['original_capture_sha256'] != sha(trial_path(trial, f'RESPONSE_{turn}.txt')) or (
@@ -327,7 +347,7 @@ def packet_text(target, turn, arm, result, parameters, structural_rows, route_di
             'scalar_qualification_max_relative_difference': route_diagnostics}
         body += '\n\nMeasured development mechanics (null means no accepted measurement):\n'
         body += json.dumps(table, indent=2, sort_keys=True)
-    return '\n\n'.join((intro, body, CONTINUATION[turn], SCHEMA)) + '\n'
+    return '\n\n'.join((intro, body, CONTINUATION[turn], SCHEMA))
 
 
 def prepare_packet(trial, turn):
@@ -430,6 +450,7 @@ if __name__ == '__main__':
     cap.add_argument('turn', type=int, choices=(1, 2, 3))
     for name in ('response', 'evidence', 'meta'):
         cap.add_argument(name, type=Path)
+    commands.add_parser('capture-batch').add_argument('batch_file', type=Path)
     pkt = commands.add_parser('packet')
     pkt.add_argument('trial')
     pkt.add_argument('turn', type=int, choices=(2, 3))
@@ -442,4 +463,4 @@ if __name__ == '__main__':
     elif action == 'packet':
         prepare_packet(**args)
     else:
-        globals()[action](**args)
+        globals()[action.replace('-', '_')](**args)
