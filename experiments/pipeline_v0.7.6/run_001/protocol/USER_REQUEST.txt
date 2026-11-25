@@ -1,0 +1,3392 @@
+# YOUNG DAWGS — PIPELINE v0.7.6
+# Controlled Parametric Microstructure Inverse Design and LLM Benchmarking
+# Sequential Mechanical Feedback | Conventional Optimization Controls | Manuscript-Grade Research
+# ANSYS Mechanical APDL 2024 R1
+
+---
+
+# 1. ROLE AND MISSION
+
+You are acting as a senior computational materials researcher, composite micromechanics specialist, finite-element engineer, optimization researcher, scientific experimental-design specialist, and research software engineer.
+
+You are continuing the Young Dawgs research project under Dr. Xianqiao Wang.
+
+The objective is no longer primarily to prepare a presentation or demonstrate that ChatGPT can generate microstructure images.
+
+**The objective is to develop a substantive, scientifically defensible research project capable of supporting a peer-reviewed paper.**
+
+Implement and execute:
+
+**Pipeline v0.7.6 — Controlled Parametric Microstructure Inverse Design and LLM Benchmarking.**
+
+The project has already demonstrated:
+
+- Procedural generation of porous mechanical metamaterials.
+- LLM generation of microstructures from real microscopy references.
+- Quantitative evaluation of structural reconstruction.
+- Native finite-element mechanical characterization.
+- Numerical stiffness optimization through LLM-authored generator revisions.
+- Morphology-constrained target-property inverse design.
+- Controlled comparisons of mechanical-feedback and no-mechanical-feedback revisions.
+- Mechanical evaluation across two distinct microscopy-derived material families.
+
+However, the added value of measured mechanical feedback remains unresolved.
+
+The previous experiments combine the LLM's ability to write valid generative code with its ability to make useful mechanical design decisions.
+
+v0.7.6 must separate these capabilities.
+
+Instead of asking the LLM to repeatedly rewrite an entire Python generator, establish a fixed, scientifically interpretable, constrained parametric generator and investigate whether the LLM can use actual measured mechanical responses to select better geometric parameters.
+
+Compare LLM performance against matched no-feedback controls and conventional numerical optimization methods.
+
+Do not merely prepare infrastructure for another experiment.
+
+**Execute the actual benchmark, obtain real native mechanical measurements, perform genuine LLM trials, compare against meaningful conventional baselines, and produce manuscript-grade scientific evidence.**
+
+---
+
+# 2. SCIENTIFIC RESEARCH QUESTIONS
+
+The primary research question is:
+
+**Does sequential measured mechanical feedback improve LLM-guided microstructure inverse design when the generative representation, mechanical evaluator, structural feasibility requirements, and computational evaluation budget are controlled?**
+
+Secondary research questions:
+
+1. Can an LLM select suitable geometric design parameters without writing or modifying the underlying generator?
+2. Can it achieve multiple prescribed mechanical properties within the same morphology-constrained material family?
+3. Does mechanical feedback improve its design decisions relative to an equal-opportunity LLM control without measured mechanical feedback?
+4. How does LLM-guided parameter selection compare with conventional numerical search under comparable mechanical evaluation budgets?
+5. Does constraining the generative representation reduce the reliability problems observed in previous unrestricted code-generation experiments?
+6. What geometric descriptors or design parameters appear most informative for predicting the apparent mechanical response?
+7. How sensitive are the observed optimization outcomes to stochastic geometry variation and finite-element discretization?
+
+Do not assume that LLMs outperform conventional optimization.
+
+Do not assume that feedback is beneficial.
+
+The experiment must be capable of producing positive, negative, or inconclusive results without changing its design afterward.
+
+---
+
+# 3. AUTHORITATIVE PREVIOUS RESULTS
+
+Read and authenticate the completed research through v0.7.5.
+
+Expected repository:
+
+`C:/Users/sd22446/Projects/Young-Dawgs-VSCode`
+
+Latest reported v0.7.5 release commit:
+
+`a035c7f4`
+
+Resolve and record the full commit hash.
+
+Verify actual HEAD and repository state.
+
+The completed v0.7.5 experiment reported:
+
+| Stage | Accepted / registered |
+|---|---:|
+| Development | 33 / 36 |
+| Held-out H1 | 126 / 144 |
+| Fixed H2 subset | 63 / 72 |
+
+Twelve ordinary ChatGPT conversations and 24 genuine responses were captured.
+
+All revisions remained in their original conversations.
+
+All twelve conversations had two user and two assistant scientific messages.
+
+The primary target was 1640 MPa.
+
+The primary all-attempt scoring convention used a 10% cap and failure penalty.
+
+The primary results were:
+
+| Metric | Observed |
+|---|---:|
+| Mean informative-feedback improvement | −0.649 pp |
+| Mean no-feedback improvement | −0.461 pp |
+| Matched IF-minus-NF improvement | −0.187 pp |
+| Matched-pair SD | 2.849 pp |
+| Exploratory exact two-sided p-value | 0.84375 |
+| Fixed-subset H1 contrast | −0.455 pp |
+| Fixed-subset H2 contrast | −0.897 pp |
+
+Three matched pairs favored each arm.
+
+The primary contrast changed sign under the registered scoring sensitivities.
+
+The accepted-only estimate favored informative feedback across four complete pairs, but the primary all-attempt estimate did not.
+
+Five individual improvement directions changed under H2 refinement.
+
+There were three entirely unsuccessful generator versions:
+
+- Trial 2 revised: bounded geometry-construction exhaustion.
+- Trial 11 initial: bounded geometry-construction exhaustion.
+- Trial 5 revised: source-audit failure.
+
+These failures accounted for all 18 failed held-out slots.
+
+The correct conclusion is:
+
+**The added value of measured mechanical feedback remains unresolved.**
+
+Do not reinterpret v0.7.5 as proof that feedback improves or harms performance.
+
+Verify these results against the actual source tables before including them in research reports.
+
+---
+
+# 4. WHY A DIFFERENT EXPERIMENT IS REQUIRED
+
+The previous LLM optimization workflow allowed the model to modify essentially the entire procedural generator.
+
+This is scientifically interesting but introduces multiple interacting sources of variation:
+
+- Code quality.
+- Geometry-construction reliability.
+- Internal candidate-search strategy.
+- Morphology parameterization.
+- Runtime.
+- Programming errors.
+- Mechanical reasoning.
+- Interpretation of measured feedback.
+
+When a revised generator performs poorly, it can be difficult to determine whether the model made an incorrect mechanical design decision or simply implemented an unreliable algorithm.
+
+The v0.7.5 failures illustrate this problem.
+
+A fixed parametric representation will remove much of the code-generation variability.
+
+The LLM will instead make explicit, bounded design decisions.
+
+This permits a clearer investigation of whether measured mechanics help an LLM navigate a design space.
+
+However, the fixed representation also limits the design space.
+
+Do not claim that performance within a finite parametric catalog establishes general open-ended materials-design capability.
+
+Do not claim that the new representation causally improves reliability relative to historical code-generation experiments unless a contemporaneous controlled representation comparison is actually conducted.
+
+Historical unrestricted-code results may be used as context and exploratory comparison, not as randomized controls.
+
+---
+
+# 5. REQUIRED SCIENTIFIC DELIVERABLES
+
+The v0.7.6 campaign must deliver:
+
+1. An authenticated, frozen parametric P3 generator.
+2. A validated finite design catalog spanning meaningful morphology variations.
+3. Exact composition and preserved v0.7.3 morphology constraints.
+4. A reproducible geometry–mechanics dataset.
+5. Multiple prescribed mechanical targets.
+6. Actual sequential LLM design decisions in independent conversations.
+7. A matched mechanical-feedback versus no-mechanical-feedback experiment.
+8. Conventional optimization baselines operating under equivalent evaluation budgets.
+9. Independent held-out mechanical evaluations.
+10. H2-based primary mechanical results.
+11. Appropriate additional mesh-sensitivity checks.
+12. Rigorous trial-level statistical analysis.
+13. A structured literature review addressing the scientific contribution.
+14. Manuscript-grade methods, results, figures, limitations, and reproducibility materials.
+15. Descriptive Git commits and a complete technical handoff.
+
+Do not spend resources developing presentation materials.
+
+Do not create new STL models.
+
+Do not work on slides.
+
+The existing presentation assets remain preserved but are outside this milestone's research scope.
+
+---
+
+# 6. PERMANENT GIT AND HISTORICAL PROTECTION POLICY
+
+Create a descriptive Git commit after every coherent set of repository changes.
+
+Before editing:
+
+1. Read `AGENTS.md` and applicable repository instructions.
+2. Inspect `git status`.
+3. Verify repository and branch.
+4. Record complete starting HEAD.
+5. Identify unrelated user modifications.
+6. Preserve existing work.
+
+After each completed stage:
+
+1. Review the diff.
+2. Run relevant verification.
+3. Stage only intended changes.
+4. Create a descriptive Git commit.
+5. Record its full hash.
+
+Suggested commit messages:
+
+- `docs(research): register v0.7.6 parametric inverse-design benchmark`
+- `feat(generator): implement frozen morphology-constrained design catalog`
+- `test(generator): qualify deterministic exact-composition parameterization`
+- `feat(mechanics): qualify efficient fine-mesh mechanical objective evaluation`
+- `feat(optimization): implement budget-matched numerical baselines`
+- `feat(experiment): capture genuine sequential LLM design decisions`
+- `feat(analysis): evaluate feedback and conventional optimization performance`
+- `docs(research): establish literature-grounded manuscript contribution`
+- `docs(research): deliver v0.7.6 benchmark dataset and scientific findings`
+
+Do not push automatically.
+
+Do not force-push.
+
+Do not rewrite history.
+
+Do not amend frozen historical research evidence.
+
+Preserve all previous tracked research files and external native artifacts.
+
+The v0.7.5 handoff reported 22,679 protected historical tracked paths and some unavailable earlier native artifact records.
+
+Recheck availability accurately.
+
+Do not treat unavailable artifacts as authenticated during the new audit.
+
+Do not rerun historical campaigns merely to recreate unavailable files.
+
+---
+
+# 7. EXPERIMENT DIRECTORIES
+
+Create:
+
+`experiments/pipeline_v0.7.6/run_001/`
+
+`docs/pipeline_v0.7.6/`
+
+Use the existing `YD_ARTIFACT_ROOT` convention for large raw native ANSYS outputs.
+
+Suggested experiment subdirectories:
+
+- `audit/`
+- `literature/`
+- `protocol/`
+- `parameterized_generator/`
+- `design_catalog/`
+- `structural_calibration/`
+- `mechanical_qualification/`
+- `development_mechanics/`
+- `target_registration/`
+- `llm_trials/`
+- `conversation_capture/`
+- `randomized_assignment/`
+- `sequential_feedback/`
+- `conventional_optimizers/`
+- `mechanical_cache/`
+- `heldout_evaluation/`
+- `mesh_sensitivity/`
+- `statistical_analysis/`
+- `manuscript_figures/`
+- `reproducibility/`
+- `validation/`
+- `summary/`
+
+Adapt these paths to the existing repository conventions where appropriate.
+
+Do not create an unrelated new framework.
+
+Reuse existing qualified components wherever possible.
+
+---
+
+# 8. LITERATURE REVIEW AND PAPER POSITIONING
+
+Before finalizing the experimental protocol, conduct a focused literature audit.
+
+The purpose is to identify a defensible scientific contribution and prevent unsupported novelty claims.
+
+Investigate literature covering:
+
+1. Statistical microstructure characterization.
+2. Stochastic microstructure reconstruction.
+3. Structure–property relationships.
+4. Computational materials inverse design.
+5. Parametric microstructure optimization.
+6. Bayesian optimization and active learning in materials design.
+7. LLM-guided scientific optimization.
+8. LLM-based materials generation.
+9. LLM use of numerical or simulation feedback.
+10. Benchmarking LLM optimization against conventional algorithms.
+11. Reproducibility and controlled experimental design in LLM evaluation.
+12. Numerical verification of image-based finite-element micromechanics.
+
+Prioritize peer-reviewed primary studies, established reviews, and clearly labeled relevant preprints.
+
+The project has previously used Bostanabad et al. for microstructure characterization and reconstruction context. Verify the exact bibliographic record and relevance rather than copying an incomplete citation.
+
+For every retained source, record:
+
+- Full title.
+- Authors.
+- Publication year.
+- Venue.
+- DOI or stable source URL.
+- Publication status.
+- What the paper actually establishes.
+- Relevance to the proposed study.
+- Specific methodological distinctions from our research.
+
+Do not fabricate citations.
+
+Do not invent DOIs.
+
+Do not claim to have read a paper if only its title or abstract was available.
+
+If internet or literature access is unavailable, document the limitation and prepare a precise list of unresolved literature questions. Do not fabricate a research gap.
+
+The literature audit should inform the prospective experimental protocol.
+
+It must not become an indefinite prerequisite that prevents actual research execution.
+
+---
+
+# 9. CANDIDATE MANUSCRIPT CONTRIBUTION
+
+A potential working paper title is:
+
+**Evaluating Mechanical Feedback in Large Language Model-Guided Microstructure Inverse Design: A Controlled Comparison of Generative Code Revision and Constrained Parametric Optimization**
+
+This is a provisional title.
+
+Do not claim a direct controlled comparison between unrestricted code revision and parametric optimization unless such a comparison is actually executed.
+
+A more conservative alternative is:
+
+**Benchmarking Large Language Model-Guided Parametric Microstructure Inverse Design Using Finite-Element Mechanical Feedback**
+
+The paper should potentially establish:
+
+1. A reproducible framework connecting stochastic microstructure generation to actual finite-element evaluation.
+2. Evidence of the limitations of unrestricted LLM-authored generator revision.
+3. A fixed, morphology-constrained parametric representation.
+4. A controlled sequential LLM mechanical-feedback benchmark.
+5. Comparison with conventional optimization under matched mechanical evaluation budgets.
+6. Quantification of stochastic variability, structural failures, target-property accuracy, and numerical sensitivity.
+
+The final paper contribution must be determined from the literature review and actual results.
+
+Do not claim:
+
+- First-ever LLM materials optimization.
+- First-ever LLM mechanical feedback.
+- Novelty merely because ChatGPT and ANSYS were used together.
+- A generalized LLM advantage without adequate evidence.
+
+A well-controlled negative result or benchmarking study may be a meaningful contribution.
+
+---
+
+# 10. PRIMARY MATERIAL FAMILY
+
+Continue using P3.
+
+P3 is an authenticated microscopy-derived dispersed-inclusion composite field.
+
+Native phase labels:
+
+- 1 = matrix-like solid.
+- 5 = reinforcement-like solid.
+
+Both phases are solid.
+
+Image dimensions:
+
+`256 × 256`
+
+Exact phase composition:
+
+- Total pixels = 65,536.
+- Reinforcement pixels = 20,731.
+- Matrix pixels = 44,805.
+
+Reinforcement fraction:
+
+`0.3163299560546875`
+
+Preserve the scientific limitations:
+
+- P3 is one morphology-selected microscopy crop.
+- The selected source is a supplied horizontally flipped augmentation.
+- Phase-5 chemical identification remains provisional.
+- Actual microscopy pixel calibration is unknown.
+- The reference is not a qualified representative volume element.
+- Constituent properties remain illustrative.
+
+Do not introduce another material family in the primary benchmark.
+
+F1 extension may become a later research milestone.
+
+---
+
+# 11. FROZEN MECHANICAL MODEL
+
+Retain the verified P3 constitutive and boundary-condition model.
+
+Computational domain:
+
+- Width = 1 mm.
+- Height = 1 mm.
+- Thickness = 1 mm.
+
+These are computational conventions.
+
+Matrix-like solid:
+
+- E = 1000 MPa.
+- ν = 0.30.
+
+Reinforcement-like solid:
+
+- E = 10000 MPa.
+- ν = 0.30.
+
+Element:
+
+- PLANE182.
+- KEYOPT(1)=0.
+- KEYOPT(3)=3.
+- KEYOPT(6)=0.
+
+Verify the exact inherited settings.
+
+Analysis:
+
+- Plane stress.
+- Small-strain linear elasticity.
+- Linear static.
+- NLGEOM OFF.
+- Perfectly bonded interfaces through shared nodes.
+
+Boundary conditions:
+
+- Bottom-edge UY=0.
+- Prescribed negative top-edge UY.
+- One minimal UX pin.
+- Free lateral motion.
+- No contact between bonded material phases.
+
+Maximum engineering compression:
+
+`0.005`
+
+Equivalent to 0.5%.
+
+The primary response remains apparent vertical elastic modulus under the registered finite-domain loading conditions.
+
+Do not describe it as a complete homogenized elastic tensor.
+
+---
+
+# 12. EXACT COMPOSITION AND STRUCTURAL FEASIBILITY
+
+Reuse the byte-identical frozen v0.7.3 morphology envelope.
+
+Reported policy SHA-256:
+
+`3a72f0286033e5cd2169d29754d6d0641483bbf0733cb3556fa4cfaa43bb2156`
+
+Verify the actual file identity.
+
+Every accepted generated realization must satisfy:
+
+- Correct array shape.
+- Correct dtype.
+- Native labels 1 and 5.
+- Exact 20,731 reinforcement pixels.
+- Exact 44,805 matrix pixels.
+- Matrix connectivity.
+- Reinforcement nonspanning under registered connectivity rules.
+- Appropriate connected-region populations.
+- Shape and shape-tail constraints.
+- Orientation organization constraints.
+- Directional spatial-correlation constraints.
+- Strip-occupancy constraints.
+- Gap-tolerant near-spanning constraints.
+- Registered runtime limits.
+- Stochastic diversity.
+
+Use the actual numerical thresholds.
+
+Do not reconstruct approximate thresholds from this prompt.
+
+Do not relax the morphology envelope to make parametric optimization easier.
+
+The historical lane-forming structures must remain outside the intended v0.7.3-derived morphology family.
+
+Do not change their original v0.7.2 acceptance records.
+
+---
+
+# 13. FIXED PARAMETRIC GENERATOR
+
+Start from the authenticated v0.7.4 researcher-prepared bounded-morphology adaptation or another directly derived verified implementation.
+
+Reported source identity:
+
+`P3_B02_EXACT_BOUNDED_MORPHOLOGY_RESEARCHER_ADAPTATION_V074`
+
+Reported SHA-256:
+
+`190d01bd8af82af6a2682d290b93ef11de8db047218fecd12af1d33e12adef11`
+
+Verify these identities.
+
+Preserve historical code.
+
+Create a new versioned parametric generator.
+
+Recommended identifier:
+
+`P3_PARAMETRIC_FROZEN_V076`
+
+The generator should expose a small number of meaningful morphology controls.
+
+The purpose is to allow mechanical optimization without requiring the LLM to rewrite the source code.
+
+The generator must be:
+
+- Deterministic for a given seed and parameter vector.
+- Stochastic across distinct seeds.
+- Exact-composition.
+- Finite and nonperiodic.
+- Bounded in runtime and candidate generation.
+- Scientifically interpretable.
+- Independent of the mechanical solver.
+- Independent of stored mechanical results.
+
+Do not allow the LLM to modify the frozen source.
+
+---
+
+# 14. DESIGN PARAMETERS
+
+Investigate a compact parameterization based on the previous controlled variants.
+
+Recommended primary controls:
+
+## A. Inclusion aspect-ratio scale
+
+Adjust the tendency toward moderately elongated inclusions.
+
+Maintain the registered upper-tail shape requirements.
+
+## B. Orientation concentration and preferred direction
+
+Allow:
+
+- Approximately random axial orientation.
+- Moderate horizontal preference.
+- Moderate vertical preference.
+
+Maintain the registered alignment and long-range spatial-organization constraints.
+
+## C. Spatial dispersion
+
+If the existing generator supports it reliably, expose a limited control over particle clustering or correlated placement-field amplitude.
+
+Do not introduce an excessive number of parameters.
+
+Two or three scientifically meaningful controls are sufficient.
+
+For each parameter, document:
+
+- Mathematical definition.
+- Units or dimensionless interpretation.
+- Allowed range.
+- Default value.
+- Expected geometric effect.
+- Interaction with other controls.
+- Feasibility restrictions.
+
+Do not claim that changing one input parameter necessarily alters only one morphology descriptor.
+
+Measure actual changes.
+
+---
+
+# 15. GENERATOR INTERFACE
+
+Use a transparent interface such as:
+
+`generate_microstructure(seed, parameters)`
+
+where `parameters` contains the registered morphology-control values.
+
+Return:
+
+- NumPy ndarray.
+- Shape `(256,256)`.
+- Dtype `uint8`.
+- Native labels `{1,5}`.
+
+Use a local `numpy.random.default_rng(seed)`.
+
+Do not use global random seeding.
+
+Do not read reference masks during generation.
+
+Do not read mechanical result files.
+
+Do not call ANSYS.
+
+Do not perform hidden mechanical optimization.
+
+Do not use seed-specific cached output arrays.
+
+Do not allow external file, network, subprocess, or API access.
+
+The fixed generator may perform bounded internal geometry-feasibility selection.
+
+Use an explicit maximum candidate budget inherited from the qualified implementation where appropriate.
+
+Do not increase the candidate budget selectively for mechanically favorable parameter values.
+
+If no feasible geometry can be constructed, return a clearly classified deterministic failure.
+
+The evaluation harness must not repair the generated geometry.
+
+---
+
+# 16. FINITE DESIGN CATALOG
+
+For the primary v0.7.6 experiment, use a finite, frozen catalog of allowable parameter combinations.
+
+This is preferable to an unrestricted continuous parameter space for the first controlled study because:
+
+- It ensures identical action spaces for all methods.
+- It permits reliable mechanical caching.
+- It enables interpretable conventional optimization baselines.
+- It reduces unnecessary native solver execution.
+- It prevents LLM-generated parameter values from introducing unforeseen implementation behavior.
+- It enables a transparent finite-catalog reference optimum.
+
+Recommended initial catalog:
+
+Approximately 12 distinct parameter configurations.
+
+For example:
+
+| Parameter family | Example configurations |
+|---|---|
+| Shape | Baseline, moderately elongated, alternative moderate aspect scale |
+| Orientation | Neutral, horizontal bias, vertical bias |
+| Dispersion | Baseline placement, one or two controlled alternatives |
+
+Do not blindly use every factorial combination if that would create invalid geometries or excessive redundancy.
+
+A reasonable design is a 3 × 3 shape/orientation matrix plus several distinct dispersion variants.
+
+Register the actual parameter values after structural calibration and before new mechanical outcomes are inspected.
+
+Assign stable identifiers:
+
+`D00`, `D01`, `D02`, etc.
+
+Include one authenticated baseline-like configuration.
+
+Every method must select from the same frozen catalog.
+
+Do not permit a hidden larger action space for the LLM or conventional optimizer.
+
+---
+
+# 17. STRUCTURAL CALIBRATION OF THE CATALOG
+
+Before mechanical target experiments:
+
+1. Generate a prospectively fixed structural-calibration cohort for every candidate configuration.
+2. Measure exact composition.
+3. Evaluate the complete morphology envelope.
+4. Verify deterministic replay.
+5. Measure runtime.
+6. Measure stochastic diversity.
+7. Calculate relevant reference-relative morphology descriptors.
+8. Inspect actual geometry examples.
+
+Use a modest calibration budget, such as 8–12 seeds per candidate configuration.
+
+These are geometry-only calibration runs.
+
+They do not require ANSYS.
+
+Select the final catalog using structural feasibility and meaningful geometric variation, not favorable mechanical performance.
+
+Record:
+
+- All candidate configurations considered.
+- All calibration outcomes.
+- Reasons for exclusion.
+- Final admitted configurations.
+
+If a proposed parameter configuration repeatedly violates the frozen envelope, exclude it from the catalog before the mechanical experiment.
+
+Do not classify such exclusion as an LLM failure because the LLM has not yet selected that configuration.
+
+Once the catalog is frozen, later generation failures must remain in the experimental denominator.
+
+Do not silently exclude configurations after learning their mechanical performance.
+
+---
+
+# 18. MORPHOLOGY INTERPRETABILITY
+
+Produce a compact table and actual geometry mosaic showing how the registered parameters change morphology.
+
+Include:
+
+- Complete-region count.
+- Mean equivalent diameter.
+- Diameter variability.
+- Area-weighted aspect ratio.
+- Shape-tail statistics.
+- Axial orientation order.
+- Preferred orientation.
+- Directional correlation.
+- Strip occupancy.
+- Gap-tolerant organization.
+- Nearest-neighbor spacing.
+- Interface density.
+- Reference-relative descriptor errors.
+
+Include actual source images and generated arrays.
+
+The LLM and conventional methods may receive the same approved structural descriptions.
+
+Do not give one experimental arm privileged structural information.
+
+Maintain the distinction between input parameters and measured geometric descriptors.
+
+---
+
+# 19. MULTIPLE MECHANICAL TARGETS
+
+A paper should investigate more than a single target value.
+
+Previous studies repeatedly used 1640 MPa.
+
+For v0.7.6, use two primary numerical target tasks under the unchanged material model.
+
+Recommended targets:
+
+## Target A — Lower-stiffness task
+
+`E_target_A = 1640 MPa`
+
+## Target B — Higher-stiffness task
+
+`E_target_B = 1740 MPa`
+
+These proposed values are informed by historical v0.7.3 development results:
+
+- Horizontal-bias mean: approximately 1636.45 MPa.
+- Vertical-bias mean: approximately 1753.01 MPa.
+- Baseline mean: approximately 1691.64 MPa.
+
+The historical measurements were primarily H1 results and were based on small development ensembles.
+
+Therefore, they suggest plausible target regions but do not prove that these exact targets are attainable on H2 within the new catalog.
+
+Register the target-selection rule before new mechanical outcomes are used.
+
+The simplest preferred rule is to retain 1640 and 1740 MPa as fixed replication and extension targets, respectively.
+
+Verify limited fine-mesh attainability evidence before experimental model calls.
+
+If the catalog cannot support one target, report that limitation rather than silently substituting an easier value.
+
+Do not recreate the previous overly restrictive two-standard-deviation target gate.
+
+The experiment can remain meaningful even if a target is difficult or not fully attainable, provided the limitation and analysis are prospectively registered.
+
+Do not change either target after LLM trials begin.
+
+---
+
+# 20. TARGET ERROR AND SUCCESS METRICS
+
+For a target T and accepted apparent modulus E:
+
+`absolute_target_error = abs(E - T) / T`
+
+`signed_target_error = (E - T) / T`
+
+Use the same objective for all methods.
+
+The goal is target matching, not maximizing stiffness.
+
+Retain a ±2% target-hit band for continuity with previous research.
+
+Target A band:
+
+`1607.2–1672.8 MPa`
+
+Target B band:
+
+`1705.2–1774.8 MPa`
+
+Also report a ±1% diagnostic hit rate.
+
+The primary continuous score should be the mean all-attempt capped absolute relative target error.
+
+For an accepted result:
+
+`loss = min(abs(E - T) / T, 0.10)`
+
+For a failed generation or unaccepted mechanical result:
+
+`loss = 0.10`
+
+Retain the historical 10% convention for comparability.
+
+Report:
+
+- Uncapped accepted-only target error.
+- All-attempt target-hit rate.
+- Accepted-only target-hit rate.
+- Exact composition rate.
+- Structural feasibility.
+- Mechanical acceptance.
+- Modulus variability.
+- Signed target bias.
+
+Conduct prespecified 5% and 20% cap/failure-penalty sensitivity analyses.
+
+Do not optimize the scoring convention after observing the results.
+
+---
+
+# 21. H2 AS THE PRIMARY MECHANICAL MESH
+
+The previous experiments found that small target-property improvements can change direction under mesh refinement.
+
+v0.7.5 showed:
+
+- Median absolute modulus shift of approximately 0.484%.
+- Five of twelve individual improvement directions changed under refinement.
+
+That is material to a target-error problem where many differences are less than 1%.
+
+Therefore:
+
+**Use H2 as the primary mechanical evaluation mesh in v0.7.6.**
+
+H1 remains useful for:
+
+- Regression tests.
+- Screening-route qualification.
+- Selected numerical comparisons.
+- Compatibility with historical evidence.
+
+Do not base the primary optimization conclusion on H1 and then refine only favorable candidates.
+
+The primary feedback measurements and final target-error outcomes should use the same registered H2 mechanics.
+
+Expected H2 mesh:
+
+- 262,144 elements.
+- 263,169 nodes.
+- Exact source geometry preserved by subdividing each source pixel into 2 × 2 elements.
+
+Do not confuse FE mesh refinement with image resampling.
+
+---
+
+# 22. QUALIFY AN EFFICIENT MECHANICAL OBJECTIVE EVALUATOR
+
+v0.7.5 produced approximately 139.73 GiB of new native solver artifacts.
+
+We should avoid repeatedly storing redundant full-field results and five-point curves for every sequential optimization query.
+
+The mechanical model is linear elastic.
+
+A qualified single nonzero strain checkpoint should be sufficient to measure the apparent modulus for routine optimization evaluation.
+
+At the registered strain:
+
+`epsilon = 0.005`
+
+calculate:
+
+`E_app = sigma_nominal / epsilon`
+
+Before using this method:
+
+1. Compare actual five-checkpoint fitted slopes against final-point secant moduli using historical authenticated results.
+2. Execute new paired native one-checkpoint versus five-checkpoint controls on predetermined representative P3 geometries.
+3. Verify identical material, mesh, boundary-condition, and nominal stress definitions.
+4. Verify reaction equilibrium.
+5. Verify strain energy.
+6. Verify independent result reopening.
+7. Register a numerical agreement tolerance that is small relative to the target accuracy being studied.
+
+A suggested starting tolerance is 0.05% relative modulus difference, subject to justified qualification.
+
+Do not loosen this tolerance after observing disagreement.
+
+If the one-checkpoint route cannot be independently qualified, retain the established five-checkpoint method.
+
+Do not manufacture stress–strain curves from one solved point.
+
+Use genuine full native stress–strain curves for the predetermined manuscript confirmation specimens.
+
+---
+
+# 23. NATIVE MECHANICAL EVIDENCE
+
+Even if routine evaluation uses one checkpoint, every accepted modulus must come from an actual licensed ANSYS solve.
+
+Require:
+
+- Correct source-array hash.
+- Correct phase counts.
+- Correct mesh.
+- Correct native material assignment.
+- Correct constraints.
+- Actual prescribed displacement.
+- Actual signed upper and lower reactions.
+- Correct nominal stress.
+- Reaction equilibrium.
+- Strain-energy consistency.
+- Valid native result file.
+- Independent RST reopening.
+- Native result hash.
+
+Do not replace the authoritative mechanical evaluator with:
+
+- Rule-of-mixtures estimates.
+- Surrogate predictions.
+- LLM-estimated modulus.
+- Interpolated historical measurements.
+- Unverified Python mechanics.
+
+Conventional optimizers may use surrogate models to choose candidate designs.
+
+The final objective must always be evaluated using actual ANSYS results.
+
+---
+
+# 24. MECHANICAL CACHE
+
+Because all methods will operate on the same finite parameter catalog, implement a shared deterministic mechanical-result cache.
+
+A cache entry must be identified by the complete scientific input identity, including:
+
+- Frozen generator hash.
+- Parameter configuration ID.
+- Exact parameter vector.
+- Stochastic seed.
+- Source-array hash.
+- Mesh level.
+- Material protocol.
+- Loading protocol.
+- Mechanical evaluator version.
+- Native solver configuration.
+
+Reuse an existing accepted result only if every relevant identity matches.
+
+Every cached objective must trace to an actual accepted licensed ANSYS result.
+
+Do not use stale results from a different generator or mesh.
+
+Separate:
+
+- Logical objective-evaluation requests made by an optimizer.
+- Unique native ANSYS solves.
+- Cache hits.
+- Independent readbacks.
+
+A cache hit reduces actual computation but still counts as an objective query in the optimizer's evaluation budget.
+
+Do not give a method extra free mechanical information merely because its selected design happens to be cached.
+
+---
+
+# 25. SEED PARTITIONS
+
+Use fresh prospectively registered seeds.
+
+Suggested partitions:
+
+Structural calibration:
+
+`8000–8011`
+
+Development mechanical evaluation:
+
+`8100–8103`
+
+Final held-out mechanical evaluation:
+
+`8200–8205`
+
+Numerical verification:
+
+Use a predetermined subset of the relevant registered seeds.
+
+Verify the entire historical seed registry before freezing these values.
+
+If collisions exist, replace them prospectively.
+
+Use identical development seed IDs across all candidate configurations and methods.
+
+Use identical held-out seed IDs across all final candidate selections.
+
+The design catalog may be calibrated using structural seeds.
+
+The optimization algorithms may query development mechanical responses.
+
+Final held-out mechanical responses must remain inaccessible until every experimental decision is frozen.
+
+Do not use held-out results to choose:
+
+- Parameter configurations.
+- Optimization strategies.
+- Feedback representations.
+- Conventional optimizer hyperparameters.
+- Winning methods.
+
+---
+
+# 26. GENERATOR-LEVEL OBJECTIVE
+
+The object being optimized is a stochastic generator configuration, not one particular microstructure.
+
+For a parameter configuration θ and target T, define the development objective using the registered development seed set:
+
+`L_dev(theta, T) = mean_seed(loss(E(theta, seed), T))`
+
+Define the final held-out objective analogously using the independent held-out seeds.
+
+A successful design configuration should produce a distribution of structures that is reasonably close to the target.
+
+Do not optimize a single favorable realization and then generalize its result to the generator.
+
+Report:
+
+- Mean modulus.
+- Standard deviation.
+- Mean absolute target error.
+- Mean-property bias.
+- Feasibility.
+- Target-hit probability estimated from the registered realizations.
+
+Common random seed IDs do not establish identical particle coordinates across parameter configurations.
+
+Document whether changing parameters preserves any underlying random construction sequence.
+
+Do not falsely describe independently constructed particles as matched physical particles.
+
+---
+
+# 27. PRIMARY EXPERIMENTAL ARMS
+
+Implement the following primary arms.
+
+## Arm A — LLM-IF
+
+An LLM selects parameter configurations and receives actual measured mechanical results following each registered development query.
+
+It can revise its design choice using those measurements.
+
+## Arm B — LLM-NF
+
+An LLM receives:
+
+- The same parameter catalog.
+- The same structural descriptions.
+- The same target.
+- The same material and boundary-condition assumptions.
+- The same number of design-selection turns.
+- The same permitted structural feedback.
+
+It does not receive measured mechanical responses.
+
+It can revise its selections using its prior physical reasoning.
+
+## Arm C — Conventional random search
+
+A conventional search procedure selects allowable configurations without using an LLM.
+
+It receives the same permitted number of mechanical evaluations and selects a final configuration according to a prospectively defined rule.
+
+## Arm D — Conventional model-based optimization
+
+A simple, transparent numerical optimizer uses measured development responses to select candidate configurations under the same mechanical query budget.
+
+Potential implementation:
+
+- Gaussian-process-based discrete Bayesian optimization.
+- A transparent regularized response-surface method.
+- Another justified low-dimensional model-based optimizer.
+
+Choose and freeze the exact algorithm before the LLM trials begin.
+
+The scientific comparison is not limited to IF versus NF.
+
+It must also address whether LLM-guided selection offers advantages over conventional search.
+
+---
+
+# 28. IMPORTANT COMPARABILITY DISTINCTIONS
+
+The main controlled treatment comparison is LLM-IF versus LLM-NF.
+
+Both are LLM decision-making processes using the same fixed representation.
+
+The conventional methods provide algorithmic benchmarks.
+
+Do not claim that conventional optimizer runs are independent LLM trials.
+
+Do not pretend that deterministic optimizers produce independent scientific replicates merely because their results are replayed many times.
+
+The finite design catalog is shared across methods.
+
+Consequently, different methods may select the same configuration and receive identical mechanical outcomes.
+
+Preserve this shared-outcome structure in the analysis.
+
+The conclusions are conditional on:
+
+- This generator.
+- This design catalog.
+- These targets.
+- These seed cohorts.
+- This mechanical model.
+- The registered LLM interface.
+- The registered query budget.
+
+Do not generalize to all material design problems.
+
+---
+
+# 29. EXPERIMENTAL BUDGET PER OPTIMIZATION TRAJECTORY
+
+Use a compact sequential design-selection experiment.
+
+Each LLM conversation receives:
+
+## Turn 1 — Initial design selection
+
+Provide the design catalog, objective, constraints, and mechanical model.
+
+Ask the model to select one configuration.
+
+Evaluate that configuration on the registered development seeds.
+
+## Turn 2 — First revised design selection
+
+For IF:
+
+Provide actual measured development results for its first selection.
+
+For NF:
+
+Provide the corresponding structural and feasibility information without measured mechanics.
+
+Ask the model to select its second configuration.
+
+Evaluate the second configuration on the same development seeds.
+
+## Turn 3 — Final design selection
+
+For IF:
+
+Provide the actual measured results of its second development selection, with the earlier response still available in the same conversation.
+
+For NF:
+
+Provide the equivalent nonmechanical continuation.
+
+Ask the model to commit to one final configuration.
+
+This final configuration may repeat an earlier selection.
+
+Do not require the model to change its design if the available information suggests that the previous configuration is appropriate.
+
+Freeze the final choice.
+
+Do not provide the final held-out results to the model.
+
+This produces:
+
+- Three design decisions.
+- Two development feedback opportunities.
+- One final selection.
+- Two possible mechanical development queries per trajectory.
+
+Use this same evaluation budget for conventional methods.
+
+Each configuration query represents a fixed cohort of stochastic development realizations, not a single selectively chosen specimen.
+
+---
+
+# 30. SAME-CONVERSATION REQUIREMENT
+
+Every LLM trial must retain its original conversation.
+
+The chronological structure is:
+
+- User: initial task.
+- Assistant: initial parameter selection.
+- User: first feedback/control message.
+- Assistant: second parameter selection.
+- User: second feedback/control message.
+- Assistant: final parameter selection.
+
+All three assistant decisions belong to the same original conversation.
+
+Do not create a new conversation for feedback.
+
+Do not attach the earlier response to a fresh chat as a substitute for conversational continuity.
+
+Do not add troubleshooting turns.
+
+Do not request extra optimization attempts.
+
+Do not regenerate responses.
+
+If a conversation cannot be resumed, record the continuity failure.
+
+Preserve:
+
+- Conversation ID.
+- Canonical or observed URL.
+- Exact chronological messages.
+- Actual model outputs.
+- Available model/effort information.
+- Prompt and response hashes.
+- Interface deviations.
+
+This preserves the same iterative workflow used in the earlier Young Dawgs experiments.
+
+---
+
+# 31. TRIAL COUNT
+
+Preferred primary experiment:
+
+- Six independent IF conversations for Target A.
+- Six independent NF conversations for Target A.
+- Six independent IF conversations for Target B.
+- Six independent NF conversations for Target B.
+
+Total:
+
+**24 independent LLM conversations.**
+
+Each contains three assistant design decisions.
+
+Maximum planned genuine assistant responses:
+
+**72.**
+
+This produces twelve randomized matched pairs across the two target tasks.
+
+The study remains a modest benchmark rather than a definitive high-powered evaluation.
+
+Before collecting model responses, assess operational feasibility.
+
+If ordinary ChatGPT limits make 24 conversations impractical, a smaller balanced pilot may be prospectively registered, with a suggested minimum of four matched pairs per target.
+
+Do not reduce the sample size after seeing unfavorable feedback outcomes.
+
+Do not selectively expand only an arm that appears promising.
+
+Perform a sample-size and precision assessment.
+
+Use the v0.7.5 between-pair variation as contextual evidence, but do not assume it transfers directly to the new fixed-parametric task.
+
+Identify the approximate effect magnitude the proposed design could reasonably distinguish.
+
+Do not claim statistical power that has not been justified.
+
+---
+
+# 32. MATCHED RANDOMIZED ASSIGNMENT
+
+Retain the improved v0.7.5 assignment strategy.
+
+For each target separately:
+
+1. Create all registered independent conversations.
+2. Submit the identical initial task for that target.
+3. Capture every initial configuration selection.
+4. Obtain actual development objective values privately.
+5. Freeze pretreatment outcomes.
+6. Match conversations into pairs using pretreatment mechanical performance and feasibility.
+7. Randomize one member of each pair to IF and the other to NF.
+8. Freeze allocation before any treatment-specific feedback is delivered.
+
+Prefer exact matching by initial configuration where possible.
+
+If multiple conversations choose the same initial configuration, they share the same deterministic development outcomes.
+
+This provides a particularly clean opportunity for matching.
+
+Otherwise, match using:
+
+- Initial target loss.
+- Initial feasibility.
+- Stable trial ID as a final tie-breaker.
+
+Register the matching algorithm and randomization seed.
+
+Do not assign all stronger initial choices to the feedback arm.
+
+Do not exclude initially poor choices.
+
+Do not rematch after revision outcomes are observed.
+
+---
+
+# 33. CHATGPT CONTEXT CONTROL
+
+Conduct a genuine interface preflight.
+
+Use the same exposed model and reasoning-effort settings across all experimental conversations where possible.
+
+Use a consistent standalone or otherwise verified conversation environment.
+
+Avoid moving conversations between projects during the experiment.
+
+Do not introduce project-specific context differently between arms.
+
+Do not change account-wide memory, personalization, or privacy settings without explicit user authorization.
+
+If a context-isolated mode is available and supports the complete same-thread workflow, consider it.
+
+Verify actual functionality rather than assuming isolation.
+
+Where possible, execute the experimental arms within the same documented model-interface configuration and time window.
+
+Record:
+
+- Visible model selection.
+- Visible reasoning setting.
+- Conversation environment.
+- Project membership.
+- Available memory/context information.
+- Submission order.
+- Time window.
+- Context limitations.
+
+Exact backend identity and routing may remain unavailable.
+
+State that honestly.
+
+Do not claim that ordinary ChatGPT conversations are independent in a stronger sense than the evidence supports.
+
+---
+
+# 34. LLM OUTPUT CONTRACT
+
+Unlike the earlier studies, do not request a complete Python generator.
+
+The fixed generator already exists.
+
+The LLM should return a compact structured design decision.
+
+For example:
+
+```json
+{
+  "configuration_id": "D07",
+  "rationale": "A moderate horizontal orientation bias is expected to reduce apparent vertical stiffness.",
+  "expected_direction": "decrease"
+}
+```
+
+Use an exact registered schema.
+
+The only executable design choice is `configuration_id`.
+
+The rationale is captured for exploratory scientific interpretation.
+
+It is not executed.
+
+Do not ask the model to reveal private chain-of-thought.
+
+A short scientific explanation of its selected design is sufficient.
+
+Do not let the model:
+
+- Return arbitrary new parameter values.
+- Rewrite the generator.
+- Call external tools.
+- Access the mechanical cache.
+- Evaluate candidate structures directly.
+- Modify morphology constraints.
+- Request unlimited additional evaluations.
+
+The task is selecting a configuration within the same frozen design catalog available to all methods.
+
+---
+
+# 35. INVALID LLM DECISIONS
+
+Register a deterministic parsing and acceptance policy.
+
+Valid response:
+
+- Exactly one identifiable allowed configuration.
+- Required structured fields satisfied.
+- No ambiguous competing choices.
+
+Invalid response:
+
+- Unknown configuration ID.
+- Missing design selection.
+- Multiple incompatible final choices.
+- Unusable or incomplete response.
+
+Do not manually infer the model's intended parameter choice from ambiguous prose.
+
+Do not repair an invalid response.
+
+Do not ask the model to try again.
+
+Record invalid decisions as experimental failures.
+
+For subsequent turns, use a prospective common policy:
+
+- Report that no valid mechanical query was executed.
+- Provide no fabricated mechanical measurement.
+- Preserve the remaining registered opportunity to make a new valid selection.
+
+A model may recover from an earlier invalid choice during its already scheduled next turn.
+
+Do not create an additional turn to enable recovery.
+
+For a final invalid choice, apply the registered complete-attempt failure convention.
+
+---
+
+# 36. INFORMATIVE MECHANICAL FEEDBACK CONTENT
+
+The IF feedback should contain actual mechanical response data from the selected configuration's development cohort.
+
+Include:
+
+- Configuration ID.
+- Frozen parameter values.
+- Actual structural descriptors.
+- Number of attempted realizations.
+- Number of feasible realizations.
+- Actual H2 apparent moduli.
+- Signed target errors.
+- Absolute target errors.
+- Mean modulus.
+- Modulus variability.
+- Mean target loss.
+- Target-hit count.
+- Relevant numerical-sensitivity information available under the common protocol.
+
+The feedback must distinguish measured quantities from design assumptions.
+
+Do not provide unsupported causal interpretations.
+
+Do not manually tell the LLM which next candidate is optimal.
+
+The model must choose its next configuration.
+
+Because the mechanics are linear elastic, a compact measured scalar-response table is appropriate for the primary treatment.
+
+Actual native stress–strain curves should be retained for the predetermined confirmation specimens.
+
+Do not artificially inflate the feedback packet with redundant five-point information simply to make it appear richer.
+
+---
+
+# 37. MATCHED NO-MECHANICAL-FEEDBACK CONTENT
+
+The NF continuation receives:
+
+- Its selected configuration ID.
+- The same parameter definitions.
+- The corresponding structural descriptors.
+- Generation feasibility.
+- Generation runtime if registered.
+- The same target.
+- The same mechanical assumptions.
+- The same opportunity to select the next configuration.
+
+NF does not receive:
+
+- Actual apparent modulus.
+- Measured stress–strain data.
+- Target errors derived from mechanical measurements.
+- Mechanical-response rankings.
+- Mechanical variability.
+- Whether a configuration is mechanically close to the target.
+- Hidden mechanically derived hints.
+
+The same measured structural information should be available to both arms.
+
+Do not withhold basic physics from NF.
+
+The intended intervention is measured mechanical information.
+
+Do not provide fabricated or shuffled mechanical values to NF.
+
+---
+
+# 38. PROMPT MATCHING
+
+Create a common initial prompt for each target.
+
+Create common continuation templates.
+
+The intended difference between IF and NF should be the measured mechanical information.
+
+Keep identical:
+
+- Design catalog.
+- Target.
+- Material model.
+- Mechanical boundary conditions.
+- Structural descriptor definitions.
+- Output schema.
+- Number of decision turns.
+- Number of development queries.
+- Permitted design actions.
+- Final selection rule.
+
+Do not artificially pad NF with meaningless text to equalize token count.
+
+Document the actual prompt-content differences.
+
+Freeze template definitions before model execution.
+
+The response-dependent numerical data may be populated after actual mechanical evaluation, using the frozen schema.
+
+Audit the populated messages.
+
+---
+
+# 39. NO MECHANICAL RESULT LEAKAGE
+
+The LLM must not access:
+
+- The complete mechanical-response catalog.
+- The evaluator cache.
+- Other trials' mechanical responses.
+- Other trials' design selections.
+- Held-out seeds.
+- Held-out outcomes.
+- Conventional optimizer results.
+- The best-known candidate configuration.
+- Internal target-selection calculations identifying favorable configurations.
+
+The common initial task may explain the scientific context and material properties.
+
+Do not include historical measured geometry–mechanics data in only one initial prompt.
+
+For the primary benchmark, prefer omitting historical numerical response tables from all initial prompts so that the treatment specifically concerns sequential measurements.
+
+If historical response information is supplied, it must be identical across methods and prospectively registered.
+
+Document that the targets themselves were informed by historical data.
+
+Do not claim complete model ignorance of prior Young Dawgs context if account-level context cannot be isolated.
+
+---
+
+# 40. CONVENTIONAL BASELINE 1 — RANDOM SEARCH
+
+Implement a simple random-search benchmark.
+
+It must use the same parameter catalog and mechanical evaluation budget.
+
+Recommended procedure:
+
+1. Select an initial configuration.
+2. Evaluate it on the registered development cohort.
+3. Randomly choose a second allowable configuration.
+4. Evaluate it.
+5. Return the configuration with the lower measured development loss.
+
+This is a conventional measured-response random-search baseline.
+
+It is not equivalent to the no-feedback LLM control because random search is permitted to use measured values to select its incumbent.
+
+Optionally include a separate no-measurement random-selection benchmark.
+
+For fair comparisons, consider conditioning conventional benchmark runs on the actual initial configurations selected in the corresponding LLM trials.
+
+This allows the conventional method to begin from the same initial design.
+
+Document the matching convention.
+
+Because the catalog is finite, random search may also be evaluated by exact enumeration of its possible draws, provided each logical trajectory respects the two-query budget.
+
+Do not count enumerated trajectories as independent LLM trials.
+
+---
+
+# 41. CONVENTIONAL BASELINE 2 — MODEL-BASED OPTIMIZATION
+
+Implement one conventional model-based optimizer.
+
+A practical candidate is discrete Bayesian optimization over the frozen parameter catalog.
+
+Use a compact, auditable implementation.
+
+The model should operate on:
+
+- Registered normalized parameter values.
+- Common available structural descriptors, if included prospectively.
+- Actual development mechanical observations already queried.
+
+Possible components:
+
+- Gaussian-process regression.
+- A fixed kernel or prospectively registered hyperparameter policy.
+- A target-loss acquisition function.
+- Expected improvement or an equivalent transparent acquisition rule.
+
+For the two-query budget:
+
+1. Evaluate the initial configuration.
+2. Select the second configuration using the registered acquisition rule.
+3. Observe its actual measured response.
+4. Select the final configuration using the registered final recommendation rule.
+
+The final recommendation may be an evaluated incumbent or a model-predicted configuration, depending on the rule frozen before execution.
+
+Allow the same final-selection action space available to the LLM.
+
+Do not tune the optimizer using the final held-out dataset.
+
+Do not use a surrogate trained on the entire mechanical catalog and then describe it as a two-query optimizer.
+
+Hyperparameters, prior assumptions, tie-breaking, and numerical handling must be explicit.
+
+If Bayesian optimization is poorly suited to the very small query budget, justify a simpler numerical model.
+
+Do not weaken the conventional baseline simply to make the LLM look competitive.
+
+---
+
+# 42. OPTIONAL PHYSICS-BASED HEURISTIC
+
+A third conventional baseline may be valuable.
+
+Implement a simple physical-reasoning heuristic if it can be specified prospectively.
+
+For example:
+
+- Favor moderate horizontal orientation for lower vertical modulus.
+- Favor moderate vertical orientation for higher vertical modulus.
+
+The exact decision rule must be documented before the experimental outcomes are inspected.
+
+The heuristic may use the same known constituent properties and parameter descriptions supplied to the LLM.
+
+If allowed to use measured mechanical observations, it must obey the same query budget.
+
+This can help distinguish whether the LLM contributes more than an elementary mechanics-based design rule.
+
+Do not let this optional baseline delay the primary IF/NF and model-based comparisons.
+
+---
+
+# 43. FINITE-CATALOG REFERENCE OPTIMUM
+
+After all optimizer decisions are frozen, evaluate the remaining design catalog configurations on the held-out seed set if resources permit.
+
+This provides an empirical reference optimum within the finite registered catalog.
+
+For each target:
+
+`L_catalog_best(T) = min_theta L_heldout(theta, T)`
+
+For each method's final selected configuration:
+
+`catalog_regret = L_heldout(selected_theta, T) - L_catalog_best(T)`
+
+This measures how close the chosen configuration comes to the best observed configuration in the registered finite catalog.
+
+Important:
+
+- The reference optimum is determined using held-out outcomes.
+- It must never be made available during optimization.
+- It has hindsight access unavailable to the experimental methods.
+- It is not a fair budget-matched optimizer.
+- It is a diagnostic performance reference.
+- It is not the global optimum over all possible microstructures.
+
+If the complete catalog cannot be evaluated, report a partial observed reference optimum with the appropriate limitations.
+
+Do not call a partial catalog minimum the definitive optimum.
+
+---
+
+# 44. FAIR COMPUTATIONAL BUDGET COMPARISON
+
+For every optimization method, report:
+
+- Number of logical development objective queries.
+- Number of selected parameter configurations.
+- Number of unique configurations evaluated.
+- Number of stochastic development realizations per query.
+- Number of failed geometry attempts.
+- Actual unique ANSYS solves.
+- Cache hits.
+- LLM response count where applicable.
+- Generator runtime.
+- Optimization computation time.
+- Available model-invocation time.
+- Native solver time.
+
+Do not equate cached mechanical evaluations with zero information cost.
+
+Do not compare a two-query LLM against a conventional optimizer trained on an unlimited mechanical database.
+
+Do not compare a budget-limited conventional optimizer against an LLM given unlimited mechanical feedback.
+
+The primary benchmark concerns comparable access to mechanical objective evaluations.
+
+Also distinguish mechanical-evaluation efficiency from total wall-clock or model-inference cost.
+
+Do not invent token counts, API costs, or backend information.
+
+---
+
+# 45. FINAL HELD-OUT EVALUATION
+
+After all LLM and conventional method decisions are frozen:
+
+Evaluate every distinct selected final configuration on the registered held-out seeds.
+
+Also evaluate the initial configurations required for within-trajectory comparisons.
+
+Where practical, evaluate second-turn configurations as a secondary trajectory analysis after all decisions are frozen.
+
+Use actual H2 mechanics.
+
+For each parameter configuration:
+
+- Generate each registered held-out realization.
+- Verify deterministic replay.
+- Verify exact composition.
+- Evaluate morphology.
+- Preserve failures.
+- Build H2 mesh.
+- Execute actual native mechanics.
+- Independently verify the result.
+- Calculate target errors for the relevant target tasks.
+
+If multiple methods choose the same configuration, reuse the authenticated mechanical outcomes.
+
+Do not regenerate the same configuration and seed under a different identity merely to inflate solve counts.
+
+The same geometry and mechanical results may legitimately contribute to multiple optimization trajectories.
+
+Preserve the shared data structure.
+
+---
+
+# 46. PRIMARY LLM FEEDBACK COMPARISON
+
+For each independent conversation j, calculate:
+
+`L_initial,j`
+
+and:
+
+`L_final,j`
+
+using the independent held-out cohort.
+
+Define:
+
+`improvement_j = L_initial,j - L_final,j`
+
+Positive improvement indicates reduced target loss.
+
+Within each randomized matched pair:
+
+`pair_effect = improvement_IF - improvement_NF`
+
+The primary feedback-effect estimate is the mean pair effect across the registered target strata.
+
+If both target strata contain equal pair counts, the simple mean of pair effects gives equal target weighting.
+
+If unequal counts were prospectively registered, explicitly define the target weighting before model calls.
+
+Report:
+
+- Every individual trial.
+- Every matched pair.
+- Target-specific effects.
+- Overall matched effect.
+- Initial target loss.
+- Final target loss.
+- Structural feasibility.
+- Target-hit rate.
+- Between-trial variation.
+
+Use independent conversations as the units of LLM treatment assignment.
+
+The stochastic microstructure realizations are nested within configurations and are shared where configuration choices coincide.
+
+Do not pool all mechanical realizations as independent LLM observations.
+
+---
+
+# 47. LLM VERSUS CONVENTIONAL OPTIMIZER COMPARISON
+
+For each target, compare:
+
+- LLM-IF.
+- LLM-NF.
+- Random search.
+- Conventional model-based optimization.
+- Optional physical heuristic.
+
+Primary benchmarking outcomes:
+
+- Final held-out target loss.
+- Improvement relative to initial configuration.
+- All-attempt target-hit rate.
+- Structural feasibility.
+- Catalog regret.
+- Mechanical query efficiency.
+
+Where conventional trajectories are initialized from the same configurations as the LLM trials, report matched-start comparisons.
+
+Do not claim statistical independence for repeated deterministic conventional results.
+
+For random search, distinguish uncertainty associated with its randomized choices from uncertainty associated with the finite mechanical realization cohort.
+
+A result in which conventional optimization performs better than the LLM is scientifically useful.
+
+Do not change the conventional algorithms after observing which method wins.
+
+---
+
+# 48. SEQUENTIAL OPTIMIZATION ANALYSIS
+
+Study how design choices evolve across the three registered decisions.
+
+For every trajectory, report:
+
+- Initial configuration.
+- Second selected configuration.
+- Final configuration.
+- Whether the model repeated an earlier choice.
+- Development loss after each measured query.
+- Held-out loss of each selected configuration, where retrospectively evaluated.
+- Final improvement.
+- Whether the final recommendation corresponds to the best previously evaluated candidate.
+- Whether the optimizer selected an unexplored configuration.
+
+Produce actual convergence or decision-trajectory figures.
+
+Do not call the held-out trajectory measurements information that was available during the optimization.
+
+Distinguish:
+
+- Observed development feedback during the trial.
+- Retrospective held-out evaluation after decisions were frozen.
+
+---
+
+# 49. LLM DESIGN-DECISION INTERPRETATION
+
+The structured LLM responses include concise scientific rationales.
+
+Perform an exploratory analysis of the stated design reasoning.
+
+Potential categories:
+
+- Reinforcement alignment.
+- Inclusion elongation.
+- Spatial dispersion.
+- Load-transfer reasoning.
+- Correction toward the target.
+- Maintaining a previously successful design.
+- Response to measured deviation.
+- Unsupported or incorrect mechanical assumptions.
+
+Define a coding scheme before inspecting final method-performance results where practical.
+
+Do not infer the model's hidden reasoning from a short response.
+
+Analyze only its stated rationale and observable decisions.
+
+Do not treat plausible explanations as proof that the model actually used the corresponding mechanism internally.
+
+If human or automated rationale coding is used, document who or what performed it and its limitations.
+
+This is a secondary exploratory analysis, not the primary causal outcome.
+
+---
+
+# 50. STATISTICAL ANALYSIS
+
+The primary randomized comparison uses independent LLM conversations matched within target strata.
+
+Use appropriate trial-level and matched-pair analysis.
+
+Report:
+
+- Effect magnitude.
+- Mean and median pair effect.
+- Between-pair variability.
+- Number of pairs favoring each arm.
+- Target-specific contrasts.
+- Primary overall contrast.
+
+An exact randomization-based test is appropriate if its assumptions are satisfied.
+
+Respect the actual within-pair assignment procedure and target strata.
+
+With twelve matched pairs, the possible treatment allocations are small enough for exact enumeration.
+
+If reporting an interval estimate, use a defensible method and explain its assumptions.
+
+Do not treat:
+
+- Stochastic realizations.
+- FE elements.
+- Strain checkpoints.
+- Mesh refinement levels.
+- Cache entries.
+- Repeated deterministic optimizer executions.
+
+as independent LLM treatment replicates.
+
+The proposed experiment may remain underpowered to detect subtle feedback effects.
+
+Do not interpret failure to reject a null hypothesis as evidence of equivalence.
+
+If discussing practical equivalence, prospectively define a scientifically meaningful effect margin and use an analysis capable of supporting such a conclusion.
+
+If the sample cannot support equivalence testing, report that limitation.
+
+---
+
+# 51. REGISTERED SENSITIVITY ANALYSES
+
+At minimum conduct:
+
+## A. Failure scoring
+
+Repeat comparisons using 5%, 10%, and 20% cap/failure-penalty conventions.
+
+## B. Accepted-only accuracy
+
+Report uncapped target errors among accepted outputs, with denominators.
+
+## C. Target-hit rates
+
+Compare ±1% and ±2% hit definitions.
+
+## D. Initial performance
+
+Report final-loss comparisons and within-trajectory improvement comparisons.
+
+## E. Target-specific comparison
+
+Analyze Target A and Target B separately.
+
+Do not conceal a target-by-method interaction by reporting only an overall mean.
+
+## F. Leave-one-pair-out analysis
+
+Evaluate sensitivity to each matched pair.
+
+## G. Protocol deviations
+
+Report the primary assigned-trial analysis and a clearly labeled strict-compliance sensitivity analysis.
+
+## H. Mechanical refinement
+
+Assess whether conclusions depend materially on the mesh level for the registered numerical verification subset.
+
+## I. Stochastic cohort sensitivity
+
+Examine variation across the registered held-out seeds without misrepresenting those seeds as independent treatment replicates.
+
+Do not selectively publish only analyses that favor the LLM.
+
+---
+
+# 52. ADDITIONAL MESH VERIFICATION
+
+Using H2 as the primary evaluator reduces, but does not eliminate, numerical uncertainty.
+
+Register a bounded numerical verification study.
+
+Include predetermined configurations representing:
+
+- Baseline-like morphology.
+- Horizontal-bias morphology.
+- Vertical-bias morphology.
+- A distinct shape or dispersion configuration.
+
+Use the same underlying categorical arrays at each mesh level.
+
+Compare H1 and H2 for the registered geometries.
+
+Where resources permit, implement a limited H3 refinement:
+
+- Four-by-four element subdivision of each source pixel.
+- Identical pixelated phase geometry.
+- Approximately 1,048,576 elements for a complete P3 square.
+
+H3 must not become another prolonged million-element mechanical campaign.
+
+It is a bounded small-strain linear verification study only.
+
+Before H3:
+
+- Estimate native memory and storage requirements.
+- Verify solver availability.
+- Register a small maximum number of cases.
+- Apply resource supervision.
+
+If H3 is impractical, preserve that limitation.
+
+Do not claim H2 is mesh-converged simply because it is finer than H1.
+
+Do not claim rigorous numerical error bounds from two or three mesh levels without a justified convergence analysis.
+
+---
+
+# 53. NUMERICAL RESOLUTION OF OPTIMIZATION EFFECTS
+
+For the registered refinement cases, calculate:
+
+- Apparent modulus at each mesh level.
+- Relative modulus change.
+- Target error at each level.
+- Target-hit status.
+- Change in estimated target error.
+- Relevant initial-to-final improvement sensitivity.
+
+Distinguish:
+
+- Effects that are large relative to observed discretization changes.
+- Effects that are comparable to numerical sensitivity.
+- Effects that reverse under refinement.
+- Cases with insufficient refinement evidence.
+
+The v0.7.5 study showed that sub-percent target-error differences can be sensitive to discretization.
+
+Do not make a strong mechanical superiority claim based on differences smaller than the observed numerical sensitivity.
+
+H2-based performance remains a valid defined numerical benchmark.
+
+However, distinguish superiority under the fixed H2 evaluator from a numerically converged physical-property advantage.
+
+---
+
+# 54. GENERATOR RELIABILITY ANALYSIS
+
+One purpose of the fixed representation is to investigate reliability.
+
+Report:
+
+- Structural calibration pass rates.
+- Development generation success.
+- Held-out generation success.
+- Exact composition.
+- Morphology violations.
+- Candidate-search exhaustion.
+- Runtime.
+- Diversity.
+- Invalid LLM design decisions.
+- Mechanical acceptance.
+
+Compare these results descriptively with historical unrestricted-code experiments.
+
+In v0.7.5, 21 of 24 generator versions qualified, and 18 held-out slots failed.
+
+The new fixed representation may avoid syntax and module-scope execution failures because the LLM is not writing executable code.
+
+However, the new experiment changes the task and representation.
+
+Do not claim a causal reliability advantage from a historical comparison alone.
+
+If a direct comparison between code revision and parameter selection is scientifically necessary for the paper, register a separate future contemporaneous representation experiment.
+
+Do not add it opportunistically after inspecting v0.7.6 outcomes.
+
+---
+
+# 55. GEOMETRY–MECHANICS DATASET
+
+Build a reusable dataset linking actual generated geometry to mechanical response.
+
+For every mechanically evaluated realization, retain:
+
+- Generator version.
+- Configuration ID.
+- Parameter vector.
+- Stochastic seed.
+- Source-array hash.
+- Exact phase counts.
+- Structural descriptors.
+- Reference-relative morphology errors.
+- Generation runtime.
+- Structural feasibility.
+- Mesh level.
+- Material protocol.
+- Boundary-condition protocol.
+- Apparent modulus.
+- Actual strain.
+- Actual reaction forces.
+- Nominal stress.
+- Elastic strain energy.
+- Mechanical acceptance.
+- Native result-file identity.
+
+Use both machine-readable CSV/JSON summaries and the established array storage conventions.
+
+Preserve explicit missing values for failed mechanical results.
+
+Do not insert artificial zero-valued moduli.
+
+Make the compact dataset sufficiently self-describing for use by another researcher.
+
+This dataset is an important deliverable even if no LLM method demonstrates superiority.
+
+---
+
+# 56. STRUCTURE–PROPERTY ANALYSIS
+
+Use the measured dataset to investigate relationships between morphology and apparent stiffness.
+
+Potential analyses:
+
+- Parameter configuration versus modulus.
+- Area-weighted aspect ratio versus modulus.
+- Preferred axial orientation versus modulus.
+- Orientation order versus modulus.
+- Directional correlation versus modulus.
+- Dispersion and nearest-neighbor spacing versus modulus.
+- Mechanical variability versus structural variability.
+
+Use actual observed data.
+
+Consider a simple interpretable regression or response-surface analysis.
+
+Distinguish:
+
+- In-sample descriptive fit.
+- Out-of-sample predictive performance.
+- Mechanistic interpretation.
+- Causal inference.
+
+Because multiple geometry descriptors may change together, do not claim that a univariate association establishes an isolated causal material-property relationship.
+
+Respect the nested configuration/seed structure.
+
+If training a surrogate for retrospective analysis, evaluate it on appropriate held-out configurations or seeds according to the stated generalization question.
+
+Do not use the retrospective surrogate as an unfairly informed primary conventional baseline.
+
+---
+
+# 57. PHASE LOAD SHARING AND MECHANISTIC INTERPRETATION
+
+For a small predetermined set of configurations, obtain complete actual native mechanical fields.
+
+Include:
+
+- Baseline-like configuration.
+- A horizontal-bias configuration.
+- A vertical-bias configuration.
+- A configuration selected by a registered optimization method, if its identity-selection rule was fixed prospectively.
+
+Extract:
+
+- Native UX and UY.
+- Axial stress.
+- Equivalent stress.
+- Native strain.
+- Phase-average axial stress.
+- Phase-specific stress percentiles.
+- Elastic strain-energy shares.
+- True-scale deformation.
+
+Use these results to investigate why different morphology configurations exhibit different apparent stiffness.
+
+Avoid relying on mesh-sensitive corner stress maxima.
+
+Use robust phase-specific summaries.
+
+Do not imply yielding, fracture, damage, or irreversible energy absorption under the linear-elastic constitutive model.
+
+Mechanical-field analysis should support interpretation rather than replace the primary objective comparison.
+
+---
+
+# 58. FULL NATIVE STRESS–STRAIN CONFIRMATION
+
+Although routine optimization queries may use a qualified one-checkpoint route, retain actual five-checkpoint mechanical responses for manuscript confirmation.
+
+Use the established strain levels:
+
+- 0.1%.
+- 0.2%.
+- 0.3%.
+- 0.4%.
+- 0.5%.
+
+Select a small predetermined confirmation cohort.
+
+Include representative parameter configurations and a balanced selection of final method outcomes according to a registered rule.
+
+Do not choose only successful IF results.
+
+Do not fabricate intermediate checkpoints from one final solved point.
+
+Compare fitted moduli with the qualified scalar evaluation route.
+
+Preserve actual:
+
+- Displacements.
+- Reactions.
+- Engineering strains.
+- Nominal stresses.
+- Native result hashes.
+
+The manuscript should retain direct stress–strain evidence, not merely a table of inferred properties.
+
+---
+
+# 59. F1 AND CROSS-FAMILY GENERALIZATION
+
+Preserve the completed F1 mechanical benchmark.
+
+F1 remains scientifically valuable because it establishes that the mechanical pipeline handles a different microscopy-derived family with matrix, fiber, and explicit void phases.
+
+However, do not begin a large F1 optimization campaign in v0.7.6.
+
+The primary purpose is to establish a defensible controlled optimization methodology in P3.
+
+A later paper-quality generalization study should investigate:
+
+- Whether the same feedback methodology works with F1.
+- Whether different geometric parameters matter in different material families.
+- Whether the optimizer transfers across distinct material contrasts and target properties.
+- Whether the relative value of LLM feedback changes with the complexity of the design problem.
+
+Do not claim cross-family optimization generalization from P3 results plus historical F1 mechanical reconstruction alone.
+
+Preserve F1 as a later independent validation opportunity.
+
+---
+
+# 60. PHYSICAL MODEL LIMITATIONS
+
+The current P3 mechanical model is a controlled numerical benchmark.
+
+Continue explicitly documenting:
+
+- Illustrative constituent properties.
+- Unknown true microscopy scale.
+- Provisional phase chemistry.
+- Finite-domain apparent stiffness.
+- One selected reference crop.
+- Idealized perfect bonding.
+- Two-dimensional plane stress.
+- Pixelated material boundaries.
+- Possible artificial corner-node load transfer.
+- Incomplete convergence evidence.
+- Absence of experimental calibration.
+- Absence of damage or failure laws.
+- Limited material-family generalization.
+
+For a future stronger materials-science paper, actual material calibration and independently selected microscopy fields may be valuable.
+
+Do not invent these data.
+
+Do not introduce arbitrary physical properties merely to make the current benchmark appear more realistic.
+
+The computational optimization study can be presented as a controlled numerical investigation with clearly stated assumptions.
+
+---
+
+# 61. RESOURCE AND STORAGE POLICY
+
+The completed v0.7.5 study used approximately:
+
+- 222 source solves.
+- 169.32 aggregate native minutes including readbacks.
+- 2.78 GiB peak sampled native process-tree RSS.
+- 139.73 GiB of new raw artifacts.
+
+The finite design catalog and shared mechanical cache should substantially reduce duplicated solves.
+
+For a catalog containing twelve configurations, four development seeds, and six held-out seeds:
+
+- Maximum distinct development geometries = 48.
+- Maximum distinct held-out geometries = 72.
+- Maximum primary catalog H2 evaluations = 120.
+
+This excludes qualification and additional mesh-verification cases.
+
+The actual number may be lower if not all configurations require evaluation.
+
+Do not run a new native solve for every LLM response when the scientific input is identical to an authenticated cached result.
+
+Before execution:
+
+1. Measure actual available disk space.
+2. Measure RAM.
+3. Estimate H2 and possible H3 artifact size.
+4. Estimate native runtime.
+5. Register a finite campaign budget.
+6. Preserve a substantial free-disk reserve.
+7. Plan a safe retention policy.
+
+Use existing resource supervision.
+
+Do not change pagefile settings.
+
+Do not terminate unrelated processes.
+
+Do not impose arbitrary memory limits unrelated to actual system pressure.
+
+Do not delete historical native evidence without explicit user authorization.
+
+---
+
+# 62. RESEARCH DATA RETENTION
+
+The growing raw artifact footprint is now a genuine project-management issue.
+
+Establish a scientifically defensible prospective retention policy for new v0.7.6 outputs.
+
+Preserve:
+
+- Frozen source arrays.
+- Generator source.
+- Solver inputs.
+- Native result files required for independent verification.
+- Actual result hashes.
+- Native execution logs.
+- Acceptance records.
+- Extracted compact mechanical tables.
+- Predetermined full-field datasets.
+- Reproduction instructions.
+
+Avoid:
+
+- Redundant duplicate raw result files.
+- Unnecessary repeated full-field exports.
+- Duplicate solves for identical scientific inputs.
+- Untracked temporary artifacts with no scientific purpose.
+
+If considering compression or archival:
+
+- Verify lossless recovery.
+- Verify file hashes.
+- Document storage location.
+- Preserve scientific provenance.
+
+Do not sacrifice the ability to authenticate accepted mechanical results.
+
+---
+
+# 63. EXPERIMENT REGISTRATION
+
+Before genuine LLM trials begin, freeze:
+
+- Research questions.
+- Literature-informed study rationale.
+- Generator source identity.
+- Complete parameter definitions.
+- Design catalog.
+- Structural feasibility policy.
+- Mechanical evaluator.
+- Mesh protocol.
+- Primary targets.
+- Target bands.
+- Primary loss.
+- Alternative scoring sensitivities.
+- Seed partitions.
+- LLM conversation count.
+- Model execution policy.
+- Assignment strategy.
+- Randomization seed.
+- Number of development queries.
+- Feedback schemas.
+- No-feedback schemas.
+- Conventional algorithms.
+- Conventional optimizer hyperparameters.
+- Final recommendation rules.
+- Missing-output handling.
+- Statistical analysis.
+- Numerical verification.
+- Resource budget.
+
+Commit the registered protocol.
+
+Use a machine-readable frozen manifest.
+
+Do not silently change the experiment after final outcomes become available.
+
+If a fundamental infrastructure defect requires correction, preserve the original evidence and document its consistent application to all affected methods.
+
+---
+
+# 64. AUTHENTIC LLM EXECUTION
+
+Use actual ordinary ChatGPT conversations or another explicitly authorized model-execution interface.
+
+The preferred workflow remains ordinary ChatGPT with the same exposed reasoning configuration across trials.
+
+Record genuine responses.
+
+Do not substitute:
+
+- Codex-generated mock responses.
+- Researcher-authored design decisions labeled as LLM output.
+- Simulated conversation histories.
+- Replayed historical model responses presented as new trials.
+- Automatically generated rationales without actual model invocation.
+
+If genuine model execution is unavailable, preserve the prepared benchmark and complete the conventional optimization and mechanical dataset work where possible.
+
+Then provide a precise human-submission gate.
+
+The gate must identify:
+
+- Initial prompt.
+- Target.
+- Trial identity.
+- Original conversation URL where applicable.
+- Required next same-thread message.
+- Response ingestion instructions.
+
+Do not mark the LLM experiment complete until the actual model decisions are captured.
+
+---
+
+# 65. FROZEN FINAL DECISIONS
+
+Before opening held-out mechanical outcomes, create:
+
+`ALL_V076_OPTIMIZATION_DECISIONS_FROZEN.json`
+
+Include:
+
+- All genuine LLM conversation records.
+- Initial selections.
+- Second selections.
+- Final selections.
+- Matched pairs.
+- IF/NF assignments.
+- Conventional trajectories.
+- Conventional final selections.
+- Development feedback hashes.
+- Mechanical-cache identities.
+- Target definitions.
+- Held-out seed-list hash.
+- Analysis definitions.
+
+All algorithms must finish their design decisions before final held-out responses are accessible.
+
+The complete-catalog reference optimum may be evaluated only after this freeze.
+
+No additional model optimization requests are permitted after final outcomes are revealed.
+
+---
+
+# 66. SOFTWARE VERIFICATION
+
+Add focused tests for the new scientific requirements.
+
+## Generator tests
+
+- Deterministic parameterized generation.
+- Exact composition.
+- Parameter-bound enforcement.
+- Structural feasibility.
+- Bounded candidate generation.
+- Genuine stochastic diversity.
+- No external mechanical dependency.
+
+## Catalog tests
+
+- Stable configuration IDs.
+- Exact frozen parameter values.
+- Structural-only catalog admission.
+- No post-freeze modification.
+
+## Mechanical cache tests
+
+- Exact scientific input matching.
+- Rejection of stale results.
+- Correct mesh-level distinction.
+- Native result identity.
+- Cache-hit accounting.
+
+## Mechanical objective tests
+
+- Correct nominal stress.
+- Correct modulus.
+- Scalar-versus-full-curve qualification.
+- Correct target loss.
+- Correct missing-result handling.
+
+## LLM experiment tests
+
+- Same-conversation continuity.
+- Equal registered scientific turns.
+- Structured response parsing.
+- Invalid-response retention.
+- Correct IF/NF feedback distinction.
+- No held-out leakage.
+
+## Conventional optimization tests
+
+- Correct action space.
+- Query-budget enforcement.
+- No access to withheld results.
+- Deterministic tie-breaking.
+- Correct final recommendation.
+
+## Analysis tests
+
+- Correct script-level aggregation.
+- Matched-pair treatment effects.
+- Target stratification.
+- Failure-penalty sensitivity.
+- Shared configuration outcome handling.
+- Exact randomization analysis where used.
+- Catalog-regret calculation.
+
+Do not weaken earlier tests.
+
+Do not inflate scientific evidence by counting repeated software tests as additional physical or mechanical experiments.
+
+---
+
+# 67. LICENSED ANSYS QUALIFICATION
+
+Use actual licensed ANSYS for all authoritative mechanical evaluations.
+
+Required native evidence:
+
+- New scalar/full-curve qualification controls.
+- Development mechanical evaluations.
+- Final held-out H2 mechanical evaluations.
+- Predetermined H1/H2 comparisons.
+- H3 comparisons if feasible.
+- Native stress–strain confirmation curves.
+- Independent result reopening.
+- Material and boundary-condition inventories.
+- Reaction and strain-energy acceptance.
+
+Report separately:
+
+- New source solves.
+- New independent readbacks.
+- Unique mechanically evaluated geometries.
+- Logical optimizer queries.
+- Cache hits.
+- Historical artifact verification.
+- Software verification.
+
+Do not conflate these counts.
+
+---
+
+# 68. MANUSCRIPT-GRADE FIGURES
+
+Produce publication-oriented figures derived from actual research data.
+
+Required figures:
+
+## Figure 1 — Controlled inverse-design framework
+
+Show:
+
+- Frozen parametric generator.
+- Design catalog.
+- Sequential LLM decisions.
+- Mechanical evaluator.
+- IF/NF treatment distinction.
+- Conventional optimization controls.
+- Independent held-out evaluation.
+
+Label the figure as a schematic.
+
+## Figure 2 — Morphology design space
+
+Show actual microstructures representing the registered parameter catalog.
+
+Include important measured morphology descriptors.
+
+## Figure 3 — Structure–property relationships
+
+Show the measured apparent modulus distributions for the different parameter configurations.
+
+## Figure 4 — Mechanical targets
+
+Show both prescribed targets relative to the measured feasible design catalog.
+
+## Figure 5 — Sequential optimization trajectories
+
+Compare the actual decision and target-loss trajectories of the different methods.
+
+## Figure 6 — Final held-out performance
+
+Show independent trial-level LLM outcomes and corresponding conventional benchmark results.
+
+## Figure 7 — Matched feedback effect
+
+Show each matched-pair effect, separated by target.
+
+## Figure 8 — Conventional optimization comparison
+
+Show final target error, target-hit rate, and catalog regret.
+
+## Figure 9 — Numerical sensitivity
+
+Show actual H1/H2 and H3 comparisons where available.
+
+## Figure 10 — Representative native mechanics
+
+Show actual stress–strain curves, stress fields, and phase load sharing.
+
+## Figure 11 — Historical code-generation versus parametric reliability
+
+If useful, show a clearly labeled descriptive comparison with historical code-generation studies.
+
+Do not represent the historical comparison as randomized evidence.
+
+Use consistent units, clear legends, appropriate uncertainty descriptions, and publication-quality formatting.
+
+Export vector figures where appropriate, along with reproducible plotting data and scripts.
+
+---
+
+# 69. MANUSCRIPT METHODS PACKAGE
+
+Create a manuscript-ready methods document.
+
+Suggested filename:
+
+`MANUSCRIPT_METHODS_V076.md`
+
+Organize it into:
+
+1. Reference microstructure and source provenance.
+2. Historical LLM generation methodology.
+3. Fixed parametric generator.
+4. Morphology descriptors.
+5. Structural feasibility constraints.
+6. Design catalog calibration.
+7. Mechanical modeling.
+8. Mesh verification.
+9. Target-property objectives.
+10. LLM interface and conversation protocol.
+11. Sequential mechanical feedback.
+12. Matched randomized assignment.
+13. Conventional optimization algorithms.
+14. Mechanical evaluation budgets.
+15. Held-out evaluation.
+16. Failure handling.
+17. Statistical analysis.
+18. Reproducibility and data availability.
+
+Methods must describe what was actually executed.
+
+Do not write planned procedures as though they were completed.
+
+Include mathematical definitions and precise implementation details.
+
+The objective is to make the experiment independently understandable and reproducible by a computational materials researcher.
+
+---
+
+# 70. MANUSCRIPT RESULTS PACKAGE
+
+Create:
+
+`MANUSCRIPT_RESULTS_V076.md`
+
+Include actual:
+
+- Catalog structural feasibility.
+- Measured mechanical response range.
+- Target difficulty and attainability.
+- LLM initial and final design selections.
+- Sequential target-loss changes.
+- IF/NF treatment effects.
+- Conventional optimizer performance.
+- Failure rates.
+- Numerical sensitivity.
+- Stochastic variability.
+- Structure–property relationships.
+- Relevant phase-field interpretation.
+- Resource and query efficiency.
+
+Distinguish:
+
+- Registered primary analyses.
+- Registered secondary analyses.
+- Exploratory analyses.
+- Post-hoc observations.
+
+Do not selectively present successful examples.
+
+Include negative and inconclusive findings.
+
+Do not manufacture a positive abstract before the actual results are available.
+
+---
+
+# 71. MANUSCRIPT DISCUSSION
+
+Create:
+
+`MANUSCRIPT_DISCUSSION_V076.md`
+
+Address:
+
+1. What the fixed representation enables.
+2. What it prevents the LLM from doing.
+3. Whether measured feedback improved design decisions.
+4. Whether the result depends on the target property.
+5. Whether the LLM outperformed conventional methods.
+6. Whether code-generation failure was a major limitation of earlier experiments.
+7. Whether the finite design catalog makes some optimization tasks comparatively simple.
+8. Whether the observed improvements exceed numerical sensitivity.
+9. What generalization is supported.
+10. What physical assumptions remain limiting.
+11. How the findings relate to verified prior literature.
+12. Which future experiments are necessary for stronger materials-science claims.
+
+If conventional search performs as well as or better than the LLM, discuss that directly.
+
+Do not argue that LLMs are superior merely because their optimization decisions can be expressed in natural language.
+
+If LLMs do outperform the conventional controls, determine whether the advantage is robust to budget matching, initial conditions, numerical sensitivity, and scoring choices.
+
+---
+
+# 72. REPRODUCIBILITY PACKAGE
+
+Prepare a compact research dataset and reproducibility guide.
+
+Required contents:
+
+- Frozen generator.
+- Parameter catalog.
+- Morphology evaluator identity.
+- Mechanical protocol.
+- Seed registry.
+- Structural metrics.
+- Development mechanical results.
+- Held-out mechanical results.
+- Genuine LLM prompts and responses.
+- Conversation provenance.
+- Matched assignments.
+- Conventional optimization source.
+- Statistical analysis source.
+- Figure-generation code.
+- Data dictionary.
+- Required dependencies.
+- Reproduction instructions.
+- Native artifact identity manifests.
+- Known limitations.
+
+Provide instructions for reproducing:
+
+1. Geometry generation without ANSYS.
+2. Structural evaluation.
+3. Analysis and manuscript figures from compact authenticated data.
+4. Native mechanical evaluation with the licensed solver.
+
+Do not require another researcher to repeat all native solves simply to regenerate the analysis figures.
+
+Do not publicly release user account identifiers, private conversation URLs, license information, or credentials.
+
+Keep private provenance records separate from any proposed public supplement.
+
+Verify dataset redistribution permissions for the underlying microscopy references before preparing public release materials.
+
+Do not publish or upload data automatically.
+
+---
+
+# 73. PAPER-READINESS AUDIT
+
+At the end of the milestone, assess whether the complete research through v0.7.6 supports a coherent manuscript.
+
+Evaluate separately:
+
+## Scientific novelty
+
+- Is the proposed contribution distinguishable from verified existing literature?
+- Is the comparison scientifically meaningful?
+- Are conventional benchmarks adequate?
+
+## Experimental design
+
+- Are treatment and control conditions well defined?
+- Are the independent experimental units correctly identified?
+- Is the sample sufficient for the intended claims?
+- Are deviations documented?
+
+## Mechanical methodology
+
+- Is the numerical model adequately qualified?
+- Are important conclusions supported by appropriate refinement?
+- Are material assumptions justified and disclosed?
+
+## Reproducibility
+
+- Can another researcher reproduce the geometry generation and analysis?
+- Are raw mechanical results traceable?
+- Are actual LLM responses preserved?
+
+## Generalization
+
+- Does the current work support only P3-specific conclusions?
+- Is a second-family inverse-design experiment necessary?
+- Are additional independent microscopy reference fields required?
+
+## Manuscript quality
+
+- Are methods, results, and discussion consistent?
+- Are figures publication-ready?
+- Are negative findings included?
+- Are novelty and limitation claims defensible?
+
+Use classifications such as:
+
+- Supported.
+- Partially supported.
+- Unresolved.
+- Additional experiment required.
+
+Do not declare the paper ready for submission merely because the software pipeline passed its tests.
+
+---
+
+# 74. REQUIRED REPORTS
+
+Create:
+
+`V0_7_6_PROTOCOL.md`
+
+`V0_7_6_LITERATURE_AND_RESEARCH_GAP.md`
+
+`V0_7_6_PARAMETRIC_GENERATOR.md`
+
+`V0_7_6_DESIGN_CATALOG.md`
+
+`V0_7_6_MECHANICAL_EVALUATOR_QUALIFICATION.md`
+
+`V0_7_6_TARGET_REGISTRATION.md`
+
+`V0_7_6_LLM_EXPERIMENT.md`
+
+`V0_7_6_CONVENTIONAL_OPTIMIZERS.md`
+
+`V0_7_6_HELDOUT_RESULTS.md`
+
+`V0_7_6_FEEDBACK_EFFECT_ANALYSIS.md`
+
+`V0_7_6_OPTIMIZER_BENCHMARK.md`
+
+`V0_7_6_NUMERICAL_VERIFICATION.md`
+
+`V0_7_6_STRUCTURE_PROPERTY_ANALYSIS.md`
+
+`V0_7_6_REPRODUCIBILITY.md`
+
+`V0_7_6_PAPER_READINESS.md`
+
+`V0_7_6_VALIDATION.md`
+
+`V0_7_6_HANDOFF.md`
+
+Also create the manuscript methods, results, and discussion documents.
+
+Avoid excessive repetition.
+
+A concise report supported by complete machine-readable evidence is preferable to hundreds of pages of redundant handoff material.
+
+---
+
+# 75. REQUIRED SCIENTIFIC STATUS CLASSIFICATIONS
+
+Report independently:
+
+## Foundation
+
+- `HISTORICAL_EVIDENCE_PRESERVED`
+- `LITERATURE_AUDIT_COMPLETE`
+- `RESEARCH_CONTRIBUTION_JUSTIFIED`
+- `PARAMETRIC_GENERATOR_FROZEN`
+- `DESIGN_CATALOG_QUALIFIED`
+- `EXACT_COMPOSITION_VERIFIED`
+- `MORPHOLOGY_ENVELOPE_PRESERVED`
+
+## Mechanics
+
+- `H2_PRIMARY_EVALUATOR_QUALIFIED`
+- `SCALAR_OBJECTIVE_ROUTE_QUALIFIED`
+- `TARGETS_REGISTERED`
+- `DEVELOPMENT_MECHANICS_AUTHENTICATED`
+- `HELDOUT_MECHANICS_AUTHENTICATED`
+- `NATIVE_STRESS_STRAIN_CONFIRMATION`
+- `ADDITIONAL_MESH_SENSITIVITY_ASSESSED`
+
+## Experimental execution
+
+- `GENUINE_LLM_TRIALS_CAPTURED`
+- `SAME_CONVERSATION_CONTINUITY`
+- `EQUAL_DECISION_BUDGET`
+- `MATCHED_RANDOMIZED_ASSIGNMENT`
+- `IF_NF_INFORMATION_INTERVENTION_VERIFIED`
+- `CONVENTIONAL_BASELINES_EXECUTED`
+- `FINAL_DECISIONS_FROZEN_BEFORE_HELDOUT`
+
+## Scientific outcomes
+
+- `PARAMETRIC_INVERSE_DESIGN_SUPPORTED`
+- `MULTIPLE_TARGET_MATCHING_SUPPORTED`
+- `MECHANICAL_FEEDBACK_ADVANTAGE_SUPPORTED`
+- `LLM_ADVANTAGE_OVER_RANDOM_SEARCH`
+- `LLM_ADVANTAGE_OVER_MODEL_BASED_OPTIMIZATION`
+- `RESULTS_ROBUST_TO_SCORING`
+- `RESULTS_ROBUST_TO_NUMERICAL_SENSITIVITY`
+- `GENERATOR_RELIABILITY_CHARACTERIZED`
+- `STRUCTURE_PROPERTY_RELATIONSHIPS_CHARACTERIZED`
+
+## Manuscript
+
+- `MANUSCRIPT_METHODS_COMPLETE`
+- `MANUSCRIPT_RESULTS_COMPLETE`
+- `MANUSCRIPT_DISCUSSION_COMPLETE`
+- `REPRODUCIBILITY_PACKAGE_COMPLETE`
+- `PAPER_READINESS_ASSESSED`
+- `CROSS_FAMILY_OPTIMIZATION_GENERALIZATION`
+- `PHYSICAL_MATERIAL_CALIBRATION`
+- `REPRESENTATIVE_VOLUME_QUALIFICATION`
+
+Use PASS, FAIL, HOLD, NOT_RUN, or NOT_ESTABLISHED as appropriate.
+
+Do not collapse every scientific question into one global PASS.
+
+---
+
+# 76. EXECUTION ORDER
+
+Follow this practical sequence.
+
+## Phase A — Research audit and registration
+
+1. Authenticate previous research.
+2. Verify repository state.
+3. Review relevant literature.
+4. Establish the prospective scientific question.
+5. Register the benchmark scope.
+6. Commit the protocol foundation.
+
+## Phase B — Parametric generator
+
+7. Authenticate the existing starting generator.
+8. Expose the registered geometric controls.
+9. Implement bounded exact-composition generation.
+10. Validate deterministic behavior.
+11. Validate morphology.
+12. Validate stochastic diversity.
+13. Freeze the generator.
+14. Commit implementation.
+
+## Phase C — Design catalog
+
+15. Construct the prospective parameter configurations.
+16. Run structural calibration.
+17. Preserve failed configurations.
+18. Select the catalog using structural criteria only.
+19. Freeze configuration IDs and parameters.
+20. Produce actual morphology figures.
+21. Commit catalog evidence.
+
+## Phase D — Mechanical qualification
+
+22. Verify inherited P3 mechanics.
+23. Qualify H2 primary evaluation.
+24. Qualify the scalar objective route.
+25. Implement exact-identity mechanical caching.
+26. Perform limited target attainability checks.
+27. Freeze target definitions and numerical policy.
+28. Commit mechanical qualification.
+
+## Phase E — Conventional optimization and experimental preparation
+
+29. Implement random search.
+30. Implement the model-based optimizer.
+31. Verify equal query budgets.
+32. Freeze conventional algorithm definitions.
+33. Freeze LLM prompt schemas.
+34. Freeze matching and randomization.
+35. Freeze statistical analysis.
+36. Commit experimental preparation.
+
+## Phase F — Genuine initial LLM decisions
+
+37. Verify actual ChatGPT interface conditions.
+38. Create registered independent conversations.
+39. Submit common initial tasks.
+40. Capture actual first selections.
+41. Evaluate initial configurations privately.
+42. Freeze pretreatment outcomes.
+43. Match conversations within each target.
+44. Randomize feedback assignment.
+45. Commit assignment evidence.
+
+## Phase G — Sequential feedback
+
+46. Submit first IF/NF follow-ups in the original chats.
+47. Capture second selections.
+48. Evaluate corresponding development configurations.
+49. Submit second IF/NF follow-ups in the original chats.
+50. Capture final selections.
+51. Preserve invalid decisions and deviations.
+52. Verify conversation continuity.
+53. Commit genuine response evidence.
+
+## Phase H — Conventional optimization execution
+
+54. Execute budget-matched random search.
+55. Execute budget-matched model-based optimization.
+56. Execute optional registered heuristic.
+57. Preserve all logical queries.
+58. Freeze final conventional selections.
+59. Commit conventional optimization evidence.
+
+## Phase I — Held-out evaluation
+
+60. Freeze all final optimization decisions.
+61. Open held-out seed partition.
+62. Generate required final and initial configurations.
+63. Verify exact composition and morphology.
+64. Execute actual H2 mechanics.
+65. Independently verify native results.
+66. Evaluate remaining catalog configurations if budget permits.
+67. Calculate target losses and catalog regret.
+68. Commit held-out evidence.
+
+## Phase J — Numerical and mechanistic verification
+
+69. Execute registered H1/H2 comparisons.
+70. Execute bounded H3 checks if practical.
+71. Execute actual full-curve confirmation.
+72. Extract relevant phase fields.
+73. Analyze numerical sensitivity.
+74. Commit verification.
+
+## Phase K — Scientific analysis
+
+75. Calculate within-conversation improvements.
+76. Calculate matched IF/NF effects.
+77. Compare conventional optimizer performance.
+78. Analyze multiple target tasks.
+79. Analyze failures and feasibility.
+80. Analyze sequential decisions.
+81. Execute registered sensitivity analyses.
+82. Analyze structure–property relationships.
+83. Produce manuscript-grade figures.
+84. Commit results.
+
+## Phase L — Manuscript package
+
+85. Write actual methods.
+86. Write actual results.
+87. Write evidence-grounded discussion.
+88. Complete reproducibility package.
+89. Assess literature-supported novelty.
+90. Assess paper readiness.
+91. Identify remaining essential experiments.
+92. Commit manuscript package.
+
+## Phase M — Final verification
+
+93. Run applicable software tests.
+94. Run native evidence checks.
+95. Verify historical protected files.
+96. Verify source and result hashes.
+97. Verify no held-out leakage.
+98. Review scientific claims.
+99. Prepare Dr. Wang research summary.
+100. Record actual Git commits.
+101. Verify final working tree.
+102. Confirm nothing was pushed.
+
+## Phase N — STOP
+
+Do not automatically begin another optimization campaign.
+
+Do not start a presentation or slide-deck task.
+
+Do not launch F1 optimization without a separately registered experiment.
+
+Do not resume the old porous contact campaign.
+
+Do not begin 3D mechanical reconstruction.
+
+Do not push automatically.
+
+---
+
+# 77. REQUIRED FINAL HANDOFF
+
+The final handoff should answer the following substantive questions.
+
+## Representation
+
+- Which frozen generator was used?
+- What exact parameters were exposed?
+- How many configurations entered the final catalog?
+- How reliably did the catalog generate admissible microstructures?
+- Were exact composition and stochastic diversity preserved?
+
+## Mechanical benchmark
+
+- Was the H2 primary evaluator qualified?
+- Was the efficient scalar route qualified?
+- What actual modulus range was measured?
+- Were both target tasks meaningful?
+- What numerical limitations remain?
+
+## Genuine LLM execution
+
+- How many independent conversations completed?
+- How many genuine decisions were captured?
+- Were feedback rounds delivered in the same chats?
+- Were message counts and query budgets equal?
+- Was matched assignment executed correctly?
+- What protocol deviations occurred?
+
+## Conventional comparison
+
+- Which conventional optimizers were implemented?
+- What information and evaluation budgets did they receive?
+- Which methods selected the best held-out configurations?
+- How did LLM performance compare with random search?
+- How did it compare with model-based optimization?
+- How far were the methods from the empirical finite-catalog optimum?
+
+## Feedback efficacy
+
+- Did IF outperform NF?
+- Did the effect differ across targets?
+- Did the primary effect survive failure-scoring sensitivity?
+- Did it survive matched-pair omission sensitivity?
+- Were the results numerically resolved?
+- What conclusions are supported?
+- What remains inconclusive?
+
+## Materials interpretation
+
+- Which morphology controls were associated with stiffness changes?
+- Were the relationships consistent across stochastic realizations?
+- Were the phase load-sharing patterns informative?
+- Did the new generator preserve the intended morphology family?
+
+## Reproducibility
+
+- How many unique native solves were executed?
+- How many logical objective queries occurred?
+- How many cache hits occurred?
+- What storage and runtime were required?
+- Which validation checks passed?
+- Were historical artifacts preserved?
+- Which commits were created?
+
+## Manuscript
+
+- What defensible scientific contribution has been established?
+- How does it differ from existing literature?
+- Are the manuscript methods, results, and discussion complete?
+- What claims can be supported now?
+- What additional experiments are genuinely necessary before submission?
+- Is independent F1 inverse-design validation needed?
+- Are additional reference fields or physical material calibration needed?
+
+Use actual evidence.
+
+Do not write dozens of redundant question-and-answer entries if a concise scientific handoff and supporting tables answer these questions adequately.
+
+---
+
+# 78. NEXT-MILESTONE DECISION RULE
+
+Do not automatically recommend another identical P3 feedback replication.
+
+Use the actual v0.7.6 results.
+
+## If LLM-IF robustly outperforms LLM-NF and conventional methods
+
+Prioritize:
+
+- Independent validation on F1.
+- Additional reference microstructure fields.
+- More challenging multiple-property targets.
+- Replication under different material contrasts.
+
+## If LLM-IF improves over NF but not conventional optimization
+
+Investigate:
+
+- Whether the LLM offers useful advantages in more complex or less structured design spaces.
+- Whether language-based interpretation provides scientifically useful design flexibility.
+- Whether feedback is more valuable when geometric sensitivities are not readily captured by simple numerical parameterizations.
+
+Do not claim an optimization-efficiency advantage that was not observed.
+
+## If conventional optimization performs better
+
+Report that result as an important benchmark finding.
+
+Consider testing LLMs in the part of the workflow where their flexibility may be more valuable:
+
+- Constructing new generative representations.
+- Proposing new physically interpretable parameters.
+- Adapting generators across material families.
+- Formulating design constraints.
+- Interpreting complex multiphysics trade-offs.
+
+## If all methods perform similarly
+
+Determine whether the finite catalog is too simple to distinguish optimization strategies.
+
+Consider a separately registered continuous or higher-dimensional design-space extension.
+
+Do not declare equivalence without appropriate evidence.
+
+## If measured feedback remains inconclusive
+
+Assess whether the limitation is:
+
+- Independent trial count.
+- Low-dimensional task simplicity.
+- Weakly informative measurements.
+- Stochastic variability.
+- Numerical sensitivity.
+- Context variability.
+- Inadequate query budget.
+
+Select a next experiment that addresses the actual limitation.
+
+Do not repeatedly execute the same experiment solely to obtain a favorable p-value.
+
+## If the fixed representation substantially limits the feasible design space
+
+Consider a controlled representation comparison:
+
+- Unrestricted code-generating LLM.
+- Frozen parameter-selecting LLM.
+- Constrained code-generating LLM using a common reliable geometry library.
+
+Register this separately with matched objectives and comparable budgets.
+
+---
+
+# FINAL SCIENTIFIC INSTRUCTION
+
+The Young Dawgs project should now progress from demonstrating LLM-generated microstructures toward a rigorous investigation of the scientific value and limitations of LLM-assisted materials inverse design.
+
+Previous experiments have demonstrated that LLMs can generate complex stochastic microstructures and modify them to achieve prescribed numerical mechanical properties.
+
+However, the benefit of measured mechanical feedback remains unresolved.
+
+The unrestricted code-generation workflow also introduces reliability and implementation variability that confounds interpretation of mechanical design decisions.
+
+**Pipeline v0.7.6 must address those limitations directly.**
+
+Establish a fixed, interpretable, morphology-constrained parametric P3 generator.
+
+Require exact reinforcement composition.
+
+Preserve the validated v0.7.3 morphology envelope.
+
+Construct a finite frozen design catalog spanning meaningful geometric variation.
+
+Use multiple prescribed mechanical targets.
+
+Use actual licensed ANSYS mechanical evaluations.
+
+Use H2 as the primary mechanical objective evaluator.
+
+Qualify an efficient scalar objective route without sacrificing native-result verification.
+
+Use a shared exact-identity mechanical cache to avoid unnecessary duplicate solves.
+
+Conduct genuine independent LLM conversations.
+
+Keep all sequential feedback rounds within their original chats.
+
+Require identical decision budgets.
+
+Randomize IF/NF assignment after initial evaluation within each target task.
+
+Give IF actual measured mechanical responses.
+
+Give NF identical nonmechanical information without measured responses.
+
+Restrict both arms to the same fixed parametric design catalog.
+
+Compare against conventional random search and a scientifically defensible model-based numerical optimizer.
+
+Do not artificially weaken the conventional controls.
+
+Freeze all optimizer decisions before opening independent held-out mechanical outcomes.
+
+Analyze target accuracy, feasibility, query efficiency, stochastic variability, numerical sensitivity, and empirical finite-catalog regret.
+
+Treat independent conversations as the units of LLM experimental inference.
+
+Do not manufacture statistical significance.
+
+Do not hide failed designs.
+
+Do not assume that LLMs outperform conventional optimization.
+
+Conduct a verified literature audit.
+
+Prepare manuscript-grade methods, results, discussion, figures, and reproducibility materials.
+
+Assess whether the actual research contribution supports a defensible paper.
+
+Identify the minimum additional experiments needed to strengthen that paper, particularly independent material-family or reference-field validation if warranted.
+
+Do not spend resources on presentation preparation or new STL fabrication.
+
+Do not resume unrelated historical solver campaigns.
+
+Preserve all prior scientific evidence.
+
+Create descriptive Git commits after coherent changes.
+
+Do not push automatically.
+
+**Execute a genuine controlled benchmark of LLM-guided parametric microstructure inverse design, determine the added value of sequential mechanical feedback and the competitiveness of LLM decision-making against conventional optimization, produce reproducible manuscript-grade evidence, document the actual scientific outcome, commit completed work, and STOP.**
