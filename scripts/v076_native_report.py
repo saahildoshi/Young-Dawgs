@@ -132,6 +132,39 @@ def native_figure(route):
         'color_limits_joint_1st_and_99th_percentile_MPa': [float(vmin), float(vmax)], 'configurations': plotting_data})
 
 
+def deformation_figure(route):
+    """Plot source and displaced boundaries using native coordinates at scale 1."""
+    responses = full_outputs(route)
+    fig, axes = plt.subplots(1, len(responses), figsize=(12, 3.5), layout='constrained')
+    data = {}
+    for ax, (label, result) in zip(axes, responses.items()):
+        post = Path(result['independent_readback_directory'])
+        source = Path(result['source_directory'])
+        path = post / 'nodes.csv'
+        evidence = read(RUN / 'native_result_manifests' / source.name / 'NATIVE_ARTIFACTS.json')
+        if sha(path) != evidence['nodes.csv']['sha256']:
+            raise ValueError('Independently read nodal coordinates changed')
+        vals = np.loadtxt(path, delimiter=',', usecols=(1, 2, 3, 4))
+        n = int(round(len(vals) ** .5))
+        grid = vals.reshape(n, n, 4)
+        boundary = np.concatenate((grid[0], grid[1:, -1], grid[-1, -2::-1],
+                                   grid[-2:0:-1, 0], grid[0, :1]))
+        ax.plot(boundary[:, 0], boundary[:, 1], color='#444444', lw=1, ls='--', label='Undeformed')
+        ax.plot(boundary[:, 0] + boundary[:, 2], boundary[:, 1] + boundary[:, 3],
+                color='#a5432c', lw=1, label='Deformed, 1×')
+        config = route['comparisons'][label]['configuration']
+        ax.set(xlim=(-.01, 1.01), ylim=(-.01, 1.01), aspect='equal', title=config,
+               xlabel='Computational x (mm)', xticks=(0, .5, 1), yticks=(0, .5, 1))
+        data[config] = {'max_abs_UX_mm': float(np.max(np.abs(vals[:, 2]))),
+                        'max_abs_UY_mm': float(np.max(np.abs(vals[:, 3]))),
+                        'scale': 1, 'nodes_csv_sha256': sha(path)}
+    axes[0].set_ylabel('Computational y (mm)')
+    axes[-1].legend(frameon=False, fontsize=7, loc='lower center')
+    fig.suptitle('True-scale displacement boundaries at 0.5% compression', fontsize=14)
+    figure(fig, '10b_native_true_scale_deformation')
+    write(FIG / '10b_native_true_scale_deformation_DATA.json', data)
+
+
 def target_report():
     check = read(CATALOG_TARGET_CHECK)
     targets = check['registered_targets_MPa']
@@ -192,7 +225,9 @@ if __name__ == '__main__':
     parser.add_argument('stage', choices=('qualification', 'targets', 'refinement'))
     args = parser.parse_args()
     if args.stage == 'qualification':
-        native_figure(qualification())
+        route = qualification()
+        native_figure(route)
+        deformation_figure(route)
     elif args.stage == 'targets':
         target_report()
     else:
