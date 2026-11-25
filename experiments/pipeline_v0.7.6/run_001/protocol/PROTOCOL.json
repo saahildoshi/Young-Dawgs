@@ -1,0 +1,123 @@
+{
+  "NLGEOM": "OFF",
+  "allocation_seed": 76027,
+  "balanced_fallback_pairs_per_target": 4,
+  "bands": [
+    0.01,
+    0.02
+  ],
+  "caps_and_failure_penalties": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "catalog_sha256": "639b4deb288f67a281422b18b3da86eacf67a598c369aeb563be187540c49641",
+  "decisions": 3,
+  "element": {
+    "KEYOPT1": 0,
+    "KEYOPT3": 3,
+    "KEYOPT6": 0,
+    "integration": "2x2, full integration B-bar; no uniform reduced integration/hourglass control",
+    "name": "PLANE182",
+    "real_constant_THK_mm": 1.0
+  },
+  "evaluator_sha256": "45d4eca8e928c9ee32b10fc86254b8162e29ec9d50f56576af7e2ecdbc37dca7",
+  "full_checkpoints": [
+    0.001,
+    0.002,
+    0.003,
+    0.004,
+    0.005
+  ],
+  "historical_seed_count": 113,
+  "history_authenticated_files": 5014,
+  "literature_sha256": "71bb13ef6aa8190e97d37a379252e1324224f4c84f7f74a3fdc81cb3ebe67cd1",
+  "loading": "UYbottom0, UYtop=-strain*H, UXbottomleft0; other UX free; sides traction free",
+  "logical_queries": 2,
+  "material": {
+    "constitutive_model": "small-strain isotropic linear elasticity",
+    "id": "ILLUSTRATIVE_TWO_PHASE_ELASTIC_CONTRAST_10",
+    "interface": "perfectly bonded shared nodes, no contact",
+    "materials": {
+      "1": {
+        "E_MPa": 1000.0,
+        "nu": 0.3
+      },
+      "2": {
+        "E_MPa": 10000.0,
+        "nu": 0.3
+      }
+    },
+    "physical_calibration": false,
+    "raw_to_material": {
+      "1": 1,
+      "5": 2
+    },
+    "units": "mm N MPa"
+  },
+  "native_base": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v076\\run_001",
+  "parent_sha256": "190d01bd8af82af6a2682d290b93ef11de8db047218fecd12af1d33e12adef11",
+  "policy_sha256": "3a72f0286033e5cd2169d29754d6d0641483bbf0733cb3556fa4cfaa43bb2156",
+  "preferred_pairs_per_target": 6,
+  "primary_mesh": 2,
+  "prior_summary_sha256": "b51eac85ce9d1e90ea79a247f5f4db08296ebc3a713eea30ba121dd5aa150f14",
+  "qualification_registered_utc": "2026-11-25T20:43:36.354337+00:00",
+  "qualification_seed": 8000,
+  "reference_sha256": "220616b81ceebcb91038a7767ffd7f4c245de0391b3f84dea8f6f2adc95d15dd",
+  "registered_utc": "2026-11-25T20:37:37.483060+00:00",
+  "request_sha256": "72afc3d66fca81a643c9e68dd5e188a6a031eaa4a43567c948ecd3f6b39a5d34",
+  "resource_basis": {
+    "available_RAM_bytes": 38951956480,
+    "basis": "v0.7.5 observed one-at-a-time H2, including separate readback. Budget includes bounded qualification and confirmation.",
+    "free_disk_bytes": 884653977600,
+    "historical_heldout_H2_seconds_per_case": 100,
+    "max_primary_H2_cases": 120,
+    "reserved_headroom_GiB": 50
+  },
+  "resource_limits": {
+    "cores": 2,
+    "disk_reserve_bytes": 53687091200,
+    "maximum_native_jobs": 280,
+    "native_campaign_seconds": 16800,
+    "one_native_job": true,
+    "raw_storage_budget_bytes": 225485783040,
+    "readback_timeout_s": 900,
+    "rss_cap": null,
+    "solve_timeout_s": 1800
+  },
+  "scalar_agreement_relative": 0.0005,
+  "scalar_checkpoints": [
+    0.005
+  ],
+  "scalar_qualification": {
+    "baseline": "D00",
+    "horizontal": "D01",
+    "shape_or_dispersion": "D06",
+    "vertical": "D02"
+  },
+  "seed_collision": false,
+  "starting_branch": "master",
+  "starting_head": "a035c7f4293e3bcacb42d2b4c1b60aa022bd741b",
+  "strain_checkpoints": [
+    0.001,
+    0.002,
+    0.003,
+    0.004,
+    0.005
+  ],
+  "targets_MPa": {
+    "A": 1640,
+    "B": 1740
+  },
+  "tolerances": {
+    "benchmark_relative": 0.001,
+    "constitutive_field_relative": 1e-05,
+    "energy_relative": 0.001,
+    "horizontal_pin_relative": 0.001,
+    "linear_fit_relative_residual": 1e-05,
+    "mesh_modulus_relative": 0.02,
+    "native_displacement_absolute_mm": 1e-09,
+    "native_volume_relative": 1e-08,
+    "reaction_balance_relative": 0.001
+  }
+}
