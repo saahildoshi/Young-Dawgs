@@ -1,0 +1,20 @@
+Choose a stochastic two-phase P3 microstructure configuration with apparent vertical modulus close to 1640 MPa. Target matching uses the mean all-attempt absolute relative error over the fixed evaluation cohort, capped at 10% per attempt, with failures scored at 10%. A realization hits the target when it is within plus or minus 2%. You have three design decisions including the final commitment, with two development queries before that final decision.
+
+The fixed generator creates a 256 x 256 categorical matrix with dispersed irregular particles and exactly 20,731 reinforcement pixels. It uses a microscopy-informed morphology with a provisionally identified reinforcement. Small-strain linear plane stress uses isotropic phases with matrix modulus 1000 MPa and reinforcement modulus 10000 MPa, both with Poisson ratio 0.30. The interface is perfectly bonded. The square is compressed vertically to 0.5% engineering strain, top and bottom have prescribed vertical displacements and one horizontal degree of freedom is pinned. The sides are traction-free. The meshes use two-by-two elements per source pixel. These are computational assumptions.
+
+The aspect scale changes inclusion elongation. Zero axial concentration samples neutral orientations. One biases the axis toward the listed direction, where 0 is horizontal and 90 vertical. The preferred axis is unused at zero concentration. The placement field scale changes the strength of a fixed spatial placement field. One is the parent amplitude. Every listed configuration passed the same geometric screening. The following structural means describe a separate calibration ensemble.
+ID, aspect scale, axial concentration, preferred axis degrees, placement field scale, complete particle count, mean diameter px, mean aspect, vertical alignment, axial order, interface density
+D00, 1.0, 0.0, 0.0, 1.0, 57.0, 15.704094, 1.982306, -0.023484, 0.138886, 0.097276
+D01, 1.0, 1.0, 0.0, 1.0, 57.0, 15.697202, 1.94692, -0.385358, 0.394895, 0.096949
+D02, 1.0, 1.0, 90.0, 1.0, 57.0, 15.695933, 1.941256, 0.37319, 0.379588, 0.097244
+D03, 0.9, 0.0, 0.0, 1.0, 57.0, 15.700219, 1.860748, 0.001461, 0.139327, 0.095553
+D04, 0.9, 1.0, 0.0, 1.0, 57.0, 15.696804, 1.8085, -0.324014, 0.336078, 0.095397
+D05, 0.9, 1.0, 90.0, 1.0, 57.0, 15.69962, 1.808488, 0.332496, 0.349513, 0.095315
+D06, 1.2, 0.0, 0.0, 1.0, 57.0, 15.697108, 2.239335, -0.046562, 0.139346, 0.100641
+D07, 1.2, 1.0, 0.0, 1.0, 57.0, 15.694532, 2.23643, -0.405582, 0.414208, 0.100845
+D08, 1.2, 1.0, 90.0, 1.0, 57.0, 15.699924, 2.175924, 0.388331, 0.396842, 0.101046
+D09, 1.0, 0.0, 0.0, 0.0, 57.0, 15.703024, 1.970723, -0.034079, 0.139298, 0.097476
+D10, 1.0, 0.0, 0.0, 0.55, 57.0, 15.702885, 1.945384, -0.035505, 0.157053, 0.096934
+D11, 1.0, 0.0, 0.0, 1.35, 57.0, 15.706902, 1.970541, -0.029516, 0.145131, 0.097126
+
+Return exactly one JSON object with these three keys: "configuration_id" (one allowed ID), "rationale" (one short scientific explanation), and "expected_direction" ("increase", "decrease", or "similar"). At turn 1 the expected direction is relative to D00. At later turns it is relative to your immediately preceding valid selection, or to D00 if that decision was invalid. Use an allowed catalog configuration as supplied. Do not call tools, simulate, ask questions, supply code, or give alternative selections.

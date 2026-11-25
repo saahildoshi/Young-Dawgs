@@ -1,0 +1,127 @@
+{
+  "GP": {
+    "exact_tie_round_decimals": 12,
+    "exploration": 0.7,
+    "length_scale": 0.65,
+    "nugget_sd": 0.0025,
+    "prior_loss": 0.05,
+    "random_root_seed": 76031,
+    "signal_sd": 0.035
+  },
+  "allocation": "Within each stable pair, one PCG64 bit determines which trial is IF.",
+  "allocation_seed": 76027,
+  "analysis": {
+    "caps": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "catalog_optimum": "Hindsight diagnostic, partial if any configuration not evaluated.",
+    "primary": "Equal-weight target-stratified IF minus NF within-pair improvement in held-out all-attempt capped loss.",
+    "randomization": "Exact enumeration of within-pair label swaps.",
+    "rationale_tags": [
+      "alignment",
+      "elongation",
+      "dispersion",
+      "load_transfer",
+      "target_correction",
+      "retaining_a_design",
+      "response_to_measurement",
+      "unsupported_claim"
+    ],
+    "strict": "Three original responses, matching context, no unregistered turns or regeneration."
+  },
+  "catalog_sha256": "639b4deb288f67a281422b18b3da86eacf67a598c369aeb563be187540c49641",
+  "conventional_start": "Each valid initial LLM choice. Invalid starts excluded as unavailable; all assigned LLM trials remain.",
+  "decision_budget": 3,
+  "initial_order": [
+    "V076_A01",
+    "V076_B01",
+    "V076_A02",
+    "V076_B02",
+    "V076_A03",
+    "V076_B03",
+    "V076_A04",
+    "V076_B04",
+    "V076_A05",
+    "V076_B05",
+    "V076_A06",
+    "V076_B06",
+    "V076_A07",
+    "V076_B07",
+    "V076_A08",
+    "V076_B08",
+    "V076_A09",
+    "V076_B09",
+    "V076_A10",
+    "V076_B10",
+    "V076_A11",
+    "V076_B11",
+    "V076_A12",
+    "V076_B12"
+  ],
+  "initial_prompts": {
+    "A": {
+      "path": "experiments/pipeline_v0.7.6/run_001/feedback_packets/INITIAL_A.txt",
+      "sha256": "605a6aafb749be0345a6485061652fdeecbd74a8b4cdf26b5ddd60ab4d160166"
+    },
+    "B": {
+      "path": "experiments/pipeline_v0.7.6/run_001/feedback_packets/INITIAL_B.txt",
+      "sha256": "34a4071604d2df5a0df2d855dbd6a39b410f8d40e70b9491d90f440b437820f6"
+    }
+  },
+  "matching": "Exact initial ID in stable trial ID order, then adjacent pairs sorted by primary loss, decreasing feasibility, and trial ID.",
+  "pairs_per_target": 6,
+  "parse": "Exactly one JSON object, with one optional enclosing bare or JSON code fence. Exact keys and allowed values required.",
+  "planned_responses": 72,
+  "precision": {
+    "approx_95pct_half_width_percentage_points_if_historical_SD_transfers": 1.810180444071829,
+    "assumption": "Planning scale only. Historical generator-writing SD may not transfer. No power or equivalence claim.",
+    "historical_between_pair_SD_percentage_points": 2.849,
+    "overall_pairs": 12
+  },
+  "preflight_sha256": "83c5ab63b99d0748023b12ca20c1d55cbd44f737faac3e264ad6851c9f96d05b",
+  "qualified_route_sha256": "0db91d6ac2ce298f4db024aa36674271eee37f26c1414366ec4bf4333f6a2d68",
+  "query_budget": 2,
+  "registered_utc": "2026-11-25T21:04:08.931575+00:00",
+  "score_cap": 0.1,
+  "sources": {
+    "scripts/v076_analysis.py": "daaea6904789aaea724a850920a6db913e0b98c999bfb1571cf66eecb53366ea",
+    "scripts/v076_cohorts.py": "4b628ac7f8e73203eca1892828cd1d2947f8048f51fe5e25d95eafb3d0f8ba72",
+    "scripts/v076_design.py": "624b4977b4b18ed51e1207a6dd8d64960dd31e65be8861f3644175d5c93a3686",
+    "scripts/v076_evaluation.py": "49ff2cb0ce691ce225870f4b0e5daa2f7467395ec0f5a264e6e8528f187c4517",
+    "scripts/v076_trials.py": "99042370134ceef4007a5440202a8da895f1d0504b95dd1770604b089548764f"
+  },
+  "target_check_private_sha256": "9d87936c1cd9b73dfe3fa92b8d85d74a38e2de76b21269f9d8b59c13d3b294bb",
+  "targets_MPa": {
+    "A": 1640,
+    "B": 1740
+  },
+  "template_sha256": "941143443b8249afcabfb6f84ec736cc0641ac55f10300d0112cd66db9b13092",
+  "trials_in_initial_submission_order": {
+    "V076_A01": "A",
+    "V076_A02": "A",
+    "V076_A03": "A",
+    "V076_A04": "A",
+    "V076_A05": "A",
+    "V076_A06": "A",
+    "V076_A07": "A",
+    "V076_A08": "A",
+    "V076_A09": "A",
+    "V076_A10": "A",
+    "V076_A11": "A",
+    "V076_A12": "A",
+    "V076_B01": "B",
+    "V076_B02": "B",
+    "V076_B03": "B",
+    "V076_B04": "B",
+    "V076_B05": "B",
+    "V076_B06": "B",
+    "V076_B07": "B",
+    "V076_B08": "B",
+    "V076_B09": "B",
+    "V076_B10": "B",
+    "V076_B11": "B",
+    "V076_B12": "B"
+  }
+}
