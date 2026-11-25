@@ -1,7 +1,8 @@
 """Preserve independent ordinary-ChatGPT decisions and exact matched feedback."""
 import argparse
-from collections import Counter
+import cmath
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +24,7 @@ PRE = RUN / 'assignment/PRETREATMENT_FROZEN.json'
 PACKETS = RUN / 'feedback_packets'
 TRIAL_ROOT = RUN / 'llm_trials'
 CONVENTIONAL = RUN / 'conventional_optimizers/FINAL_DECISIONS.json'
+CORRECTION = RUN / 'protocol/AXIAL_SUMMARY_CORRECTION.json'
 SCHEMA = (
     'Return exactly one JSON object with these three keys: '
     '"configuration_id" (one allowed ID), "rationale" (one short scientific explanation), '
@@ -70,9 +72,15 @@ def rounded(value):
 
 
 def compact_structures(rows):
-    keys = STRUCTURAL_NAMES
-    return {key: rounded(mean([row[key] for row in rows if row.get(key) is not None]))
-            if any(row.get(key) is not None for row in rows) else None for key in keys}
+    values = {}
+    for key in STRUCTURAL_NAMES:
+        observations = [row[key] for row in rows if row.get(key) is not None]
+        values[key] = rounded(mean(observations)) if observations else None
+    axes = [row['axial_order'] * cmath.exp(2j * math.radians(row['axis_degrees']))
+            for row in rows if row.get('axis_degrees') is not None]
+    resultant = sum(axes)
+    values['axis_degrees'] = rounded(math.degrees(cmath.phase(resultant)) / 2 % 180) if abs(resultant) > 1e-8 else None
+    return values
 
 
 def initial_text(target, catalog):
@@ -171,7 +179,14 @@ def verify_registration():
     registration = read(REGISTERED)
     if registration['catalog_sha256'] != sha(CATALOG) or registration['qualified_route_sha256'] != sha(ROUTE):
         raise ValueError('Frozen catalog or native route changed')
-    for name, digest in registration['sources'].items():
+    digests = dict(registration['sources'])
+    if CORRECTION.exists():
+        correction = read(CORRECTION)
+        path = 'scripts/v076_trials.py'
+        if correction['experiment_sha256'] != sha(REGISTERED) or correction['original_source_sha256'] != digests[path]:
+            raise ValueError('Documented axial correction does not reference the original source')
+        digests[path] = correction['corrected_source_sha256']
+    for name, digest in digests.items():
         if sha(REPO / name) != digest:
             raise ValueError(f'Frozen experiment logic changed: {name}')
     return registration
@@ -372,7 +387,7 @@ def prepare_packet(trial, turn):
     structures = [metric_values(row) for row in geometry if row.get('array_sha256')]
     differences = [row['relative_difference'] for row in read(ROUTE)['comparisons'].values()
                    if row['relative_difference'] is not None]
-    diagnostics = rounded(max(differences)) if differences else None
+    diagnostics = max(differences) if differences else None
     path = trial_path(trial, f'PROMPT_{turn}.txt')
     received = packet_text(target, turn, arm, result, catalog[configuration]['parameters'] if configuration else None,
                            structures, diagnostics)
@@ -426,6 +441,8 @@ def freeze():
         raise FileExistsError('Final decisions already frozen')
     dispositions = []
     files = [REGISTERED, ASSIGNMENT, CONVENTIONAL, PRE]
+    if CORRECTION.exists():
+        files.append(CORRECTION)
     for trial in registration['initial_order']:
         for turn in (1, 2, 3):
             paths = [

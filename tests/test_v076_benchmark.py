@@ -13,7 +13,7 @@ from scripts.v076_catalog import CATALOG, POLICY, SOURCE, generator, prospective
 from scripts.v076_design import match_allocate, target_scores, trajectory
 from scripts.v076_mechanics import identity_key, scalar_deck
 from scripts.v076_protocol import PARENT, PARENT_SHA, RUN, SEEDS, TARGETS
-from scripts.v076_trials import conversation_id, initial_text, packet_text, parse_decision
+from scripts.v076_trials import compact_structures, conversation_id, initial_text, packet_text, parse_decision
 
 
 class FixedCatalogTests(unittest.TestCase):
@@ -114,6 +114,11 @@ class MechanicsAndDesignTests(unittest.TestCase):
 
 
 class PromptTests(unittest.TestCase):
+    def test_axial_summary_wraps_at_180_degrees(self):
+        value = compact_structures([{'axis_degrees': 177, 'axial_order': .5}, {'axis_degrees': 5, 'axial_order': .5}])
+        self.assertAlmostEqual(value['axis_degrees'], 1., places=6)
+        self.assertIsNone(compact_structures([])['axis_degrees'])
+
     def test_strict_response_parsing(self):
         correct = '{"configuration_id":"D00","rationale":"Retain the neutral design.","expected_direction":"similar"}'
         self.assertEqual(parse_decision(correct, {'D00', 'D01'})[1], 'VALID')
