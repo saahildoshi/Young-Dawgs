@@ -6,7 +6,7 @@ from scripts.v076_catalog import CATALOG
 from scripts.v076_cohorts import FINAL, assert_final_seal, cohort
 from scripts.v076_design import target_scores
 from scripts.v076_mechanics import PROTOCOL, ROUTE, measure
-from scripts.v076_protocol import RUN, SEEDS, TARGETS, now
+from scripts.v076_protocol import BASE, RUN, SEEDS, TARGETS, now
 from scripts.v076_trials import ASSIGNMENT, CONVENTIONAL, REGISTERED
 
 NUMERICAL = RUN / 'mechanical_qualification/NUMERICAL_VERIFICATION_FROZEN.json'
@@ -67,26 +67,34 @@ def heldout():
     configurations.update(cfg for row in conventional for cfg in row['configurations'])
     orders = [sorted(set(cfg for cfg in configurations if cfg is not None)),
               sorted(set(read(CATALOG)['entries']) - configurations)]
-    results = {}
+    results, deferred = {}, []
     interim = HELDOUT.with_name('IN_PROGRESS.json')
-    for group in orders:
+    limits = read(PROTOCOL)['resource_limits']
+    selected_count = len({row['configuration_id'] for row in selected_strata().values() if row})
+    extra_jobs = selected_count * (4 if read(ROUTE)['route'] == 'scalar' else 2)
+    for optional, group in enumerate(orders):
         for name in group:
+            if optional:
+                receipts = list(BASE.glob('*/process_receipt.json'))
+                elapsed = sum(read(path)['runtime_seconds'] for path in receipts)
+                cohort_processes = 2 * len(SEEDS['heldout'])
+                if (len(receipts) + cohort_processes + extra_jobs > limits['maximum_native_jobs']
+                        or elapsed + 600 + 60 * extra_jobs > limits['native_campaign_seconds']):
+                    deferred.append(name)
+                    continue
             results[name] = cohort(name, 'heldout', 'final_evaluation')
             write(interim, results)
     if None in configurations:
         results['INVALID_DECISION'] = cohort(None, 'heldout', 'final_evaluation')
     write(HELDOUT, {'frozen_decisions_sha256': sha(FINAL), 'selected_first': orders[0],
         'complete_catalog_attempted': len(set(read(CATALOG)['entries']) & results.keys()) == len(read(CATALOG)['entries']),
+        'catalog_configurations_deferred_to_reserve_balanced_confirmation': deferred,
         'heldout_cohorts': results, 'recorded_utc': now()})
-    interim.unlink()
+    if interim.exists():
+        interim.unlink()
 
 
-def balanced_confirmation():
-    assert_final_seal()
-    if BALANCED.exists():
-        raise FileExistsError('Balanced numerical confirmation is retained')
-    rule = verify_numerical()
-    gate = read(ROUTE)
+def selected_strata():
     arms = read(ASSIGNMENT)['arms']
     final_decisions = [row for row in read(FINAL)['llm_decisions']
                        if row['turn'] == 3 and row['configuration_id'] is not None]
@@ -102,6 +110,16 @@ def balanced_confirmation():
             first = min((row for row in runs if row['target'] == target and row['method'] == method),
                         key=lambda row: row['trial_id'], default=None)
             classes[f'{target}_{method}'] = first and {'trial': first['trial_id'], 'configuration_id': first['configurations'][-1]}
+    return classes
+
+
+def balanced_confirmation():
+    assert_final_seal()
+    if BALANCED.exists():
+        raise FileExistsError('Balanced numerical confirmation is retained')
+    rule = verify_numerical()
+    gate = read(ROUTE)
+    classes = selected_strata()
     names = sorted({record['configuration_id'] for record in classes.values() if record})
     chosen_seeds = [rule['selected_method_seed']]
     results = {}

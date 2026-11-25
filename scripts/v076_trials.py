@@ -145,7 +145,8 @@ def register(preflight):
         'preflight_sha256': sha(preflight_copy), 'targets_MPa': TARGETS,
         'target_check_private_sha256': sha(CATALOG_TARGET_CHECK),
         'catalog_sha256': sha(CATALOG), 'qualified_route_sha256': sha(ROUTE),
-        'sources': {name: sha(REPO / name) for name in ['scripts/v076_trials.py', 'scripts/v076_design.py', 'scripts/v076_cohorts.py']},
+        'sources': {f'scripts/{name}.py': sha(REPO / f'scripts/{name}.py') for name in
+                    ('v076_trials', 'v076_design', 'v076_cohorts', 'v076_evaluation', 'v076_analysis')},
         'allocation_seed': read(PROTOCOL)['allocation_seed'],
         'matching': 'Exact initial ID in stable trial ID order, then adjacent pairs sorted by primary loss, decreasing feasibility, and trial ID.',
         'allocation': 'Within each stable pair, one PCG64 bit determines which trial is IF.',
