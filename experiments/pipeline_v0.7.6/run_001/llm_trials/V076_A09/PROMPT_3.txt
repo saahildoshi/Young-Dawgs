@@ -1,0 +1,39 @@
+Continue your same design task. The target remains 1640 MPa under the original model and objective.
+
+Development geometry from your choice:
+{
+  "configuration_id": "D04",
+  "exact_composition_count": 4,
+  "geometry_attempts": 4,
+  "measured_geometry_means": {
+    "aspect": 1.837434,
+    "aspect_p95": 3.118847,
+    "aspect_tail_gt3": 0.068159,
+    "axial_order": 0.319633,
+    "axis_degrees": 6.332344,
+    "column_occupancy_max_16px": 0.477051,
+    "complete_regions": 57.0,
+    "diameter_mean_px": 15.689718,
+    "diameter_std_px": 8.908289,
+    "gap_dilation_2px_largest": 0.201361,
+    "gap_run_x": 0.258789,
+    "gap_run_y": 0.250977,
+    "interface_density": 0.094952,
+    "long_range_s2_difference": 0.006153,
+    "nn_mean_px": 21.355433,
+    "row_occupancy_max_16px": 0.480347,
+    "vertical_alignment": -0.305384
+  },
+  "parameters": {
+    "aspect_scale": 0.9,
+    "orientation_degrees": 0.0,
+    "orientation_kappa": 1.0,
+    "placement_field_scale": 1.0
+  },
+  "structurally_feasible": 4
+}
+Structural measurements are descriptive. Aspect is area-weighted major/minor ratio, its p95 and area fraction above 3 summarize the tail. Positive vertical alignment favors the loading axis. Axial order near zero means weak preferred orientation. Image axes are 0 degrees horizontal and 90 degrees vertical. Long-range S2 difference measures directional organization. Row and column occupancy are highest reinforcement fractions across 16-pixel strips. Gap dilation reports the largest joined fraction within the dilated reinforcement, and gap runs summarize directional spans with small gaps. Nearest-neighbor distance is in pixels. Interface density is per pixel. Particle counts refer to complete regions. Pixel measures have no physical scale calibration.
+
+Commit to one final configuration. You may keep an earlier choice or select another allowed ID. There is no additional development query.
+
+Return exactly one JSON object with these three keys: "configuration_id" (one allowed ID), "rationale" (one short scientific explanation), and "expected_direction" ("increase", "decrease", or "similar"). At turn 1 the expected direction is relative to D00. At later turns it is relative to your immediately preceding valid selection, or to D00 if that decision was invalid. Use an allowed catalog configuration as supplied. Do not call tools, simulate, ask questions, supply code, or give alternative selections.
