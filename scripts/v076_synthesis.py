@@ -1,8 +1,9 @@
 """Generate a research handoff only from frozen decisions and authenticated outcomes."""
 import csv
 from collections import Counter
+from datetime import datetime
 import re
-from statistics import mean
+from statistics import mean, median
 
 import numpy as np
 from scipy.stats import spearmanr
@@ -15,7 +16,7 @@ from scripts.v076_evaluation import BALANCED, HELDOUT
 from scripts.v076_mechanics import PROTOCOL, ROUTE
 from scripts.v076_native_report import doc
 from scripts.v076_protocol import DOC, RUN, START, TARGETS, V075, git, now
-from scripts.v076_trials import ASSIGNMENT, CORRECTION, REGISTERED, trial_path, verify_registration
+from scripts.v076_trials import ASSIGNMENT, CONVENTIONAL, CORRECTION, REGISTERED, trial_path, verify_registration
 
 METHODS = {'IF': 'LLM-IF', 'NF': 'LLM-NF', 'random': 'Random search', 'model_based': 'Model-based'}
 STATUS = RUN / 'summary/SCIENTIFIC_STATUS.json'
@@ -100,16 +101,48 @@ def rationale_and_budget(primary):
     write(RUN / 'analysis/EXPLORATORY_RATIONALE_TAGS.json', {
         'code': RATIONALE_TERMS, 'notes': 'Overlapping case-insensitive lexical tags. Keywords may refer to absence or speculation. Unsupported causal claims were not adjudicated by a blinded human rater. Evidence is the visible rationales only.',
         'tags': tags})
-    summaries = {}
+    conventional = {(r['trial_id'], r['method']): r for r in read(CONVENTIONAL)['trials']}
+    summaries, chronological = {}, {}
     for method in METHODS:
         group = [r for r in primary['trajectories'] if r['method'] == method]
+        llm = method in ('IF', 'NF')
+        if llm:
+            receipt_rows = [read(trial_path(r['trial_id'], f'DECISION_{turn}.json'))['metadata']
+                            for r in group for turn in (1, 2, 3)]
+            envelopes = [(datetime.fromisoformat(r['captured_utc']) - datetime.fromisoformat(r['dispatch_utc'])).total_seconds()
+                         for r in receipt_rows]
+            execution_time = []
+            queries = [read(trial_path(r['trial_id'], f'PRIVATE_QUERY_{turn}.json'))
+                       for r in group for turn in (1, 2)]
+        else:
+            conventional_group = [conventional[(r['trial_id'], method)] for r in group]
+            execution_time = [r['elapsed_with_queries_seconds'] for r in conventional_group]
+            envelopes = []
+            queries = [item for r in conventional_group for item in r['development_queries']]
+        for row in group:
+            if llm:
+                ordered = [read(trial_path(row['trial_id'], f'PRIVATE_QUERY_{turn}.json')) for turn in (1, 2)]
+            else:
+                ordered = conventional[(row['trial_id'], method)]['development_queries']
+            if [query['configuration_id'] for query in ordered] != row['configurations'][:2]:
+                raise ValueError('Development query order differs from the registered choices')
+            chronological[(row['trial_id'], method)] = [
+                query['scores'][row['target']]['0.1']['mean_loss'] for query in ordered]
+        query_rows = [item for q in queries if q['configuration_id'] is not None for item in q['attempts']]
+        runtime = [r['geometry_runtime_seconds'] for r in query_rows if r.get('geometry_runtime_seconds') is not None]
         summaries[method] = {'trajectories': len(group),
             'logical_development_queries': sum(r['logical_queries'] for r in group),
             'cached_development_realization_requests': sum(r['development_cache_hits'] for r in group),
             'unique_queried_configurations': len({x for r in group for x in r['configurations'][:2] if x is not None}),
-            'visible_response_count': sum(len(r.get('decision_status', [])) for r in group)}
+            'development_realization_requests': len(query_rows),
+            'development_geometry_failure_requests': sum(not r['structural_feasible'] for r in query_rows),
+            'development_accepted_result_requests': sum(r['apparent_modulus_MPa'] is not None for r in query_rows),
+            'median_request_geometry_runtime_seconds': median(runtime) if runtime else None,
+            'visible_response_count': sum(len(r.get('decision_status', [])) for r in group),
+            'median_UI_dispatch_to_capture_seconds': median(envelopes) if envelopes else None,
+            'median_conventional_trajectory_with_query_time_seconds': median(execution_time) if execution_time else None}
     write(RUN / 'analysis/BUDGET_ACCOUNTING.json', summaries)
-    return summaries
+    return summaries, chronological
 
 
 def structure_property(hold):
@@ -226,6 +259,49 @@ def document_results(result, held):
     return comparison, mesh_rows
 
 
+def selected_native_figures():
+    """Use full separately solved refinement records for the balanced final designs."""
+    import matplotlib.pyplot as plt
+    from scripts.v076_native_report import PALETTE, figure
+
+    balanced = read(BALANCED)
+    fig, (mesh, curve) = plt.subplots(1, 2, figsize=(10.8, 4), layout='constrained')
+    rows = {}
+    for i, (name, methods) in enumerate(balanced['comparisons'].items()):
+        h1, h2 = [methods[route]['attempts'][0] for route in ('H1_full', 'H2_full')]
+        values = [r['apparent_modulus_MPa'] for r in (h1, h2)]
+        color = PALETTE[i % len(PALETTE)]
+        if all(value is not None for value in values):
+            mesh.plot((1, 2), values, 'o-', ms=4, color=color, label=name)
+        native = None
+        if h2['apparent_modulus_MPa'] is not None:
+            cache = read(RUN / 'mechanical_cache' / f'{h2["mechanical_key"]}.json')
+            result_file = REPO / cache['native_result']
+            if sha(result_file) != cache['native_record_sha256']:
+                raise ValueError('Balanced native response identity changed')
+            response = read(result_file)
+            native = {'engineering_strain': response['engineering_strains'],
+                      'nominal_compressive_stress_MPa': response['nominal_stresses_MPa'],
+                      'native_result_sha256': response['native_result_sha256'],
+                      'phase_results': response['phase_results']}
+            curve.plot(np.asarray(native['engineering_strain']) * 100,
+                       native['nominal_compressive_stress_MPa'], 'o-', ms=3, color=color, label=name)
+        rows[name] = {'H1_effective_modulus_MPa': values[0], 'H2_effective_modulus_MPa': values[1],
+                      'H2_native': native, 'strata': [s for s, r in balanced['strata'].items()
+                                         if r and r['configuration_id'] == name]}
+    mesh.set(xticks=(1, 2), xticklabels=('H1', 'H2'), ylabel='Apparent axial modulus (MPa)',
+             title='Refinement on identical geometries')
+    curve.set(xlabel='Compressive strain (%)', ylabel='Nominal compressive stress (MPa)',
+              title='Separate measured H2 equilibria')
+    for ax in (mesh, curve):
+        ax.legend(frameon=False, ncols=2)
+    fig.suptitle('Balanced confirmation of registered final selections')
+    figure(fig, '09b_10c_selected_numerical_and_native')
+    write(RUN / 'figures/09b_10c_selected_numerical_and_native_DATA.json',
+          {'seed': balanced['seed'], 'data': rows, 'source_sha256': sha(BALANCED)})
+    return rows
+
+
 def scientific_boundary(result, hold, native_pairs):
     p = result['primary']
     effect = p['overall']
@@ -234,7 +310,8 @@ def scientific_boundary(result, hold, native_pairs):
                   if name != 'INVALID_DECISION') for t in TARGETS}
     support = effect['mean_effect'] > 0 and effect['exact_two_sided_p'] < .05
     stable_score = all(r['overall']['mean_effect'] > 0 for r in result['sensitivity_by_cap'].values())
-    mesh_support = bool(native_pairs) and all(not row['direction_reversal'] for row in native_pairs)
+    mesh_support = (len(native_pairs) == effect['pairs'] and
+                    all(not row['direction_reversal'] for row in native_pairs))
     names = (
         'HISTORICAL_EVIDENCE_PRESERVED LITERATURE_AUDIT_COMPLETE RESEARCH_CONTRIBUTION_JUSTIFIED '
         'PARAMETRIC_GENERATOR_FROZEN DESIGN_CATALOG_QUALIFIED EXACT_COMPOSITION_VERIFIED MORPHOLOGY_ENVELOPE_PRESERVED '
@@ -356,10 +433,11 @@ def synthesize():
     primary = result['primary']
     verify_intervention(reg)
     structure_property(held)
+    native_selected = selected_native_figures()
     comparison, mesh = document_results(result, held)
     classifications = scientific_boundary(result, held, mesh)
     audit = verify_prior_and_native()
-    budgets = rationale_and_budget(primary)
+    budgets, chronological = rationale_and_budget(primary)
     receipts = [read(p) for p in (RUN / 'native_result_manifests').glob('*/EXECUTION.json')]
     counters = Counter(r['kind'] for r in receipts)
     llm = [r for r in primary['trajectories'] if r['method'] in {'IF', 'NF'}]
@@ -400,6 +478,26 @@ def synthesize():
         'The new experiment sources, catalog, prompts, treatment assignment, and held-out decision seal have '
         'separate hashes. Older raw availability is explicitly recorded. The focused regression suite is run '
         'separately from licensed mechanical validation.\n')
+    methods_path = DOC / 'MANUSCRIPT_METHODS_V076.md'
+    methods_text = methods_path.read_text(encoding='utf-8').split('\n## Executed randomized benchmark\n', 1)[0]
+    methods_text += (
+        '\n## Executed randomized benchmark\n\n'
+        f'The experiment captured {len(llm)} distinct standalone ordinary ChatGPT conversations, each with '
+        'three structured design decisions. GPT-6.2 and High reasoning effort were visible in the browser. '
+        'The account supported personalization, and the backend model snapshot was unavailable. '
+        'No messages were regenerated. All pairs matched exactly on the first selected design. '
+        'A common doubled-angle correction to the preferred-axis summary was recorded after the initial '
+        'stage and before any treatment was sent. No held-out result was available to the model.\n\n'
+        'Two conventional trajectories per valid initial conversation used the same two-query budget, '
+        'with shared exact input identity required for cache reuse. The held-out cohort was released only '
+        'after all model and conventional decisions were sealed. Each distinct held-out configuration used '
+        'six registered realizations, with outcomes reused wherever trials selected the same configuration. '
+        f'{len(native_selected)} distinct chosen configurations entered balanced native confirmation. '
+        'The primary statistic compares IF minus NF changes for randomized within-target pairs, using '
+        'equal weight across target means and an exact two-sided randomization test. '
+        'Prespecified sensitivity summaries omit one pair or seed at a time, change penalty and cap, '
+        'and report uncapped accepted-only properties separately from the all-attempt score.\n')
+    doc('MANUSCRIPT_METHODS_V076.md', methods_text)
     outcome = primary['overall']
     budget_lines = ['| Method | Trajectories | Logical development queries | Cached realization requests |',
                     '|---|---:|---:|---:|']
@@ -437,12 +535,14 @@ def synthesize():
         'microscopy crop limit extrapolation. See the manuscript methods and figures for details.\n')
     with (RUN / 'analysis/TRAJECTORY_TABLE.csv').open('w', encoding='utf-8', newline='') as stream:
         keys = ['trial_id', 'method', 'target', 'initial', 'second', 'final', 'logical_queries',
-                'initial_loss', 'second_loss', 'final_loss', 'improvement', 'observed_catalog_regret']
+                'development_initial_loss', 'development_second_loss',
+                'heldout_initial_loss', 'heldout_second_loss', 'heldout_final_loss', 'improvement', 'observed_catalog_regret']
         out = csv.writer(stream, lineterminator='\n')
         out.writerow(keys)
         for row in primary['trajectories']:
             out.writerow([row['trial_id'], row['method'], row['target'], *row['configurations'],
-                         row['logical_queries'], *row['heldout_losses'], row['improvement'], row['observed_catalog_regret']])
+                         row['logical_queries'], *chronological[(row['trial_id'], row['method'])],
+                         *row['heldout_losses'], row['improvement'], row['observed_catalog_regret']])
     identities = {p.relative_to(REPO).as_posix(): sha(p) for directory in (RUN, DOC)
                   for p in directory.rglob('*') if p.is_file() and '__pycache__' not in p.parts and
                   p.name not in ('FINAL_PACKAGE_HASHES.json',)}
