@@ -25,8 +25,11 @@ def build():
     paths.update((REPO/'scripts').glob('v077_*.py'))
     paths.update((REPO/'tests').glob('test_v077_*.py'))
     index={p.relative_to(REPO).as_posix():sha(p) for p in sorted(paths)}
+    ancestry=git('log','--reverse','--format=%H%x09%s',f'{START}..HEAD').decode('utf-8').splitlines()
+    commits=[dict(zip(('commit','subject'),line.split('\t',1))) for line in ancestry]
     write(INDEX,{'built_utc':now(),'files':index,
           'frozen_decisions_count':len(final['llm_designs']),
+          'local_campaign_commits_before_index':commits,
           'scope':'Private compact F1 research evidence and source hashes. Native binaries remain machine-local. No automatic publication.'})
     print(f'F1 local evidence index contains {len(index)} files.',flush=True)
 
