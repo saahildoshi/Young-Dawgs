@@ -120,8 +120,9 @@ def register(preflight):
     stored=RUN/'protocol/CHATGPT_PREFLIGHT.json'
     write(stored,interface)
     artifacts=[GENERATOR,GENERATOR_LOCK,POLICY,SOURCE,CATALOG,PROTOCOL,PREREG,ROUTE,RULES,TARGETS,
-          OPTIMIZERS,packets,stored,RUN/'protocol/EVALUATOR_ONLY_SEEDS.json',RUN/'protocol/GEOMETRY_PREQUALIFICATION_AMENDMENT.json']
-    source_codes=[REPO/'scripts'/f'v077_{item}.py' for item in ('trials','optimizers','targets','mechanics','analysis')]
+          OPTIMIZERS,packets,stored,RUN/'protocol/EVALUATOR_ONLY_SEEDS.json',RUN/'protocol/GEOMETRY_PREQUALIFICATION_AMENDMENT.json',
+          RUN/'protocol/NATIVE_FIELD_INTERPRETATION_FROZEN.json']
+    source_codes=[REPO/'scripts'/f'v077_{item}.py' for item in ('trials','optimizers','targets','mechanics','analysis','capture_transfer')]
     write(REGISTERED,{'frozen_utc':now(),'trial_task':identity,'trial_order':list(identity),
           'pairs_per_task':pairs,'planned_responses':5*len(identity),'initial_prompts':initial,
           'primary_effect':'Within-task matched IF minus NF held-out improvement, then equal-task mean.',
@@ -192,7 +193,8 @@ def capture(batch):
         given=reg['initial_prompts'][task] if turn==1 else read(dest/f'PACKET_{turn}.json')
         prompt=REPO/given['path']
         body=prompt.read_text(encoding='utf-8')
-        if sha(prompt)!=given['sha256'] or row['submitted_prompt_sha256']!=given['sha256'] or len(body)!=row['visible_prompt_length']:
+        if (sha(prompt)!=given['sha256'] or row['submitted_prompt_sha256']!=given['sha256']
+            or len(body)!=row['visible_prompt_length'] or row.get('visible_prompt_text')!=body):
             raise ValueError('Visible sent prompt differs from the registered payload')
         url=urlsplit(row['observed_url'])
         found=re.fullmatch(r'/c/([a-f0-9-]{36})/?',url.path)

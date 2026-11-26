@@ -9,13 +9,12 @@ from scipy.stats import spearmanr
 
 from scripts.v070_protocol import read,sha,write
 from scripts.v077_analysis import ANALYSIS,CONFIRM,HOLD
-from scripts.v077_catalog import value
 from scripts.v077_mechanics import FINAL,ROUTE
 from scripts.v077_protocol import RUN,V076,now
 from scripts.v077_reporting import TABLE,csv_table
 from scripts.v077_synthesis import grid,num,percent,report
 from scripts.v077_targets import TARGETS,scores
-from scripts.v077_trials import ASSIGN,CONV,REGISTERED,ROOT,TRANSCRIPT,rel
+from scripts.v077_trials import ASSIGN,CONV,REGISTERED,ROOT,TRANSCRIPT
 
 
 def native_confirmation():
@@ -158,13 +157,22 @@ def associations(measured):
     for cfg,cases in cohort.items():
         valid=[r for r in cases['trials'] if r['complete']]
         if not valid:continue
+        share=[]
+        for r in valid:
+            identity=r['geometry']
+            path=RUN/'directional_mechanics'/f"{cfg}_{r['seed']}_Y_H2_{cases['route']}.json"
+            native=read(path)
+            if native['identity']['geometry_array_sha256']!=identity['array_sha256']:
+                raise ValueError('Structure and material energy record use different source arrays')
+            share.append(native['phase_results']['2']['elastic_energy_share'])
         observed[cfg]={
             'E_y_MPa':mean(r['E_y_MPa'] for r in valid),
             'E_x_MPa':mean(r['E_x_MPa'] for r in valid),
             'E_x_over_E_y':mean(r['E_x_MPa']/r['E_y_MPa'] for r in valid),
-            'S_y':mean(r['S_y'] for r in valid)}
-    variables=('fiber.diameter_sd_px','fiber.S2_x_minus_y_lag8','void.largest_component_fraction',
-               'void.window_32px_fraction_sd','fiber_void.fiber_pixels_within_2px_of_void_fraction')
+            'S_y':mean(r['S_y'] for r in valid),'Y_fiber_energy_share':mean(share)}
+    variables=('fiber.diameter_sd_px','fiber.S2_x_minus_y_lag8','fiber.centroid_nn_cv',
+               'void.largest_component_fraction','void.window_32px_fraction_sd','void.aspect_q90',
+               'fiber_void.fiber_pixels_within_2px_of_void_fraction')
     data=[]
     if len(observed)>=3:
         for v in variables:
@@ -214,6 +222,20 @@ def synthesis():
            'The finite-catalog computational benchmark supports a narrowly specified research question and a documented matched-protocol comparison. Source authentication, code, validated native fields, and graph data are available for verification.',
            'Cross-field generalization is unresolved, and paper claims about physical design or material failure require additional experiments. Replicate on independently chosen fields and estimate treatment precision at the conversation level before extending the scope of any empirical claim.',
            'The observed F1–P3 comparison supports discussion of methodological progression across two selected families. It cannot identify a general relationship between morphological family, number of target properties and feedback benefit.')
+    targets=read(TARGETS)
+    names=', '.join(sorted(targets['objectives']))
+    dr_title='Technical summary for Dr. Wang'
+    dr_paragraphs=(
+       f'F1 used an authenticated transverse carbon-fiber/PEEK micrograph and approximate three-phase annotation. A fixed generator varied fiber-section size spread, center organization, pore lobe spacing and spatial association while preserving exact composition. The licensed X/Y plane-stress route retained empty voids and native phase and matrix stress evidence.',
+       f'Qualified objectives were {names}. The common vertical calibration target was {targets["T_y_MPa"]} MPa. Observed task gains and descriptive comparators are reported below.',
+       effects,contrast,methods,table,
+       'The most direct publication-critical experiment is independent specimen-level field replication. A contemporaneous P3/F1 crossed-task design would be needed for an attribution to material family. A query-budget experiment is needed only for claims about an optimum number of design queries.')
+    report('DR_WANG_RESEARCH_SUMMARY.md',dr_title,*dr_paragraphs)
+    report('V0_7_7_HANDOFF.md','Young Dawgs F1 research handoff',
+           f'The experiment captured {len(decisions)} genuine ordinary ChatGPT decisions under {names}, with four development query opportunities per trajectory. Primary and numerical outcomes are linked below.',
+           effects,contrast,methods,
+           'See V0_7_7_TARGET_REGISTRATION for calibration decisions, V0_7_7_NUMERICAL_VERIFICATION for the native mesh subset, and V0_7_7_VALIDATION for explicit scientific dispositions.',
+           'The reference remains a selected 2D field with uncertain circular annotations. Material constants are illustrative. Prior P3 results remain historically distinct. Source and response hashes, exact prompts, and Git history support reproduction.')
     write(RUN/'reproducibility/RESULTS_SUMMARY.json',{'generated_utc':now(),'genuine_decisions':len(decisions),
            'frozen_decision_sha256':sha(FINAL),'analyses_sha256':sha(ANALYSIS),'numerical_confirmation':mesh,
            'feedback':f1,'task_contrast':measured['primary']['complexity_contrast']})
