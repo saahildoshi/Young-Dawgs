@@ -136,8 +136,10 @@ def classify():
     for suffix in ('METHODS','RESULTS','DISCUSSION'):
         flag('MANUSCRIPT_'+suffix+'_COMPLETE',(DOC/f'MANUSCRIPT_{suffix}_V077.md').is_file() and analysis is not None,
              'Verified evidence-grounded manuscript package','HOLD')
-    flag('REPRODUCIBILITY_PACKAGE_COMPLETE',analysis is not None and CONFIRM.is_file(),
-         'Registered data and figures, native identities, code and staged reproduction directions','HOLD')
+    native_audit=optional(RUN/'reproducibility/NATIVE_RESULT_AUTHENTICATION_FINAL.json')
+    authenticated=bool(native_audit and native_audit['observations'] and not native_audit['counts'].get('IDENTITY_ISSUE'))
+    flag('REPRODUCIBILITY_PACKAGE_COMPLETE',analysis is not None and CONFIRM.is_file() and authenticated,
+         'Registered data and figures, independent native identity audit, code and staged reproduction directions','HOLD')
     for name in ('INDEPENDENT_REFERENCE_FIELD_GENERALIZATION','PHYSICAL_MATERIAL_CALIBRATION','REPRESENTATIVE_VOLUME_QUALIFICATION'):
         put(name,'NOT_ESTABLISHED','The study uses selected finite fields and illustrative plane-stress properties.')
     flag('PAPER_SUBMISSION_READINESS_ASSESSED',(DOC/'V0_7_7_PAPER_READINESS.md').is_file(),
