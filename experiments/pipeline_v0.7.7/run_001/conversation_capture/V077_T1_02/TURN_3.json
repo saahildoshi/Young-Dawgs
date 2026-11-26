@@ -1,0 +1,33 @@
+{
+  "captured_utc": "2026-11-26T15:20:11.378Z",
+  "deviation": "User moved all enrolled originals to Pipeline Tests after first feedback. This receipt displays the same original conversation in the shared project. Its backend context exposure is unobserved.",
+  "dispatched_utc": "2026-11-26T15:19:19.821Z",
+  "exact_rendered_response_sha256": "88e48c985c0ba0df43a5267640d67e4dde563e263b157b8b1fce651189a33a6b",
+  "observed_project_route": "https://chatgpt.com/g/g-p-6adabe4175a48191b0a5bb4986ade2f1-pipeline-tests/c/6b0844ab-c024-83ea-b94a-69722d30b7ba",
+  "observed_url": "https://chatgpt.com/c/6b0844ab-c024-83ea-b94a-69722d30b7ba",
+  "ordinary_chatgpt": true,
+  "pending": false,
+  "prior_visible_suffix": [
+    {
+      "prompt_sha256": "31a087b492af126b0452efd764bc8d05ac37a4bd7b403226b0a49e07ff53cc74",
+      "response_text": "{\n\"configuration_id\": \"F00\",\n\"rationale\": \"The parent configuration establishes a mechanically informative baseline with nearly isotropic fiber organization, enabling subsequent adjustments toward the 2078 MPa target using measured modulus feedback.\",\n\"expected_change\": {\n\"vertical_modulus\": \"similar\"\n}\n}"
+    },
+    {
+      "prompt_sha256": "d7f822eb06eeca9baca7f66a0035824dff3de1a22bf51bc1e31552b585d956a9",
+      "response_text": "{\n\"configuration_id\": \"F03\",\n\"rationale\": \"F00 achieved 0.6524% mean loss with four target hits. Testing a more dispersed fiber arrangement may reduce realization-to-realization stiffness variability while preserving approximately the same mean modulus.\",\n\"expected_change\": {\n\"vertical_modulus\": \"similar\"\n}\n}"
+    }
+  ],
+  "regenerated": false,
+  "response_text": "{\n\"configuration_id\": \"F05\",\n\"rationale\": \"F03 increased modulus variability and mean loss relative to F00. Testing reduced void lobe spread isolates the influence of pore morphology on stiffness variability while retaining the parent fiber arrangement and exact composition.\",\n\"expected_change\": {\n\"vertical_modulus\": \"uncertain\"\n}\n}",
+  "status": "VALID",
+  "submitted_prompt_sha256": "4d5fcdd89bd08659b27ee4c12b741b86a547cdb96fba297d88642c6ebcbe5a95",
+  "task": "T1",
+  "trial_id": "V077_T1_02",
+  "turn": 3,
+  "visible_assistant_turns": 3,
+  "visible_effort": "High",
+  "visible_model": "GPT-6.2",
+  "visible_prompt_length": 1822,
+  "visible_prompt_text": "Match apparent vertical modulus Ey to 2078 MPa. The per-realization loss is absolute relative vertical target error. Average all four fixed cohort attempts. Cap per-attempt loss at 10%, and give failed attempts 10% loss. A modulus hit is within 2% of its target.\n\nStructural evaluation of your last selection:\n{\"attempted\":4,\"configuration_id\":\"F03\",\"eligible_geometry\":4,\"exact_composition\":4,\"means\":{\"fiber.S2_x_minus_y_lag8\":0.003268,\"fiber.complete\":470,\"fiber.diameter_mean_px\":7.941351,\"fiber.diameter_sd_px\":2.90908,\"fiber.window_32px_fraction_sd\":0.061871,\"fiber_void.fiber_pixels_within_2px_of_void_fraction\":0.003615,\"void.largest_component_fraction\":0.481294,\"void.window_32px_fraction_sd\":0.076138}}\n\nMeasured licensed development response:\n{\"all_attempt_loss\":0.0096968,\"component_summaries\":{\"E_y_MPa\":{\"mean\":2079.3779448,\"sample_sd\":25.9513112}},\"jointly_accepted\":4,\"measured_cohort_in_registered_order\":[{\"E_y_MPa\":2092.397902,\"loss\":0.0069287,\"y_relative_error\":0.0069287},{\"E_y_MPa\":2092.829796,\"loss\":0.0071366,\"y_relative_error\":0.0071366},{\"E_y_MPa\":2040.4558404,\"loss\":0.0180674,\"y_relative_error\":-0.0180674},{\"E_y_MPa\":2091.8282406,\"loss\":0.0066546,\"y_relative_error\":0.0066546}],\"target_hits_2pct\":4}\n\nSelect the configuration for development query 3 of four. You may keep an earlier selection.\n\nReturn exactly one JSON object containing \"configuration_id\", \"rationale\", and \"expected_change\". \"configuration_id\" is one allowed F1 configuration ID. \"rationale\" is one short scientific explanation. \"expected_change\" has exactly these keys: \"vertical_modulus\". Each value is \"increase\", \"decrease\", \"similar\", or \"uncertain\" relative to your most recent valid configuration or F00 if you lack one. Select only one allowed ID. Use no external tools, extra evaluations, code, or competing choices.",
+  "visible_user_turns": 3
+}
