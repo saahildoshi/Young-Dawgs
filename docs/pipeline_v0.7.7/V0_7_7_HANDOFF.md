@@ -1,6 +1,6 @@
 # Young Dawgs v0.7.7 research checkpoint
 
-Native qualification, target calibration and the initial ordinary ChatGPT cohort finished. All 24 original responses were valid and selected F00. Private evaluation of this common starting design precedes matched assignment and the first feedback messages.
+Native qualification, target calibration and the first three ordinary ChatGPT decisions are complete. All 24 initial responses selected F00, and the matched assignment contains 12 exact-start pairs. All 72 captured replies passed the registered decision format. The 24 fourth-turn packets are frozen.
 
 ## Verified F1 evidence
 
@@ -22,6 +22,8 @@ The calibrated Q95 metric remains a diagnostic. The contrast prespecified across
 
 The frozen plan contains 24 standalone ordinary ChatGPT conversations in interleaved T1/T2 order, with five decisions and four development queries per conversation. The exact prompts are archived under sequential_feedback as INITIAL_T1.txt and INITIAL_T2.txt. EXPERIMENT_FROZEN.json gives each ID, order, task and exact prompt digest. All original initial replies and their unique canonical conversation IDs are retained. Arms are assigned after private evaluation of the initial decisions.
 
-The browser reconnected after Windows was unlocked. Every initial send used the visible GPT-6.2 High selection. The capture procedure checked the exact visible prompt before and after dispatch and retained each genuine rendered reply. The initial evidence was transported as a fingerprint-checked compact export. A verified same-origin local form is available for the continuation receipts.
+Every captured turn used the visible GPT-6.2 High selection and the same original conversation ID. The user moved the chats to Pipeline Tests during the feedback rounds. The complete assigned cohort is retained, and shared project context limits inference about feedback isolation. Project routes are recorded alongside original IDs. The strict standalone analysis has no eligible pairs.
+
+All seven evaluated development designs have four complete native X/Y realizations. The fourth send is awaiting Windows desktop access. No held-out seeds have been opened.
 
 The project test suite passed 1,009 tests. A focused post-registration check passed 22 tests. Project history and earlier results remain unchanged. Native solver files remain machine-local and all commits are local.
