@@ -5,16 +5,17 @@ import json
 from statistics import mean
 
 import numpy as np
+from scipy.ndimage import distance_transform_edt
 from scipy.stats import spearmanr
 
 from scripts.v070_protocol import read,sha,write
 from scripts.v077_analysis import ANALYSIS,CONFIRM,HOLD
 from scripts.v077_mechanics import FINAL,ROUTE
-from scripts.v077_protocol import RUN,V076,now
+from scripts.v077_protocol import REPO,RUN,V076,now
 from scripts.v077_reporting import TABLE,csv_table
 from scripts.v077_synthesis import grid,num,percent,report
 from scripts.v077_targets import TARGETS,scores
-from scripts.v077_trials import ASSIGN,CONV,REGISTERED,ROOT,TRANSCRIPT
+from scripts.v077_trials import ASSIGN,CONV,PROPERTIES,REGISTERED,ROOT,TRANSCRIPT
 
 
 def native_confirmation():
@@ -80,16 +81,20 @@ def decision_table():
     csv_table(TABLE/'LLM_DECISIONS.csv',decisions)
     observations=read(CONV)['trajectory_records']
     conventional=[]
+    chosen=read(TARGETS)
     for trail in observations:
         for query,(cfg,response) in enumerate(zip(trail['decisions'][:4],trail['queries']),1):
-            chosen=read(TARGETS)
             task=trail['task']
             obs=scores(response,task,chosen)
+            completed=[item for item in response['trials'] if item['complete']]
+            properties={f'mean_{column}':mean(r[column] for r in completed) if completed and column in PROPERTIES[task] else None
+                        for column in ('E_y_MPa','E_x_MPa','S_y')}
             conventional.append({'method':trail['method'],'task':task,'matched_start_id':trail['trial_id'],
                 'initial_configuration':trail['decisions'][0],'query_number':query,'query_configuration':cfg,
                 'query_loss':obs['mean_loss'],'mechanically_complete':obs['accepted'],'attempts':obs['attempted'],
                 'final_recommendation':trail['decisions'][-1],'query_count':len(trail['queries']),
-                'development_cache_hits':response['direction_cache_hits'],'elapsed_seconds':trail['elapsed_seconds']})
+                'development_cache_hits':response['direction_cache_hits'],'elapsed_seconds':trail['elapsed_seconds'],
+                **properties})
     csv_table(TABLE/'CONVENTIONAL_TRAJECTORIES.csv',conventional)
     report('V0_7_7_LLM_EXPERIMENT.md','Genuine ordinary ChatGPT decisions',
            f'The retained dataset contains {len(reg["trial_order"])} independently initiated standalone conversations and {len(decisions)} original displayed replies. Observed model and effort labels are {dict(Counter((r["visible_model"],r["visible_effort"]) for r in decisions))}. A displayed label cannot identify an internal checkpoint or hidden account context.',
@@ -154,10 +159,12 @@ def associations(measured):
     cohort=read(HOLD)['measurements']
     catalog=read(RUN/'design_catalog/STUDY_CATALOG_FROZEN.json')['entries']
     observed={}
+    ligaments={}
     for cfg,cases in cohort.items():
         valid=[r for r in cases['trials'] if r['complete']]
         if not valid:continue
         share=[]
+        matrix_distance=[]
         for r in valid:
             identity=r['geometry']
             path=RUN/'directional_mechanics'/f"{cfg}_{r['seed']}_Y_H2_{cases['route']}.json"
@@ -165,6 +172,12 @@ def associations(measured):
             if native['identity']['geometry_array_sha256']!=identity['array_sha256']:
                 raise ValueError('Structure and material energy record use different source arrays')
             share.append(native['phase_results']['2']['elastic_energy_share'])
+            file=REPO/identity['source_array_path']
+            if sha(file)!=identity['array_sha256']:
+                raise ValueError('Held-out matrix-distance source has changed')
+            matrix=np.load(file,allow_pickle=False)==0
+            matrix_distance.append(float(np.median(distance_transform_edt(matrix)[matrix])))
+        ligaments[cfg]=mean(matrix_distance)
         observed[cfg]={
             'E_y_MPa':mean(r['E_y_MPa'] for r in valid),
             'E_x_MPa':mean(r['E_x_MPa'] for r in valid),
@@ -172,12 +185,12 @@ def associations(measured):
             'S_y':mean(r['S_y'] for r in valid),'Y_fiber_energy_share':mean(share)}
     variables=('fiber.diameter_sd_px','fiber.S2_x_minus_y_lag8','fiber.centroid_nn_cv',
                'void.largest_component_fraction','void.window_32px_fraction_sd','void.aspect_q90',
-               'fiber_void.fiber_pixels_within_2px_of_void_fraction')
+               'fiber_void.fiber_pixels_within_2px_of_void_fraction','matrix.median_distance_to_other_phase_px')
     data=[]
     if len(observed)>=3:
         for v in variables:
             for p in next(iter(observed.values())):
-                x=[catalog[c]['descriptor_means'][v] for c in observed]
+                x=[ligaments[c] if v.startswith('matrix.') else catalog[c]['descriptor_means'][v] for c in observed]
                 y=[a[p] for a in observed.values()]
                 rho=float(spearmanr(x,y).statistic) if len(set(x))>1 and len(set(y))>1 else None
                 data.append({'catalog_feature':v,'mechanical_response':p,'configuration_count':len(observed),
@@ -186,7 +199,7 @@ def associations(measured):
     front=measured['empirical_pareto']
     report('V0_7_7_PARETO_AND_STRUCTURE_PROPERTY_ANALYSIS.md','Observed finite-catalog structure–property relationships',
            f'{len(observed)} designs provided complete held-out mechanical observations for at least one realization. The empirical combined property vector is nondominated for {", ".join(front["nondominated"]) or "no observed design"}. The task-specific plots separate joint performance from scalarized rank.',
-           'The structure–property table gives descriptive Spearman correlations across configuration-level means. Cross-sectional size dispersion, organization and pore localization can change jointly in the finite catalog. These correlations describe measured associations. They do not identify isolated causal effects of a morphology parameter.',
+           'The structure–property table gives descriptive Spearman correlations across configuration-level means. The matrix descriptor summarizes distance from matrix pixels to the nearest fiber or void as an exploratory spacing measure. Cross-sectional size dispersion, organization and pore localization can vary jointly. The correlations do not identify isolated causal effects of a morphology parameter.',
            grid(('Morphology descriptor','Mechanical response','Design count','Spearman rho'),
                 [(r['catalog_feature'],r['mechanical_response'],r['configuration_count'],num(r['spearman_rho'])) for r in data]))
 
