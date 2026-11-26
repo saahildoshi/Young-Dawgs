@@ -1,6 +1,6 @@
 # Young Dawgs v0.7.7 research checkpoint
 
-Native qualification, target calibration and the first three ordinary ChatGPT decisions are complete. All 24 initial responses selected F00, and the matched assignment contains 12 exact-start pairs. All 72 captured replies passed the registered decision format. The 24 fourth-turn packets are frozen.
+Native qualification, target calibration, and all five ordinary ChatGPT decisions are complete. All 24 initial responses selected F00, and the matched assignment contains 12 exact-start pairs. All 120 captured replies passed the registered decision format, including the 24 final recommendations. The matched-start conventional comparators are running.
 
 ## Verified F1 evidence
 
@@ -24,6 +24,6 @@ The frozen plan contains 24 standalone ordinary ChatGPT conversations in interle
 
 Every captured turn used the visible GPT-6.2 High selection and the same original conversation ID. The user moved the chats to Pipeline Tests during the feedback rounds. The complete assigned cohort is retained, and shared project context limits inference about feedback isolation. Project routes are recorded alongside original IDs. The strict standalone analysis has no eligible pairs.
 
-All seven evaluated development designs have four complete native X/Y realizations. The fourth send is awaiting Windows desktop access. No held-out seeds have been opened.
+All ten development designs queried by ChatGPT have four complete native X/Y realizations. Held-out seeds remain sealed until the conventional trajectories and all final optimizer decisions are frozen.
 
 The project test suite passed 1,009 tests. A focused post-registration check passed 22 tests. Project history and earlier results remain unchanged. Native solver files remain machine-local and all commits are local.
