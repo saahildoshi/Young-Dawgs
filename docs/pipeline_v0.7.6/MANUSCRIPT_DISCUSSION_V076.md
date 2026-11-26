@@ -1,0 +1,5 @@
+# Discussion
+
+Restricting the experiment to a fixed morphology catalog separates configuration selection from code generation errors. The mechanical measurements describe apparent stiffness of the registered plane-stress model. Particle shape, alignment, and placement can move together, so observed associations support physical interpretation without isolating one causal variable.
+
+The matched effect was +0.059 percentage points. Its interpretation is limited to the two target tasks, the short query budget, a bounded single-crop candidate set, model settings visible in the browser, and the shared finite development and held-out cohorts. A conventional method may reuse the same exact configuration and native results as a model trajectory. The study design does not support equivalence claims or pooled-realization significance tests. Small changes should be read alongside the independently measured H1/H2 shifts and the limits of the one-seed balanced confirmation. The model has two isotropic perfectly bonded phases and an uncalibrated microscopy crop. Physical material validation, representative-volume qualification and cross-family generalization remain open.

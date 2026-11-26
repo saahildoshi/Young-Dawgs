@@ -23,7 +23,10 @@ STATUS = RUN / 'summary/SCIENTIFIC_STATUS.json'
 
 
 def pp(amount):
-    return f'{100 * amount:+.3f}' if amount is not None else 'Unavailable'
+    if amount is None:
+        return 'Unavailable'
+    display = round(100 * amount, 3)
+    return f'{display if display else 0:+.3f}'
 
 
 def pct(amount):
@@ -218,7 +221,12 @@ def document_results(result, held):
         'were frozen. A repeated selection reuses the same exact outcome. The following table counts trajectories '
         'and distinct selected configurations separately.\n\n' + by_method + '\n\n'
         f'The full finite catalog was attempted: **{held["complete_catalog_attempted"]}**. '
-        'The reference minimum is a hindsight comparison against the observed registered catalog. '
+        + ' '.join(
+            f'The lowest held-out loss for target {target} was {pct(loss)} at {name}, with held-out '
+            f'mean modulus {held["heldout_cohorts"][name]["scores"][target]["0.1"]["mean_MPa"]:.2f} MPa '
+            f'and {held["heldout_cohorts"][name]["scores"][target]["0.1"]["hits"]["0.02"]}/6 within ±2%.'
+            for target, (name, loss) in p['observed_catalog_min'].items()
+        ) + ' The reference minimum is a hindsight comparison against the observed registered catalog. '
         'Accepted-only scores, signed bias, both hit bands and every individual realization are included in the '
         'machine-readable tables.\n')
     sensitivity = ('With prespecified scoring, estimates were ' + by_caps + '. '
@@ -296,13 +304,35 @@ def selected_native_figures():
              title='Refinement on identical geometries')
     curve.set(xlabel='Compressive strain (%)', ylabel='Nominal compressive stress (MPa)',
               title='Separate measured H2 equilibria')
-    for ax in (mesh, curve):
-        ax.legend(frameon=False, ncols=2)
+    handles, labels = mesh.get_legend_handles_labels()
+    if handles:
+        mesh.legend(handles, labels, frameon=False, ncols=4, loc='upper center',
+                    bbox_to_anchor=(.5, -.11), fontsize=8)
+    curve.legend(frameon=False, ncols=2)
     fig.suptitle('Balanced confirmation of registered final selections')
     figure(fig, '09b_10c_selected_numerical_and_native')
     write(RUN / 'figures/09b_10c_selected_numerical_and_native_DATA.json',
           {'seed': balanced['seed'], 'data': rows, 'source_sha256': sha(BALANCED)})
     return rows
+
+
+def numerical_release_summary(native_selected, pair_rows, total_pairs):
+    name = 'V0_7_6_NUMERICAL_VERIFICATION.md'
+    heading = '\n## Balanced final-selection confirmation\n'
+    body = (DOC / name).read_text(encoding='utf-8').split(heading, 1)[0]
+    lines = ['| Configuration | H1 (MPa) | H2 (MPa) | H2 relative to H1 |', '|---|---:|---:|---:|']
+    for key, row in native_selected.items():
+        h1, h2 = row['H1_effective_modulus_MPa'], row['H2_effective_modulus_MPa']
+        lines.append(f'| {key} | {h1:.3f} | {h2:.3f} | {(h2-h1)/h1:+.3%} |' if h1 is not None and h2 is not None
+                     else f'| {key} | Unavailable | Unavailable | Unavailable |')
+    reversals = sum(row['direction_reversal'] for row in pair_rows)
+    doc(name, body + heading + '\n' + '\n'.join(lines) + '\n\n'
+        f'The registered single-seed confirmation covered all distinct designs represented by the stable '
+        f'first valid final selections across target and method. The final designs of {len(pair_rows)} of '
+        f'{total_pairs} randomized pairs had enough same-geometry evidence to compare the treatment contrast '
+        f'at both levels on this seed. {reversals} of these contrasts reversed sign. The remaining pairs '
+        'lack paired H1 confirmation for one or more final designs. Cohort sensitivity is estimated separately '
+        'from the six primary H2 realizations. These comparisons leave mesh convergence unestablished.\n')
 
 
 def scientific_boundary(result, hold, native_pairs):
@@ -361,7 +391,14 @@ def scientific_boundary(result, hold, native_pairs):
         'inference applies to the randomized feedback intervention within the registered cohort. The '
         'protocol, native traceability and explicit analysis support reproducibility with access to the '
         'licensed solver and execution environment. Broader claims about material calibration, '
-        'representative morphology, optimizer superiority, or other material families require additional evidence.\n')
+        'representative morphology, optimizer superiority, or other material families require additional evidence.\n\n'
+        '## Next research decision\n\n'
+        'The six-realization held-out cohort is a material uncertainty for the feedback effect. Omitting '
+        'one seed at a time changed the sign of the estimate. The small number of independent pairs also '
+        'limits precision. A follow-on experiment should first register a larger independent realization '
+        'cohort and a wider feasible design space whose candidate error differences can be distinguished '
+        'from the measured mesh sensitivity. The current benchmark provides no basis for prioritizing '
+        'an identical P3 replication or claiming that changing model effort would resolve the result.\n')
     return records
 
 
@@ -438,6 +475,7 @@ def synthesize():
     structure_property(held)
     native_selected = selected_native_figures()
     comparison, mesh = document_results(result, held)
+    numerical_release_summary(native_selected, mesh, primary['overall']['pairs'])
     classifications = scientific_boundary(result, held, mesh)
     audit = verify_prior_and_native()
     budgets, chronological = rationale_and_budget(primary)
@@ -552,7 +590,7 @@ def synthesize():
     write(RUN / 'summary/FINAL_PACKAGE_HASHES.json', {'frozen_utc': now(), 'files': identities,
         'generator_sha256': read(SOURCE)['sha256'], 'experiment_sha256': sha(REGISTERED),
         'decisions_sha256': sha(FINAL), 'native_route_sha256': sha(ROUTE), 'mechanical_protocol_sha256': sha(PROTOCOL)})
-    print(f'{len(llm)} genuine conversations, {outcome["pairs"]} randomized pairs, IF − NF {pp(outcome["mean_effect"])} pp', flush=True)
+    print(f'{len(llm)} genuine conversations, {outcome["pairs"]} randomized pairs, IF minus NF {pp(outcome["mean_effect"])} pp', flush=True)
 
 
 if __name__ == '__main__':

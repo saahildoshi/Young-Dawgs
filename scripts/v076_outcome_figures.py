@@ -113,7 +113,7 @@ def trajectories_and_benchmark(primary):
     ax.set(xticks=range(len(primary['pairs'])), xticklabels=[row['pair_id'] for row in primary['pairs']],
            ylabel='IF minus NF improvement (percentage points)', title='Effects within randomized conversation pairs')
     figure(fig, '07_matched_feedback_effect')
-    fig, axs = plt.subplots(2, 3, figsize=(12, 6.2), layout='constrained')
+    fig, axs = plt.subplots(2, 3, figsize=(12, 6.2), layout='constrained', sharey='col')
     for target, axes in zip(TARGETS, axs):
         for j, ax in enumerate(axes):
             summary = primary['methods_by_target'][target]
@@ -126,6 +126,8 @@ def trajectories_and_benchmark(primary):
                 if method in summary:
                     ax.bar(k, get(summary[method]), color=PALETTE[k])
             ax.set_title(f'Target {target} · {title}', fontsize=9)
+            if j == 1:
+                ax.set_ylim(0, 100)
             if target == 'B':
                 ax.set_xticks(range(4), METHOD_LABEL, rotation=24, ha='right')
             else:
