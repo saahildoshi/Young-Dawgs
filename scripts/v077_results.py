@@ -11,7 +11,7 @@ from scipy.stats import spearmanr
 from scripts.v070_protocol import read,sha,write
 from scripts.v077_analysis import ANALYSIS,CONFIRM,HOLD
 from scripts.v077_mechanics import FINAL,ROUTE
-from scripts.v077_protocol import REPO,RUN,V076,now
+from scripts.v077_protocol import REPO,RUN,SOURCE,V076,now
 from scripts.v077_reporting import TABLE,csv_table
 from scripts.v077_synthesis import grid,num,percent,report
 from scripts.v077_targets import TARGETS,scores
@@ -214,6 +214,67 @@ def associations(measured):
            'The structure–property table gives descriptive Spearman correlations across configuration-level means. The matrix descriptor summarizes distance from matrix pixels to the nearest fiber or void as an exploratory spacing measure. Cross-sectional size dispersion, organization and pore localization can vary jointly. The correlations do not identify isolated causal effects of a morphology parameter.',
            grid(('Morphology descriptor','Mechanical response','Design count','Spearman rho'),
                 [(r['catalog_feature'],r['mechanical_response'],r['configuration_count'],num(r['spearman_rho'])) for r in data]))
+    return data
+
+
+def handoff(measured,decisions,effects,methods,contrast,mesh,associations):
+    primary=measured['primary']
+    sensitivity=measured['sensitivity']
+    targets=read(TARGETS)
+    qualification=targets['qualification']
+    route=read(ROUTE)
+    held=read(HOLD)
+    source=read(SOURCE)
+    pairs=read(ASSIGN)['pairs']
+    realizations=[row for name,data in held['measurements'].items() if name!='INVALID' for row in data['trials']]
+    complete=[row for row in realizations if row['complete']]
+    disposition=Counter(row['status'] for row in realizations)
+    maxima=[]
+    for prop,label in (('E_x_over_E_y','directional stiffness ratio'),('S_y','matrix stress concentration')):
+        options=[row for row in associations if row['mechanical_response']==prop and row['spearman_rho'] is not None]
+        if options:
+            row=max(options,key=lambda x:abs(x['spearman_rho']))
+            maxima.append(f'For {label}, the largest absolute catalog Spearman correlation was with {row["catalog_feature"]} (ρ = {row["spearman_rho"]:+.3f}).')
+    compared=[]
+    for task,rows in primary['methods'].items():
+        lowest=min(row['mean_final_loss'] for row in rows.values())
+        best=', '.join(name for name,row in rows.items() if abs(row['mean_final_loss']-lowest)<1e-12)
+        physics_minus_nf=rows['physics']['mean_final_loss']-rows['NF']['mean_final_loss']
+        gp_minus_if=rows['model_based']['mean_final_loss']-rows['IF']['mean_final_loss']
+        compared.append((task,best,percent(physics_minus_nf),percent(gp_minus_if)))
+    def ranges(key):
+        values=[r[key] for r in complete]
+        return f'{min(values):.3f}–{max(values):.3f}' if values else 'unavailable'
+    def interval(rows):
+        estimates=[r['overall']['estimate'] for r in rows if r['overall']['estimate'] is not None]
+        return f'{100*min(estimates):+.3f} to {100*max(estimates):+.3f} pp' if estimates else 'unavailable'
+    alternatives=sensitivity['initial_registered_alternatives']
+    cap_rows=[{'overall':primary['overall']},alternatives['cap_5'],alternatives['cap_20']]
+    effect_robustness=(f'The effect ranged from {interval(sensitivity["pair_omission"].values())} on omitting one pair, '
+        f'{interval(sensitivity["seed_omission"].values())} on omitting one seed, and {interval(cap_rows)} across the 5%, 10%, and 20% failure caps. '
+        f'The maximum observed absolute mesh-induced task-loss shift was {percent(mesh["max_shift"])} pp, with {mesh["changed"]} joint 2% hit-status changes.')
+    report('V0_7_7_HANDOFF.md','Young Dawgs F1 research handoff',
+           '## F1 representation and mechanics',
+           f'The authenticated Fernhout Dataset I 256 × 256 field is `{source["source_member"]}`. The original TIFF and approximate categorical mask matched the archived sources. The prepared arrays contain 34,585 matrix pixels, 29,668 transverse fiber-section pixels, and 1,283 explicit void pixels. Fiber outlines approximate circles and voids use thresholded labels. A physical pixel scale and representative-volume status are unestablished.',
+           'The fixed generator adapts the authenticated F1_C_02 revision 1 answer. It varies fiber size dispersion, center organization, pore-lobe spacing, and near-pore placement. Fourteen of sixteen candidate IDs qualified on all morphology seeds, and twelve entered the native study under the frozen capacity rule. The independent held-out table records exact composition and morphology dispositions by seed.',
+           f'Both directions passed the native controls. The primary H2 route is {route["route"]}. Void cells contain no solid elements. Independent native reopening verified curves and fields. In complete held-out realizations, Ey spans {ranges("E_y_MPa")} MPa, Ex spans {ranges("E_x_MPa")} MPa, and matrix Q95 divided by nominal Y stress spans {ranges("S_y")}. Both preregistered geometries completed the bounded H3 checks. See [mechanics](V0_7_7_DIRECTIONAL_MECHANICS.md) and [stress qualification](V0_7_7_STRESS_METRIC_QUALIFICATION.md).',
+           '## Calibrated tasks and genuine decisions',
+           f'T1 targets Ey = {targets["T_y_MPa"]} MPa. T2 adds Ex = {targets["objectives"]["T2"]["T_x_MPa"]} MPa, with equal weights. The private three-seed catalog calibration set the vertical target from the 35th percentile and selected the horizontal target by its rank changes and joint feasibility. At 2%, T1 hit on {qualification["T1"]["calibration_hits_2"]} of 36 realizations and T2 on {qualification["T2"]["joint_calibration_hits"]} of 36. The Ex/Ey spread ({percent(qualification["T2"]["catalog_directional_ratio_spread"])}%) exceeded the paired refinement change ({percent(qualification["T2"]["observed_mesh_ratio_difference"])}%).',
+           f'T3 remained unqualified. The competitive Q95 spread was {percent(qualification["T3"]["competitive_relative_stress_spread"])}%, below the {percent(qualification["T3"]["paired_refinement_relative_stress_difference"])}% paired refinement shift. A stress limit was never registered. See [target registration](V0_7_7_TARGET_REGISTRATION.md).',
+           f'The study retained {len(decisions)} genuine replies across {len({r["trial_id"] for r in decisions})} original ordinary ChatGPT conversations. All continuations preserve their original IDs. Each chat had four development queries and a fifth final recommendation. Private evaluation of the initial choices preceded randomization within {len(pairs)} exact-start pairs. Decisions, exact response hashes, and packet identities are in the [experiment record](V0_7_7_LLM_EXPERIMENT.md).',
+           ('The user moved all study chats into Pipeline Tests during the feedback rounds. The assigned-cohort comparison retains them, and the strict standalone sensitivity has no eligible pairs. Unobserved project context may have carried information between chats.' if PROJECT_DEVIATION.is_file() else ''),
+           '## Held-out performance and feedback',
+           'All policies used four queries from the same matched starts. Random search used seeded catalog samples. The GP policy used observed task losses, and the physics policy combined geometry and illustrative material priors with task-relevant development responses. Mechanical appendices distinguish the assigned ChatGPT arms. See [comparator policies](V0_7_7_CONVENTIONAL_OPTIMIZERS.md).',
+           methods,
+           grid(('Task','Lowest mean loss','Physics minus NF loss (pp)','GP minus IF loss (pp)'),compared),
+           effects,contrast,effect_robustness,
+           f'{len(complete)} of {len(realizations)} measured catalog realizations had a complete mechanics vector, with dispositions {dict(disposition)}. All-attempt losses and regret are in the above table. The tightly scoped finite-catalog results establish where registered targets can be reached under the model. Shared measurements and project context limit claims about feedback advantages. See [held-out outcomes](V0_7_7_HELDOUT_RESULTS.md) and [mesh sensitivity](V0_7_7_NUMERICAL_VERIFICATION.md).',
+           '## Scientific scope and next milestone',
+           ' '.join(maxima)+' These descriptive associations can reflect covarying morphology. Exact composition, finite-field constraints, and structural failures remain auditable. The unresolved competitive stress separation limits stiffness–stress interpretation.',
+           'Historical P3 and contemporary F1 give separate demonstrations of catalog-based inverse design on selected composite fields. This study combines matched feedback assignment, authenticated native mechanics, and conventional comparisons under a shared query budget. The literature documents stochastic inversion, stress aggregation, and sequential LLM optimization separately. See [literature](V0_7_7_LITERATURE_UPDATE.md) and [cross-family interpretation](V0_7_7_CROSS_FAMILY_INTERPRETATION.md).',
+           'The methods, results, and discussion are retained for manuscript use. The next publication-critical experiment is independent specimen-field validation with verified annotation and provenance. A contemporaneous P3/F1 crossed-task study is needed for a family-specific feedback claim. Budget variation is an optional extension for a separate query-efficiency claim. Physical performance claims require material characterization and calibration.',
+           '## Verification',
+           'The [validation report](V0_7_7_VALIDATION.md) records actual native source and readback counts, query counts, resource use, software results, and preserved failures. The private final evidence index covers compact data and reproducibility files. Native binaries remain machine-local. Historical evidence and previous releases remain preserved, and the campaign commits are local.')
 
 
 def synthesis():
@@ -223,7 +284,7 @@ def synthesis():
     decisions=decision_table()
     effects,methods,contrast=statistical_tables(measured)
     mesh=native_confirmation()
-    associations(measured)
+    structure_associations=associations(measured)
     f1=measured['primary']['overall']
     p3=read(V076/'analysis/MEASURED_RESULTS.json')['primary']['overall']
     table=grid(('Study','Independent pairs','Matched effect (pp)','Exact p'),
@@ -257,12 +318,7 @@ def synthesis():
        effects,contrast,methods,table,
        'The most direct publication-critical experiment is independent specimen-level field replication. A contemporaneous P3/F1 crossed-task design would be needed for an attribution to material family. A query-budget experiment is needed only for claims about an optimum number of design queries.')
     report('DR_WANG_RESEARCH_SUMMARY.md',dr_title,*dr_paragraphs)
-    report('V0_7_7_HANDOFF.md','Young Dawgs F1 research handoff',
-           f'The experiment captured {len(decisions)} genuine ordinary ChatGPT decisions under {names}, with four development query opportunities per trajectory. Primary and numerical outcomes are linked below.',
-           effects,contrast,methods,
-           'See V0_7_7_TARGET_REGISTRATION for calibration decisions, V0_7_7_NUMERICAL_VERIFICATION for the native mesh subset, and V0_7_7_VALIDATION for explicit scientific dispositions.',
-           'The reference remains a selected 2D field with uncertain circular annotations. Material constants are illustrative. Prior P3 results remain historically distinct. Source and response hashes, exact prompts, and Git history support reproduction.',
-           ('The user moved the 24 original conversations to one project during the trial. Shared project context may allow information carryover. All observed replies remain in the assigned analysis, and the strict standalone result is unavailable.' if PROJECT_DEVIATION.is_file() else ''))
+    handoff(measured,decisions,effects,methods,contrast,mesh,structure_associations)
     write(RUN/'reproducibility/RESULTS_SUMMARY.json',{'generated_utc':now(),'genuine_decisions':len(decisions),
            'frozen_decision_sha256':sha(FINAL),'analyses_sha256':sha(ANALYSIS),'numerical_confirmation':mesh,
            'feedback':f1,'task_contrast':measured['primary']['complexity_contrast']})

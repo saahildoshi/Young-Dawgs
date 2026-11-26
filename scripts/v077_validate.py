@@ -149,19 +149,34 @@ def classify():
 
 def budget():
     native=[read(p) for p in BASE.glob('*/process_receipt.json')]
+    executions=[read(p) for p in (RUN/'native_result_manifests').glob('*/EXECUTION.json')]
+    kinds=Counter(r['kind'] for r in executions)
+    successful=Counter(r['kind'] for r in executions if r['native_process_ok'])
     raw_bytes=sum(p.stat().st_size for p in BASE.rglob('*') if p.is_file() and not p.is_symlink())
     return {'native_process_receipts':len(native),'native_process_runtime_seconds':sum(v['runtime_seconds'] for v in native),
+            'native_execution_kinds':dict(kinds),'successful_native_executions':dict(successful),
             'artifact_logical_bytes':raw_bytes,'raw_storage_note':'Logical file sizes include links and common directory entries. Budget guards run before native jobs.',
             'source_acceptance_counts':dict(Counter(read(p)['status'] for p in (RUN/'directional_mechanics').glob('*.json'))),
             'registered_limits':read(PROTOCOL)['resource_limits']}
 
 
 def validate():
-    results=classify()|{'resource_observations':budget()}
+    reg=optional(REGISTERED)
+    queries=sum(len(list((ROOT/trial).glob('PRIVATE_QUERY_*.json'))) for trial in reg['trial_order']) if reg else 0
+    trajectories=(optional(CONV) or {}).get('trajectory_records',[])
+    software=read(RUN/'reproducibility/SOFTWARE_VALIDATION.json')
+    resources=budget()
+    results=classify()|{'resource_observations':resources,'logical_queries':{
+        'LLM':queries,'conventional':sum(len(row['queries']) for row in trajectories)},
+        'software_validation':software}
     write(SUMMARY,results)
+    counts=resources['native_execution_kinds']
+    query_counts=results['logical_queries']
     report('V0_7_7_VALIDATION.md','Scientific validation and explicit dispositions',
            grid(('Classification','Status','Evidence'),[(k,v['status'],v['evidence']) for k,v in results['classification'].items()]),
-           'Scientific support is recorded separately from software tests. The stable classifications and observed native resource usage are included in the reproducibility data.')
+           f'The native campaign records {counts.get("LICENSED_SOURCE_SOLVE",0)} source solves and {counts.get("INDEPENDENT_READ_ONLY_RST_REOPEN",0)} readbacks. {resources["native_process_receipts"]} process receipts account for {resources["native_process_runtime_seconds"]/3600:.2f} hours of cumulative native process runtime and {resources["artifact_logical_bytes"]/2**30:.2f} GiB of logical raw artifact size. Compact source outcomes and failed attempts are retained by status. Successful execution and scientific acceptance have separate counts in the validation JSON.',
+           f'There are {query_counts["LLM"]} recorded LLM logical development queries and {query_counts["conventional"]} conventional queries. Repeated decisions or matched starts can share the same native measurement. The software evidence records {software["passed"]:,} passing tests in the scoped repository suite and the outcome of unscoped test discovery.',
+           'The preserved historical audit, software receipt, native evidence audit, and private final evidence index are in the reproducibility package. Consult the held-out outcome table for geometry rejections, incomplete mechanics, and penalty-scored outcomes.')
     print('SCIENTIFIC_STATUS',dict(Counter(v['status'] for v in results['classification'].values())),flush=True)
 
 
