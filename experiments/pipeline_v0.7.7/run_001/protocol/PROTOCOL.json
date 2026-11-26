@@ -1,0 +1,80 @@
+{
+  "H3_limit_distinct_realizations": 2,
+  "balanced_fallback_pairs_per_qualified_task": 4,
+  "catalog_sha256": "55007115970fec42c806a3f6e4df0cb1353e1f0b1c8cc12b62822f68f14f1e28",
+  "data_boundaries": "Separate target, development and heldout. No native runs until frozen geometry catalog. No LLM calls until verified direction, stress and target gates.",
+  "decisions": 5,
+  "field_quantile": "Area-weighted lowest empirical value with cumulative matrix area >= quantile",
+  "full_checkpoints": [
+    0.001,
+    0.002,
+    0.003,
+    0.004,
+    0.005
+  ],
+  "historical_seed_count": 135,
+  "inherited_code": {
+    "metamaterial_eval/simulation/composite_elastic.py": "e92464ee484a89f863283926e8c1cb067b6249a42f4de9f2579f144584c8faa5",
+    "metamaterial_eval/simulation/three_phase_elastic.py": "cbab8a552669b47fcbc54f0928420307afb9dc31275d7e4202f66beb0fd85aef",
+    "scripts/v071_mechanics.py": "2e375de354cd1c158d6199687f028137ea8a8fd2c195fddccce15a0e04964fc2"
+  },
+  "literature_sha256": "bdb9f66b4ef780d073430014c873c3c6ab07f564ee5407687f19ae78e8e296c2",
+  "logical_queries": 4,
+  "material": {
+    "1": {
+      "E_MPa": 1000.0,
+      "nu": 0.3
+    },
+    "2": {
+      "E_MPa": 10000.0,
+      "nu": 0.3
+    }
+  },
+  "mechanical_preflight_utc": "2026-11-26T03:13:29.742222+00:00",
+  "native_evaluator_sha256": "b2dd01a756b7dcd4e2a9c2d656e148c08226a52e6266fde49a72c3d89acf242c",
+  "observed_at_registration": {
+    "available_RAM_bytes": 37527154688,
+    "disk_free_bytes": 771851907072
+  },
+  "planning_ceiling": {
+    "H3_elements_ceiling": 1048576,
+    "configured_root": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v077\\run_001",
+    "execution": "serial licensed SMP two cores with independent native reopen",
+    "largest_H2_elements_upper_bound": 262144,
+    "primary_directional_source_solves": 312
+  },
+  "preferred_pairs_per_task": 6,
+  "primary_mesh": 2,
+  "registered_utc": "2026-11-26T03:04:31.556312+00:00",
+  "request_sha256": "9332bea98ca6a76d31e1781ac414122b880eea729292f8b689607be5066622bf",
+  "research_questions": [
+    "cross-family numerical applicability",
+    "directional control at fixed composition",
+    "nonredundant matrix stress control",
+    "measured feedback effect",
+    "task-dependent effect",
+    "conventional method comparison"
+  ],
+  "resource_limits": {
+    "disk_reserve_bytes": 107374182400,
+    "maximum_native_jobs": 720,
+    "native_campaign_seconds": 43200,
+    "raw_storage_budget_bytes": 429496729600,
+    "readback_timeout_s": 900,
+    "solve_timeout_s": 1800
+  },
+  "resource_policy": "Registered serial campaign, source and independent native reopen each count separately.",
+  "scope": "F1 finite transverse C/PEEK catalog, explicit void and separate X/Y loading",
+  "scope_priority": "qualification, target calibration, entire common chosen development and selected held-out cohorts, balanced confirmation, then unselected catalog completion if capacity permits. Available balanced design is frozen before any model decisions.",
+  "seed_overlap": false,
+  "starting_head": "b13a6ecb3c33e34045e14936778e1b3f1e25c2c6",
+  "strain": 0.005,
+  "strain_checkpoints": [
+    0.001,
+    0.002,
+    0.003,
+    0.004,
+    0.005
+  ],
+  "stress_metric": "Matrix element-associated area-weighted Q95 von Mises / actual signed nominal stress magnitude"
+}
