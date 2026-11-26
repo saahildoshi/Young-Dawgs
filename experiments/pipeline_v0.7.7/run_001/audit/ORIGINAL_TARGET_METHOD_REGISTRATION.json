@@ -1,0 +1,100 @@
+{
+  "methods": {
+    "GP": {
+      "exploration_sequence": [
+        0.9,
+        0.65,
+        0.4
+      ],
+      "length_scale": 0.75,
+      "nugget_sd": 0.0025,
+      "prior_mean": 0.05,
+      "signal_sd": 0.035,
+      "tie_decimal_places": 12
+    },
+    "catalog_sha256": "55007115970fec42c806a3f6e4df0cb1353e1f0b1c8cc12b62822f68f14f1e28",
+    "failure_policy": "Common capped scores from registered development cohorts; no extra queries.",
+    "frozen_utc": "2026-11-26T03:16:00.738293+00:00",
+    "model_based": "Fixed squared-exponential kernel over normalized input controls; lower confidence bound on objective over unqueried IDs; final may be an independent prediction, with observed losses taking precedence at queried IDs.",
+    "organization_features": {
+      "clustered": [
+        0.75,
+        0.0
+      ],
+      "dispersed": [
+        -0.75,
+        0.0
+      ],
+      "horizontal": [
+        0.38,
+        -0.7
+      ],
+      "parent": [
+        0.0,
+        0.0
+      ],
+      "vertical": [
+        0.38,
+        0.7
+      ]
+    },
+    "physics": "An interpretable geometry-only score predicts direction-dependent response relative to an allowed measured anchor. Apparent stiffness favors finite-lag directional fiber association, low packing heterogeneity and low pore concentration. The stress proxy increases with concentrated pores and near-void fiber area. Use fixed relative slopes, clamp only the physical prediction scale, and pick the closest queried parameter anchor. No fitted target-calibration responses.",
+    "physics_note": "Heuristic signs express a limited modeling prior; no monotonic material claim.",
+    "physics_slopes": {
+      "E": 0.015,
+      "stress": 0.03
+    },
+    "query_budget": 4,
+    "random": "Register private trial-specific PCG64 stream; sample three distinct unqueried IDs, return lowest observed loss, stable ID ties.",
+    "random_root_seed": 77023,
+    "source_sha256": "bedd308ff731d8d03d518934ece99740e336e54faf7b937c02adcc8009e213c6",
+    "starts": "Each valid initial LLM selection for the same task; no synthetic LLM starts."
+  },
+  "target_rules": {
+    "catalog_sha256": "55007115970fec42c806a3f6e4df0cb1353e1f0b1c8cc12b62822f68f14f1e28",
+    "cohort_use": "Evaluator-only H2 X/Y target-calibration realizations for every admitted configuration on all three target seeds",
+    "competitive_rule": "Accepted configuration mean losses within 1.5 percentage points of the best scalar loss, including at least the two lowest-loss accepted designs when available.",
+    "functions_sha256": "01709d710ec9119b32c1ed37f07c714473a54af39e3a581bcf6cd73c423baa57",
+    "horizontal_rule": "Among competitive configurations, consider rounded mean Ex targets with at least one joint hit and at least two rank changes relative to scalar matching. Prefer the largest rank change, then lowest best joint loss, then least deviation from catalog median Ex, then configuration ID. Require Ex/Ey spread larger than the observed paired H2/H3 ratio shift and |Spearman(Ex,Ey)| < 0.95 across accepted designs.",
+    "mechanical_protocol_sha256": "ed35cd71c4b575e0c7dc0729886c2215f284973a60aed7ea94e4433554f6e02f",
+    "methods_sha256": "f4f211c100e2814ab61782314ea2b91027c5bdee68affe352d6d94e0b47574a9",
+    "registered_utc": "2026-11-26T03:16:01.861528+00:00",
+    "rules": {
+      "caps": [
+        0.05,
+        0.1,
+        0.2
+      ],
+      "min_visible_directional_reorders": 2,
+      "rank_condition_max_abs_spearman": 0.95,
+      "sensitivity_weights": [
+        [
+          0.25,
+          0.75
+        ],
+        [
+          0.75,
+          0.25
+        ]
+      ],
+      "stress_quantile_of_competitive_means": 0.5,
+      "target_bands": [
+        0.01,
+        0.02
+      ],
+      "task_2_primary_weights": [
+        0.5,
+        0.5
+      ],
+      "task_3_primary_weights": [
+        0.5,
+        0.5
+      ],
+      "vertical_competitive_margin_absolute": 0.015,
+      "vertical_percentile": 0.35
+    },
+    "source_freeze": "Do not tune weights or targets after model responses. Keep private calibration values out of prompts.",
+    "stress_rule": "Use the median matrix stress-ratio mean among vertical-competitive configurations. Require a qualified stress quantile, both retained and excluded competitive means, observed competing stress spread larger than the qualification H2/H3 shift, and a configuration with an actual joint hit.",
+    "vertical_rule": "Round the 35th percentile of qualified catalog mean Ey to integer MPa. Retain if some but not all individual calibration realizations hit the two-percent band."
+  }
+}

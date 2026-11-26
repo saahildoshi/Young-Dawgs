@@ -82,14 +82,15 @@ def predicted_physics(cfg,task,profiles,points,observed,targets):
     slopes=np.asarray([.015,.015,.030])
     base=observed[anchor]['mean_properties']
     shift=np.clip((np.array(profiles[cfg])-profiles[anchor])*slopes,-.12,.12)
-    y,x,s=(base[key]*(1+d) for key,d in zip(property_index,shift))
+    adjusted={key:base[key]*(1+d) for key,d in zip(property_index,shift) if key in base}
+    y=adjusted['E_y_MPa']
     ty=targets['T_y_MPa']
     objective=targets['objectives'][task]
     loss=abs(y-ty)/ty
     if task=='T2':
-        tx=objective['T_x_MPa'];loss=.5*(loss+abs(x-tx)/tx)
+        tx=objective['T_x_MPa'];loss=.5*(loss+abs(adjusted['E_x_MPa']-tx)/tx)
     if task=='T3':
-        loss=.5*(loss+max(0,s/objective['S_limit']-1))
+        loss=.5*(loss+max(0,adjusted['S_y']/objective['S_limit']-1))
     return min(.1,loss)
 
 
