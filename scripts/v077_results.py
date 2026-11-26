@@ -17,6 +17,8 @@ from scripts.v077_synthesis import grid,num,percent,report
 from scripts.v077_targets import TARGETS,scores
 from scripts.v077_trials import ASSIGN,CONV,PROPERTIES,REGISTERED,ROOT,TRANSCRIPT
 
+PROJECT_DEVIATION=RUN/'protocol/CHATGPT_PROJECT_CONTEXT_DEVIATION.json'
+
 
 def native_confirmation():
     selected=read(CONFIRM)
@@ -77,6 +79,8 @@ def decision_table():
                'mechanical_appendix':packet.get('mechanical_appendix_present',False),
                'conversation_continuity':item['conversation_id']==read(folder/'DECISION_1.json')['conversation_id'],
                'visible_model':receipt['visible_model'],'visible_effort':receipt['visible_effort'],
+               'context_or_interface_deviation':receipt.get('deviation'),
+               'changed_visible_route':bool(receipt.get('observed_project_route')),
                'observed_utc':receipt.get('captured_utc')})
     csv_table(TABLE/'LLM_DECISIONS.csv',decisions)
     observations=read(CONV)['trajectory_records']
@@ -96,10 +100,15 @@ def decision_table():
                 'development_cache_hits':response['direction_cache_hits'],'elapsed_seconds':trail['elapsed_seconds'],
                 **properties})
     csv_table(TABLE/'CONVENTIONAL_TRAJECTORIES.csv',conventional)
+    recovered_project_note=('After the first feedback round the user reported moving all 24 originals to Pipeline Tests. '
+        'The remaining prompts stayed in each same conversation. Every project-context receipt preserves the original canonical ID and visible route. '
+        'Project retrieval or cross-chat mechanical information carryover is unobservable.' if PROJECT_DEVIATION.is_file() else '')
     report('V0_7_7_LLM_EXPERIMENT.md','Genuine ordinary ChatGPT decisions',
-           f'The retained dataset contains {len(reg["trial_order"])} independently initiated standalone conversations and {len(decisions)} original displayed replies. Observed model and effort labels are {dict(Counter((r["visible_model"],r["visible_effort"]) for r in decisions))}. A displayed label cannot identify an internal checkpoint or hidden account context.',
+           f'The retained dataset contains {len(reg["trial_order"])} conversations initiated independently as standalone chats and {len(decisions)} original displayed replies. Observed model and effort labels are {dict(Counter((r["visible_model"],r["visible_effort"]) for r in decisions))}. A displayed label cannot identify an internal checkpoint or hidden account context.',
            f'{len(assignment["pairs"])} pairs were randomized within task, including {sum(p["same_start"] for p in assignment["pairs"])} exact initial-ID matches. Matched assignments follow private four-seed initial evaluation. All model prompts, actual replies and prompt and response hashes are stored with the trial records.',
-           f'Original reply dispositions are {dict(Counter(row["status"] for row in decisions))}. Captured continuity checks and IF mechanical-appendix status are available turn by turn. Each conversation used five scheduled decisions and four logical query slots.')
+           f'Original reply dispositions are {dict(Counter(row["status"] for row in decisions))}. Captured continuity checks and IF mechanical-appendix status are available turn by turn. Each conversation used five scheduled decisions and four logical query slots.',
+           f'{sum(bool(row["context_or_interface_deviation"]) for row in decisions)} turn receipts record a context or interface deviation. These observations remain in the assigned-cohort analysis. The strict sensitivity excludes affected pairs.',
+           recovered_project_note)
     return decisions
 
 
@@ -142,11 +151,14 @@ def statistical_tables(measured):
            ('The regret denominator was the full admitted catalog.' if measured['empirical_pareto']['catalog_complete'] else
             'Regret is relative to the catalog designs with observed held-out results. The catalog was only partially evaluated.'))
     overall=effect['overall']
+    strict=measured['sensitivity']['initial_registered_alternatives']['strict']['overall']
+    context=('All 24 enrolled chats were moved to one project during the study. With no eligible strict standalone pairs, the retained result describes the assigned comparison under a shared project. Cross-chat information retrieval and its effect on the control arm are unknown.' if PROJECT_DEVIATION.is_file() and not strict['eligible_pairs'] else
+             f'The strict-compliance subset has {strict["eligible_pairs"]} eligible pairs.')
     contrast_text=(f'The registered three-task contrast was {percent(contrast["estimate"])} pp, with exact sharp-null p = {num(contrast["p"],5)}.' if contrast else
                    'The prespecified three-task contrast was unavailable because the full task set did not qualify.')
     report('V0_7_7_TASK_DEPENDENT_FEEDBACK_ANALYSIS.md','Matched mechanical feedback and task heterogeneity',
            f'The equal-task mean paired improvement effect was {percent(overall["estimate"])} pp, with exact sharp-null p = {num(overall["p"],5)} over {overall["eligible_pairs"]} conversation pairs.',
-           effect_lines,contrast_text,
+           effect_lines,contrast_text,context,
            'The exact test enumerates within-pair assignments under the sharp no-effect null. The task contrast involves differences in target form, relative difficulty, and IF response dimensions. Pair standard deviations characterize between-pair variation. Reusing exact geometry outcomes across choices creates shared outcomes and does not increase the number of independent assignments.',
            'Registered alternative caps and weights, observed per-seed and per-pair omissions, accepted-only accuracy, strict compliance and available stress-quantile alternatives are stored in statistical_analysis/MEASURED_RESULTS.json.')
     report('V0_7_7_OPTIMIZER_BENCHMARK.md','Comparison at the common four-query budget',
@@ -228,7 +240,8 @@ def synthesis():
            f'## Numerical sensitivity and exploratory structure–property evidence\n\nThe balanced native subset recorded {mesh["changed"]} changes in joint target-hit status. Individual geometry outcomes, Pareto data and phase fields are retained alongside the analysis and figures.')
     report('MANUSCRIPT_DISCUSSION_V077.md','Discussion of conditional transfer to F1',
            'The fixed-composition approach extends to a transverse fiber composite with explicit pores. A common connected, finite 2D solid allows direct comparison of independent X and Y loading. Modeling voids by missing elements changes local load paths and supports the matrix stress diagnostic under the registered discretization.',
-           contrast+' The measured comparison used task-specific information, fixed query allowances and a limited set of conversation pairs. The sharp-null test and sensitivity analyses characterize the registered benchmark. Replication would be needed to assess effect heterogeneity beyond it.',
+           contrast+' The measured comparison used task-specific packets, fixed query allowances and a limited set of conversation pairs. The sharp-null test and sensitivity analyses characterize the retained cohorts. Replication would be needed to assess effect heterogeneity beyond them.',
+           ('The user moved all study chats to one project after enrollment. The measured feedback appendices remain auditable, while context carryover between chats is unobservable. The shared context limits causal interpretation and leaves no eligible strict standalone comparison.' if PROJECT_DEVIATION.is_file() else ''),
            'Comparisons with random search, the GP policy and the physics heuristic are specific to the finite catalog and observed budget. Physical constituent properties, pixel calibration, damage mechanisms, interfacial debonding and representative-volume relevance remain unverified.',
            'The minimum generalization experiment is a preregistered replication using independently sampled, nonoverlapping fields with authenticated specimen identities and annotation provenance. Physical-performance claims would additionally require independently characterized material properties and numerical and experimental calibration.')
     report('V0_7_7_PAPER_READINESS.md','Paper readiness and minimum replication',
@@ -248,7 +261,8 @@ def synthesis():
            f'The experiment captured {len(decisions)} genuine ordinary ChatGPT decisions under {names}, with four development query opportunities per trajectory. Primary and numerical outcomes are linked below.',
            effects,contrast,methods,
            'See V0_7_7_TARGET_REGISTRATION for calibration decisions, V0_7_7_NUMERICAL_VERIFICATION for the native mesh subset, and V0_7_7_VALIDATION for explicit scientific dispositions.',
-           'The reference remains a selected 2D field with uncertain circular annotations. Material constants are illustrative. Prior P3 results remain historically distinct. Source and response hashes, exact prompts, and Git history support reproduction.')
+           'The reference remains a selected 2D field with uncertain circular annotations. Material constants are illustrative. Prior P3 results remain historically distinct. Source and response hashes, exact prompts, and Git history support reproduction.',
+           ('The user moved the 24 original conversations to one project during the trial. Shared project context may allow information carryover. All observed replies remain in the assigned analysis, and the strict standalone result is unavailable.' if PROJECT_DEVIATION.is_file() else ''))
     write(RUN/'reproducibility/RESULTS_SUMMARY.json',{'generated_utc':now(),'genuine_decisions':len(decisions),
            'frozen_decision_sha256':sha(FINAL),'analyses_sha256':sha(ANALYSIS),'numerical_confirmation':mesh,
            'feedback':f1,'task_contrast':measured['primary']['complexity_contrast']})

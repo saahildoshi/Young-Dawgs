@@ -20,6 +20,25 @@ def optional(path):
     return read(path) if path.is_file() else None
 
 
+def verify_intervention(reg,ledger):
+    checks=[]
+    for trial in reg['trial_order']:
+        folder=ROOT/trial
+        arm=ledger['arms'][trial]
+        for turn in range(2,6):
+            packet=read(folder/f'PACKET_{turn}.json')
+            previous=read(folder/f'DECISION_{turn-1}.json')
+            receipt=read(TRANSCRIPT/trial/f'TURN_{turn}.json')
+            message=REPO/packet['path']
+            body=message.read_text(encoding='utf-8')
+            expected=arm=='IF' and previous['decision'] is not None
+            checks.append(packet['arm']==arm and packet['mechanical_appendix_present']==expected
+                 and ('Measured licensed development response:' in body)==expected
+                 and sha(message)==packet['sha256']==receipt['submitted_prompt_sha256']
+                 and body==receipt['visible_prompt_text'])
+    return len(checks)==4*len(reg['trial_order']) and all(checks)
+
+
 def classify():
     x={}
     def put(name,answer,reason):
@@ -43,7 +62,6 @@ def classify():
         'Geometry-admission capacity rule and catalog lock','FAIL')
     observed=optional(RUN/'mechanical_qualification/OBSERVED.json') or {}
     qualification=observed.get('results',{})
-    controls=observed.get('controls',{})
     route=optional(ROUTE)
     verified=['X','Y']
     flag('F1_EXPLICIT_VOID_MECHANICS_QUALIFIED',bool(route and route['route']),
@@ -76,8 +94,7 @@ def classify():
     for decision in decisions:
         ids.setdefault(decision['trial_id'],set()).add(decision['conversation_id'])
     matching=len(set.union(*ids.values()))==len(ids) and all(len(v)==1 for v in ids.values()) if ids else False
-    packets=[read(p) for p in ROOT.glob('*/PACKET_*.json')]
-    separated=bool(complete and ledger and packets and all(not p['mechanical_appendix_present'] for p in packets if p['arm']=='NF'))
+    separated=bool(complete and ledger and verify_intervention(reg,ledger))
     flag('GENUINE_LLM_CONVERSATIONS_CAPTURED',complete,f'{len(receipts)} observed receipts and {len(ids)} original chats','HOLD' if decisions else 'NOT_RUN')
     flag('SAME_CONVERSATION_CONTINUITY_VERIFIED',complete and matching,'Original conversation IDs are unique across starts and constant within original chats','HOLD' if decisions else 'NOT_RUN')
     flag('EQUAL_DECISION_BUDGET_VERIFIED',complete and all(len(list((ROOT/trial).glob('PRIVATE_QUERY_*.json')))==4 for trial in ids),
