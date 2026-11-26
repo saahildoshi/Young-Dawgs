@@ -1,0 +1,574 @@
+{
+  "input_sha256": "3648e819ba64adbf9368aafc61650659f1dbb1c530efb540034edf3a4a4771a7",
+  "job_name": "v071_42586620e43d",
+  "kind": "INDEPENDENT_READ_ONLY_RST_REOPEN",
+  "native_errors": [],
+  "native_process_ok": true,
+  "process": {
+    "artifacts": {
+      "MODEL.json": {
+        "bytes": 223,
+        "sha256": "800fab7ab41836d42f717ff97fe9c92ca2dbad5596a742bce35c428eac3d4509"
+      },
+      "PREFLIGHT.json": {
+        "bytes": 215,
+        "sha256": "c92553f74f21a7e1ef97b861bbc0ab2a062cffcd63a5329ec27d1b4876d56d21"
+      },
+      "connectivity.csv": {
+        "bytes": 16962792,
+        "sha256": "5cff5fb0ca6de17d388622d19358e375336cec028d10a8cb01ca5028159ab95b"
+      },
+      "curve.csv": {
+        "bytes": 285,
+        "sha256": "00683dbede5752a402abb57e423905944b9b8a10223ba109e95d6e39516be44b"
+      },
+      "fields.csv": {
+        "bytes": 74276468,
+        "sha256": "9ceff72c52cb532a68e788e0980697d09a1aec90dfe17bb8115bce79f6b8f529"
+      },
+      "input.inp": {
+        "bytes": 2671,
+        "sha256": "3648e819ba64adbf9368aafc61650659f1dbb1c530efb540034edf3a4a4771a7"
+      },
+      "launcher.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native_counts.csv": {
+        "bytes": 53,
+        "sha256": "4cb617499e7417037a6714aea7f6b3980f6bba696435184af7e427d7cfd1db16"
+      },
+      "nodes.csv": {
+        "bytes": 29451672,
+        "sha256": "2e15151fc5b4c09f063cb30bcdfd7014e54ea69dde9073292ce0ec19be4e29bd"
+      },
+      "result_sets.txt": {
+        "bytes": 188,
+        "sha256": "11910fb32bf0bdec27f00c41d34981efa63a42497d43a347f7468e15c7f48852"
+      },
+      "solver.out": {
+        "bytes": 24629,
+        "sha256": "a394257225acd89c3d2a5e0bcf51c862d6d4cbfccc25b069ae6567cf973ec301"
+      },
+      "v071_42586620e43d.err": {
+        "bytes": 80,
+        "sha256": "5e55cad32739472e09eb62ef3cb960a788c12993c47bb561d0fbaaf81b5c507a"
+      },
+      "v071_42586620e43d.log": {
+        "bytes": 250,
+        "sha256": "a09a4a30931ed91d987dcfad00d96a440aa366a8309e872d76db4bd284a979ad"
+      }
+    },
+    "command": [
+      "C:\\Program Files\\ANSYS Inc\\v241\\ansys\\bin\\winx64\\ANSYS241.exe",
+      "-b",
+      "-smp",
+      "-np",
+      "2",
+      "-m",
+      "2048",
+      "-j",
+      "v071_42586620e43d",
+      "-i",
+      "input.inp",
+      "-o",
+      "solver.out"
+    ],
+    "min_available_ram_bytes": 0,
+    "min_disk_free_bytes": 107374182400,
+    "native_signal_availability": [],
+    "paging_interpretation": "Page Reads/sec is system hard-fault disk-read proxy, not pagefile-only or per-process hard faults",
+    "peak_tree_rss_bytes": 1218408448,
+    "resource_samples": [
+      {
+        "available_RAM_bytes": 39170293760,
+        "commit_fraction": 0.5705382673440732,
+        "commit_limit_bytes": 72698556416,
+        "commit_used_bytes": 41477308416,
+        "disk_free_bytes": 671522435072,
+        "elapsed_seconds": 0.020186500041745603,
+        "native_markers_first_observed_seconds": {},
+        "output_file_bytes": {
+          "MODEL.json": 223,
+          "PREFLIGHT.json": 215,
+          "input.inp": 2671,
+          "launcher.log": 0
+        },
+        "owned_processes": [
+          {
+            "name": "ANSYS241.exe",
+            "pid": 29872,
+            "status": "running"
+          }
+        ],
+        "page_reads_per_second": 57.819009155640096,
+        "page_writes_per_second": 0.0,
+        "pagefile_usage_percent": 2.6442527770996094,
+        "pages_input_per_second": 15206.399407933346,
+        "physical_RAM_bytes": 68403589120,
+        "seconds_without_output_growth": 0.020186500041745603,
+        "system_memory_percent": 42.7,
+        "tree_rss_bytes": 2740224,
+        "windows_low_memory": false
+      },
+      {
+        "available_RAM_bytes": 39136559104,
+        "commit_fraction": 0.5725041610157741,
+        "commit_limit_bytes": 72698556416,
+        "commit_used_bytes": 41620226048,
+        "disk_free_bytes": 671522697216,
+        "elapsed_seconds": 2.0353456999873742,
+        "native_markers_first_observed_seconds": {},
+        "output_file_bytes": {
+          "MODEL.json": 223,
+          "PREFLIGHT.json": 215,
+          "input.inp": 2671,
+          "launcher.log": 0,
+          "solver.out": 0,
+          "v071_42586620e43d.err": 0,
+          "v071_42586620e43d.lock": 0
+        },
+        "owned_processes": [
+          {
+            "name": "ANSYS241.exe",
+            "pid": 29872,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 46568,
+            "status": "running"
+          },
+          {
+            "name": "ANSYS.exe",
+            "pid": 41916,
+            "status": "running"
+          },
+          {
+            "name": "apip-standalone-service.exe",
+            "pid": 46608,
+            "status": "running"
+          },
+          {
+            "name": "ansyscl.exe",
+            "pid": 47080,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 28912,
+            "status": "running"
+          }
+        ],
+        "page_reads_per_second": 1.9616062652134825,
+        "page_writes_per_second": 0.0,
+        "pagefile_usage_percent": 2.6442527770996094,
+        "pages_input_per_second": 22.068070483651677,
+        "physical_RAM_bytes": 68403589120,
+        "seconds_without_output_growth": 2.0353456999873742,
+        "system_memory_percent": 42.8,
+        "tree_rss_bytes": 128831488,
+        "windows_low_memory": false
+      },
+      {
+        "available_RAM_bytes": 38369751040,
+        "commit_fraction": 0.6020400062630041,
+        "commit_limit_bytes": 72698556416,
+        "commit_used_bytes": 43767439360,
+        "disk_free_bytes": 671522676736,
+        "elapsed_seconds": 4.083107199985534,
+        "native_markers_first_observed_seconds": {},
+        "output_file_bytes": {
+          "MODEL.json": 223,
+          "PREFLIGHT.json": 215,
+          "curve.csv": 0,
+          "input.inp": 2671,
+          "launcher.log": 0,
+          "result_sets.txt": 188,
+          "solver.out": 13499,
+          "v071_42586620e43d.bat": 2982,
+          "v071_42586620e43d.err": 0,
+          "v071_42586620e43d.lock": 0,
+          "v071_42586620e43d.log": 0,
+          "v071_42586620e43d.page": 0
+        },
+        "owned_processes": [
+          {
+            "name": "ANSYS241.exe",
+            "pid": 29872,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 46568,
+            "status": "running"
+          },
+          {
+            "name": "ANSYS.exe",
+            "pid": 41916,
+            "status": "running"
+          },
+          {
+            "name": "apip-standalone-service.exe",
+            "pid": 46608,
+            "status": "running"
+          },
+          {
+            "name": "ansyscl.exe",
+            "pid": 47080,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 28912,
+            "status": "running"
+          }
+        ],
+        "page_reads_per_second": 0.9681098796968576,
+        "page_writes_per_second": 0.0,
+        "pagefile_usage_percent": 2.6442527770996094,
+        "pages_input_per_second": 0.9681098796968576,
+        "physical_RAM_bytes": 68403589120,
+        "seconds_without_output_growth": 0.0,
+        "system_memory_percent": 43.9,
+        "tree_rss_bytes": 992907264,
+        "windows_low_memory": false
+      },
+      {
+        "available_RAM_bytes": 38377193472,
+        "commit_fraction": 0.6020109900059559,
+        "commit_limit_bytes": 72698556416,
+        "commit_used_bytes": 43765329920,
+        "disk_free_bytes": 671522660352,
+        "elapsed_seconds": 6.14838150003925,
+        "native_markers_first_observed_seconds": {},
+        "output_file_bytes": {
+          "MODEL.json": 223,
+          "PREFLIGHT.json": 215,
+          "curve.csv": 285,
+          "input.inp": 2671,
+          "launcher.log": 0,
+          "result_sets.txt": 188,
+          "solver.out": 16532,
+          "v071_42586620e43d.bat": 2982,
+          "v071_42586620e43d.err": 0,
+          "v071_42586620e43d.lock": 0,
+          "v071_42586620e43d.log": 0,
+          "v071_42586620e43d.page": 0
+        },
+        "owned_processes": [
+          {
+            "name": "ANSYS241.exe",
+            "pid": 29872,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 46568,
+            "status": "running"
+          },
+          {
+            "name": "ANSYS.exe",
+            "pid": 41916,
+            "status": "running"
+          },
+          {
+            "name": "apip-standalone-service.exe",
+            "pid": 46608,
+            "status": "running"
+          },
+          {
+            "name": "ansyscl.exe",
+            "pid": 47080,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 28912,
+            "status": "running"
+          }
+        ],
+        "page_reads_per_second": 3.3863980291937503,
+        "page_writes_per_second": 0.0,
+        "pagefile_usage_percent": 2.6442527770996094,
+        "pages_input_per_second": 44.50694552654643,
+        "physical_RAM_bytes": 68403589120,
+        "seconds_without_output_growth": 0.0,
+        "system_memory_percent": 43.9,
+        "tree_rss_bytes": 1010163712,
+        "windows_low_memory": false
+      },
+      {
+        "available_RAM_bytes": 38269235200,
+        "commit_fraction": 0.6027409601541434,
+        "commit_limit_bytes": 72698556416,
+        "commit_used_bytes": 43818397696,
+        "disk_free_bytes": 671490506752,
+        "elapsed_seconds": 8.217362100025639,
+        "native_markers_first_observed_seconds": {},
+        "output_file_bytes": {
+          "MODEL.json": 223,
+          "PREFLIGHT.json": 215,
+          "curve.csv": 285,
+          "input.inp": 2671,
+          "launcher.log": 0,
+          "nodes.csv": 29451672,
+          "result_sets.txt": 188,
+          "solver.out": 18633,
+          "v071_42586620e43d.bat": 2982,
+          "v071_42586620e43d.err": 0,
+          "v071_42586620e43d.lock": 0,
+          "v071_42586620e43d.log": 0,
+          "v071_42586620e43d.page": 0
+        },
+        "owned_processes": [
+          {
+            "name": "ANSYS241.exe",
+            "pid": 29872,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 46568,
+            "status": "running"
+          },
+          {
+            "name": "ANSYS.exe",
+            "pid": 41916,
+            "status": "running"
+          },
+          {
+            "name": "apip-standalone-service.exe",
+            "pid": 46608,
+            "status": "running"
+          },
+          {
+            "name": "ansyscl.exe",
+            "pid": 47080,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 28912,
+            "status": "running"
+          }
+        ],
+        "page_reads_per_second": 78.22298621078438,
+        "page_writes_per_second": 0.0,
+        "pagefile_usage_percent": 2.6442527770996094,
+        "pages_input_per_second": 262.67471912757225,
+        "physical_RAM_bytes": 68403589120,
+        "seconds_without_output_growth": 0.0,
+        "system_memory_percent": 44.1,
+        "tree_rss_bytes": 1076301824,
+        "windows_low_memory": false
+      },
+      {
+        "available_RAM_bytes": 38171762688,
+        "commit_fraction": 0.603239927090879,
+        "commit_limit_bytes": 72698556416,
+        "commit_used_bytes": 43854671872,
+        "disk_free_bytes": 671490408448,
+        "elapsed_seconds": 10.288241700036451,
+        "native_markers_first_observed_seconds": {},
+        "output_file_bytes": {
+          "MODEL.json": 223,
+          "PREFLIGHT.json": 215,
+          "curve.csv": 285,
+          "input.inp": 2671,
+          "launcher.log": 0,
+          "nodes.csv": 29451672,
+          "result_sets.txt": 188,
+          "solver.out": 19313,
+          "v071_42586620e43d.bat": 2982,
+          "v071_42586620e43d.err": 0,
+          "v071_42586620e43d.lock": 0,
+          "v071_42586620e43d.log": 0,
+          "v071_42586620e43d.page": 0
+        },
+        "owned_processes": [
+          {
+            "name": "ANSYS241.exe",
+            "pid": 29872,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 46568,
+            "status": "running"
+          },
+          {
+            "name": "ANSYS.exe",
+            "pid": 41916,
+            "status": "running"
+          },
+          {
+            "name": "apip-standalone-service.exe",
+            "pid": 46608,
+            "status": "running"
+          },
+          {
+            "name": "ansyscl.exe",
+            "pid": 47080,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 28912,
+            "status": "running"
+          }
+        ],
+        "page_reads_per_second": 1.4516622597426379,
+        "page_writes_per_second": 0.0,
+        "pagefile_usage_percent": 2.6442527770996094,
+        "pages_input_per_second": 21.291046476225354,
+        "physical_RAM_bytes": 68403589120,
+        "seconds_without_output_growth": 0.0,
+        "system_memory_percent": 44.2,
+        "tree_rss_bytes": 1160212480,
+        "windows_low_memory": false
+      },
+      {
+        "available_RAM_bytes": 38104596480,
+        "commit_fraction": 0.6026181903985938,
+        "commit_limit_bytes": 72698556416,
+        "commit_used_bytes": 43809472512,
+        "disk_free_bytes": 671399145472,
+        "elapsed_seconds": 12.360225899959914,
+        "native_markers_first_observed_seconds": {},
+        "output_file_bytes": {
+          "MODEL.json": 223,
+          "PREFLIGHT.json": 215,
+          "connectivity.csv": 16962792,
+          "curve.csv": 285,
+          "fields.csv": 74276468,
+          "input.inp": 2671,
+          "launcher.log": 0,
+          "native_counts.csv": 53,
+          "nodes.csv": 29451672,
+          "result_sets.txt": 188,
+          "solver.out": 20831,
+          "v071_42586620e43d.bat": 2982,
+          "v071_42586620e43d.err": 0,
+          "v071_42586620e43d.lock": 0,
+          "v071_42586620e43d.log": 0,
+          "v071_42586620e43d.page": 0
+        },
+        "owned_processes": [
+          {
+            "name": "ANSYS241.exe",
+            "pid": 29872,
+            "status": "running"
+          },
+          {
+            "name": "conhost.exe",
+            "pid": 46568,
+            "status": "running"
+          },
+          {
+            "name": "ANSYS.exe",
+            "pid": 41916,
+            "status": "running"
+          },
+          {
+            "name": "apip-standalone-service.exe",
+            "pid": 46608,
+            "status": "running"
+          },
+          {
+            "name": "ansyscl.exe",
+            "pid": 47080,
+            "status": "running"
+          }
+        ],
+        "page_reads_per_second": 22.026937987465715,
+        "page_writes_per_second": 0.0,
+        "pagefile_usage_percent": 2.6442527770996094,
+        "pages_input_per_second": 344.2906176736489,
+        "physical_RAM_bytes": 68403589120,
+        "seconds_without_output_growth": 0.0,
+        "system_memory_percent": 44.3,
+        "tree_rss_bytes": 1218375680,
+        "windows_low_memory": false
+      }
+    ],
+    "returncode": 0,
+    "rss_limit_bytes": null,
+    "run_directory": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v077\\run_001\\F10_9101_Y_H2_scalar_read01",
+    "runtime_seconds": 12.648571399971843,
+    "started_utc": "2026-11-26T05:05:08.689274+00:00",
+    "status": "PROCESS_EXITED",
+    "system_after": {
+      "available_RAM_bytes": 39229587456,
+      "commit_fraction": 0.5714274606814223,
+      "commit_limit_bytes": 72698556416,
+      "commit_used_bytes": 41541951488,
+      "disk_free_bytes": 671399149568,
+      "elapsed_seconds": 12.64563210005872,
+      "native_markers_first_observed_seconds": {},
+      "output_file_bytes": {
+        "MODEL.json": 223,
+        "PREFLIGHT.json": 215,
+        "connectivity.csv": 16962792,
+        "curve.csv": 285,
+        "fields.csv": 74276468,
+        "input.inp": 2671,
+        "launcher.log": 0,
+        "native_counts.csv": 53,
+        "nodes.csv": 29451672,
+        "result_sets.txt": 188,
+        "solver.out": 24629,
+        "v071_42586620e43d.err": 80,
+        "v071_42586620e43d.log": 250
+      },
+      "owned_processes": [],
+      "page_reads_per_second": 0.0,
+      "page_writes_per_second": 0.0,
+      "pagefile_usage_percent": 2.6442527770996094,
+      "pages_input_per_second": 0.0,
+      "physical_RAM_bytes": 68403589120,
+      "seconds_without_output_growth": 0.0,
+      "system_memory_percent": 42.6,
+      "tree_rss_bytes": null,
+      "windows_low_memory": false
+    },
+    "system_before": {
+      "available_RAM_bytes": 39168204800,
+      "commit_fraction": 0.5704893059316948,
+      "commit_limit_bytes": 72698556416,
+      "commit_used_bytes": 41473748992,
+      "disk_free_bytes": 671522435072,
+      "elapsed_seconds": 0,
+      "native_markers_first_observed_seconds": {},
+      "output_file_bytes": {
+        "MODEL.json": 223,
+        "PREFLIGHT.json": 215,
+        "input.inp": 2671
+      },
+      "owned_processes": [],
+      "page_reads_per_second": 0.0,
+      "page_writes_per_second": 0.0,
+      "pagefile_usage_percent": 2.6442527770996094,
+      "pages_input_per_second": 0.0,
+      "physical_RAM_bytes": 68403589120,
+      "seconds_without_output_growth": 0,
+      "system_memory_percent": 42.7,
+      "tree_rss_bytes": null,
+      "windows_low_memory": false
+    },
+    "system_health_policy": {
+      "available_reserve_bytes": 6442450944,
+      "commit_fraction": 0.98,
+      "commit_seconds": 15,
+      "critical_available_bytes": 1073741824,
+      "critical_seconds": 3,
+      "no_output_growth_seconds": 90,
+      "notification_seconds": 10,
+      "page_reads_per_second": 10000,
+      "paging_seconds": 60,
+      "reserve_seconds": 30
+    },
+    "timeout_seconds": 900
+  },
+  "solver_release": "2024 R1"
+}
