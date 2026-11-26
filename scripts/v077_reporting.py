@@ -146,39 +146,46 @@ def nominal_table():
 
 
 def property_space():
-    held=read(HOLD)['measurements']
     chosen=read(TARGETS)
+    cal=read(TARGET_OBS)
+    has_heldout=HOLD.is_file()
+    measured=read(HOLD)['measurements'] if has_heldout else cal
+    cohort_label='Held-out' if has_heldout else 'Private calibration'
     observed=[]
-    for cfg,result in held.items():
+    for cfg,result in measured.items():
         if cfg=='INVALID':continue
         for r in result['trials']:
             observed.append({'configuration':cfg,'seed':r['seed'],'complete':r['complete'],'E_y_MPa':r['E_y_MPa'],
                   'E_x_MPa':r['E_x_MPa'],'S_y':r['S_y'],'Y_run':r['run_keys'].get('Y'),'X_run':r['run_keys'].get('X')})
-    csv_table(TABLE/'HELDOUT_MECHANICAL_RESPONSES.csv',observed)
+    csv_table(TABLE/('HELDOUT_MECHANICAL_RESPONSES.csv' if has_heldout else 'CALIBRATION_MECHANICAL_RESPONSES.csv'),observed)
     panels=[('E_x_MPa','Horizontal modulus (MPa)','04_directional_response'),
             ('S_y','Matrix stress concentration','05_stiffness_stress_space')]
     for x,label,name in panels:
         fig,ax=plt.subplots(figsize=(7.2,4.7),layout='constrained')
-        for cfg in sorted(held):
+        for cfg in sorted(measured):
             objects=[r for r in observed if r['configuration']==cfg and r['complete']]
             if not objects:continue
             X=[r[x] for r in objects];y=[r['E_y_MPa'] for r in objects]
             ax.scatter(X,y,s=20,color=COLORS[0],alpha=.35)
             ax.scatter(mean(X),mean(y),s=35,facecolor='white',edgecolor=COLORS[0])
             ax.annotate(cfg,(mean(X),mean(y)),fontsize=7,xytext=(4,2),textcoords='offset points')
-        ax.set(xlabel=label,ylabel='Vertical modulus (MPa)')
+        ax.set(xlabel=label,ylabel='Vertical modulus (MPa)',title=cohort_label+' licensed measurements')
         export(fig,name)
     fig,axs=plt.subplots(1,2,figsize=(10.5,4.2),layout='constrained',sharey=True)
-    cal=read(TARGET_OBS)
+    datasets=[(cal,COLORS[1],'Private calibration')]
+    if has_heldout:
+        datasets.append((measured,COLORS[0],'Held-out'))
     for ax,(x,label,_) in zip(axs,panels):
-        for table,color in ((cal,COLORS[1]),(held,COLORS[0])):
+        for table,color,cohort in datasets:
             values=[r for cfg,c in table.items() if cfg!='INVALID' for r in c['trials'] if r['complete']]
-            ax.scatter([r[x] for r in values],[r['E_y_MPa'] for r in values],s=16,alpha=.45,color=color,label='Private calibration' if table is cal else 'Held-out')
+            ax.scatter([r[x] for r in values],[r['E_y_MPa'] for r in values],s=16,alpha=.45,color=color,label=cohort)
         ty=chosen['T_y_MPa'];ax.axhspan(.98*ty,1.02*ty,color='#54aa93',alpha=.16)
         opt=chosen['objectives']
         if x=='E_x_MPa' and 'T2' in opt:
             tx=opt['T2']['T_x_MPa'];ax.axvspan(.98*tx,1.02*tx,color='#6074a2',alpha=.15)
         if x=='S_y' and 'T3' in opt:ax.axvline(opt['T3']['S_limit'],color='#555',ls='--')
+        if x=='S_y' and 'T3' not in opt:
+            ax.set_title('T3 did not qualify',fontsize=9)
         ax.set_xlabel(label)
     axs[0].set_ylabel('Vertical modulus (MPa)');axs[0].legend(frameon=False,fontsize=7)
     export(fig,'06_registered_task_geometry')

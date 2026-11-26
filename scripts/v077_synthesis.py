@@ -125,12 +125,23 @@ def calibration():
     exact=sum(c['exact_count'] for c in data.values())
     ranges=[(p, num(min(r[p] for r in valid)),num(mean(r[p] for r in valid)),num(max(r[p] for r in valid)))
             for p in ('E_y_MPa','E_x_MPa','S_y')] if valid else []
+    comparisons=[]
+    for t in sorted(target['objectives']):
+        ordered=sorted(data,key=lambda cfg:(scores(data[cfg],t,target)['mean_loss'],cfg))
+        hits=sum(scores(c,t,target)['hits_2'] for c in data.values())
+        comparisons.append((t,ordered[0],hits,sum(len(c['trials']) for c in data.values()),', '.join(ordered)))
+    stress=target['qualification']['T3']
+    stress_diagnostic=(f"The competitive-design matrix stress spread was {percent(stress['competitive_relative_stress_spread'])}%. "
+                       f"The observed paired mesh shift was {percent(stress['paired_refinement_relative_stress_difference'])}%.")
     report('V0_7_7_TARGET_REGISTRATION.md','Pre-experiment target calibration',
            f'The licensed private calibration used {len(data)} catalog configurations and had {len(valid)} complete mechanical response vectors. {exact} generated realizations met the exact-composition census. The common vertical target is {target["T_y_MPa"]} MPa.',
            grid(('Task','Qualification','Vertical (MPa)','Horizontal (MPa)','Stress limit','Weights'),
                 [(r['task'],r['qualification'],r['T_y_MPa'],r['T_x_MPa'] or '—',num(r['S_limit'],6),r['weights']) for r in table]),
            grid(('Calibration response','Minimum','Mean','Maximum'),ranges),
-           'Target rules were frozen before calibration. T2 requires measurable directional-ratio variation, rank changes, and imperfect rank correlation between moduli. T3 requires a qualified stress metric, separation larger than the paired mesh shift, and a joint hit in calibration. Private responses stayed with the evaluator.')
+           grid(('Task','Lowest-loss design','Joint 2% hits','Attempts','Increasing calibration loss'),comparisons),
+           stress_diagnostic,
+           ('Target rules were frozen before calibration. T2 requires measurable directional-ratio variation, rank changes, and imperfect rank correlation between moduli. T3 requires a qualified stress metric, separation larger than the paired mesh shift, and a joint hit in calibration. Private responses stayed with the evaluator.'),
+           ('The complete target qualification diagnostics are in TASKS_FROZEN.json. An available stress measurement alone cannot establish a resolved stiffness–stress trade-off. The registered three-task contrast requires qualification of all three tasks.'))
     return ranges
 
 
