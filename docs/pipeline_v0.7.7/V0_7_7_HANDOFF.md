@@ -1,6 +1,6 @@
 # Young Dawgs v0.7.7 research checkpoint
 
-Native qualification and target calibration finished. The current gate is access to ordinary ChatGPT for the first experimental decisions. No new study prompt has been submitted.
+Native qualification, target calibration and the initial ordinary ChatGPT cohort finished. All 24 original responses were valid and selected F00. Private evaluation of this common starting design precedes matched assignment and the first feedback messages.
 
 ## Verified F1 evidence
 
@@ -20,8 +20,8 @@ The calibrated Q95 metric remains a diagnostic. The contrast prespecified across
 
 ## Registered execution
 
-The frozen plan contains 24 standalone ordinary ChatGPT conversations in interleaved T1/T2 order, with five decisions and four development queries per conversation. The first pair of trial IDs is V077_T1_01 and V077_T2_01. The exact prompts are archived under sequential_feedback as INITIAL_T1.txt and INITIAL_T2.txt. EXPERIMENT_FROZEN.json gives each ID, order, task and exact prompt digest. Arms remain unassigned until all actual initial decisions are evaluated privately.
+The frozen plan contains 24 standalone ordinary ChatGPT conversations in interleaved T1/T2 order, with five decisions and four development queries per conversation. The exact prompts are archived under sequential_feedback as INITIAL_T1.txt and INITIAL_T2.txt. EXPERIMENT_FROZEN.json gives each ID, order, task and exact prompt digest. All original initial replies and their unique canonical conversation IDs are retained. Arms are assigned after private evaluation of the initial decisions.
 
-Windows desktop access blocked the browser connection on the first attempt to start the conversations. The ordinary ChatGPT environment passed a previous preflight without sending a study prompt. The capture procedure verifies the visible original prompt, genuine rendered reply, standalone conversation ID and turn continuity before admitting a response.
+The browser reconnected after Windows was unlocked. Every initial send used the visible GPT-6.2 High selection. The capture procedure checked the exact visible prompt before and after dispatch and retained each genuine rendered reply. The initial evidence was transported as a fingerprint-checked compact export. A verified same-origin local form is available for the continuation receipts.
 
 The project test suite passed 1,009 tests. A focused post-registration check passed 22 tests. Project history and earlier results remain unchanged. Native solver files remain machine-local and all commits are local.
