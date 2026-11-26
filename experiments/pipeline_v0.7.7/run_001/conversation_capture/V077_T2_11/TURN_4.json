@@ -1,0 +1,33 @@
+{
+  "captured_utc": "2026-11-26T20:55:12.032Z",
+  "deviation": "User moved all enrolled originals to Pipeline Tests after first feedback. This receipt displays the same original conversation in the shared project. Its backend context exposure is unobserved.",
+  "dispatched_utc": "2026-11-26T20:54:49.829Z",
+  "exact_rendered_response_sha256": "fcc2f5f23307d52a31d85d671c19ec18e2934ff72669cc5e0a40a476f5243fb0",
+  "observed_project_route": "https://chatgpt.com/g/g-p-6adabe4175a48191b0a5bb4986ade2f1-pipeline-tests/c/6b08456f-7f18-83e9-b7d3-f97ea66d6e25",
+  "observed_url": "https://chatgpt.com/c/6b08456f-7f18-83e9-b7d3-f97ea66d6e25",
+  "ordinary_chatgpt": true,
+  "pending": false,
+  "prior_visible_suffix": [
+    {
+      "prompt_sha256": "913201c4d50026d7c8ed1e2c867226c2c7c9a8b0936d1be09681daae5cc88c0b",
+      "response_text": "{\n\"configuration_id\": \"F10\",\n\"rationale\": \"Vertical fiber-center organization may preferentially preserve vertical load transfer while increased spatial heterogeneity reduces horizontal stiffness, addressing the baseline's positive Ex error without substantially shifting Ey.\",\n\"expected_change\": {\n\"vertical_modulus\": \"similar\",\n\"horizontal_modulus\": \"decrease\"\n}\n}"
+    },
+    {
+      "prompt_sha256": "bac8506b3794e11c6977d9e32ab688dcb80069d9754dbbf4ae69c2e153628cb0",
+      "response_text": "{\n\"configuration_id\": \"F04\",\n\"rationale\": \"Both mean moduli remain above their targets after F10. Increased fiber clustering may introduce more compliant matrix-rich load paths, reducing stiffness in both directions, although the magnitude remains uncertain.\",\n\"expected_change\": {\n\"vertical_modulus\": \"decrease\",\n\"horizontal_modulus\": \"decrease\"\n}\n}"
+    }
+  ],
+  "regenerated": false,
+  "response_text": "{\n\"configuration_id\": \"F12\",\n\"rationale\": \"F04 achieved the lowest measured loss, but horizontal stiffness remains systematically elevated. F12 combines vertical fiber-center organization with pore avoidance, potentially reducing horizontal load transfer while preserving near-target vertical stiffness; the combined effect remains unverified.\",\n\"expected_change\": {\n\"vertical_modulus\": \"similar\",\n\"horizontal_modulus\": \"decrease\"\n}\n}",
+  "status": "VALID",
+  "submitted_prompt_sha256": "22073d43cbbd47f6c58c353a6b45c2072d6173974f9808216dd0d1f1360038fd",
+  "task": "T2",
+  "trial_id": "V077_T2_11",
+  "turn": 4,
+  "visible_assistant_turns": 3,
+  "visible_effort": "High",
+  "visible_model": "GPT-6.2",
+  "visible_prompt_length": 2150,
+  "visible_prompt_text": "Match apparent vertical modulus Ey to 2078 MPa and horizontal modulus Ex to 2063 MPa. The loss is the equally weighted mean of the two absolute relative errors. Average all four fixed cohort attempts. Cap per-attempt loss at 10%, and give failed attempts 10% loss. A modulus hit is within 2% of its target.\n\nStructural evaluation of your last selection:\n{\"attempted\":4,\"configuration_id\":\"F04\",\"eligible_geometry\":4,\"exact_composition\":4,\"means\":{\"fiber.S2_x_minus_y_lag8\":0.001414,\"fiber.complete\":466,\"fiber.diameter_mean_px\":7.933785,\"fiber.diameter_sd_px\":2.880823,\"fiber.window_32px_fraction_sd\":0.067594,\"fiber_void.fiber_pixels_within_2px_of_void_fraction\":0.004382,\"void.largest_component_fraction\":0.481294,\"void.window_32px_fraction_sd\":0.076138}}\n\nMeasured licensed development response:\n{\"all_attempt_loss\":0.0082066,\"component_summaries\":{\"E_x_MPa\":{\"mean\":2090.6554393,\"sample_sd\":19.0016828},\"E_y_MPa\":{\"mean\":2082.6378052,\"sample_sd\":7.2577853}},\"jointly_accepted\":4,\"measured_cohort_in_registered_order\":[{\"E_x_MPa\":2081.5332761,\"E_y_MPa\":2090.4276504,\"loss\":0.0074821,\"x_relative_error\":0.0089837,\"y_relative_error\":0.0059806},{\"E_x_MPa\":2068.794519,\"E_y_MPa\":2078.4591813,\"loss\":0.0015149,\"x_relative_error\":0.0028088,\"y_relative_error\":0.000221},{\"E_x_MPa\":2110.7351408,\"E_y_MPa\":2074.775657,\"loss\":0.0123452,\"x_relative_error\":0.0231387,\"y_relative_error\":-0.0015517},{\"E_x_MPa\":2101.5588214,\"E_y_MPa\":2086.8887323,\"loss\":0.0114841,\"x_relative_error\":0.0186907,\"y_relative_error\":0.0042775}],\"target_hits_2pct\":3}\n\nSelect the configuration for development query 4 of four. You may keep an earlier selection.\n\nReturn exactly one JSON object containing \"configuration_id\", \"rationale\", and \"expected_change\". \"configuration_id\" is one allowed F1 configuration ID. \"rationale\" is one short scientific explanation. \"expected_change\" has exactly these keys: \"vertical_modulus\", \"horizontal_modulus\". Each value is \"increase\", \"decrease\", \"similar\", or \"uncertain\" relative to your most recent valid configuration or F00 if you lack one. Select only one allowed ID. Use no external tools, extra evaluations, code, or competing choices.",
+  "visible_user_turns": 3
+}
