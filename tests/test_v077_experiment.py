@@ -3,12 +3,13 @@ from collections import Counter
 
 import pytest
 
-from scripts.v070_protocol import read
+from scripts.v070_protocol import read,write
 from scripts.v077_analysis import exact_test,nondominated
 from scripts.v077_mechanics import CATALOG
 from scripts.v077_optimizers import METHODS,run_trajectory
 from scripts.v077_targets import scores
-from scripts.v077_trials import feedback_payload,pair_plan,parse
+from scripts import v077_trials
+from scripts.v077_trials import chronology_confirmed,feedback_payload,pair_plan,parse,scheduled_trials
 
 TARGET={'T_y_MPa':2000,'objectives':{'T1':{'weights':[1]},
         'T2':{'weights':[.5,.5],'T_x_MPa':2100},
@@ -83,3 +84,27 @@ def test_pair_assignment_and_task_dependence_exact_randomization():
     assert contrast['assignments_considered']==8
     assert exact_test(p[:2],{'T1':-1,'T2':.5,'T3':.5})['estimate'] is None
     assert nondominated({'A':[1.,3.],'B':[2.,2.],'C':[2.,3.]})==['A','B']
+
+
+def test_virtualized_history_requires_exact_prior_displayed_suffix(tmp_path,monkeypatch):
+    monkeypatch.setattr(v077_trials,'TRANSCRIPT',tmp_path)
+    trial='V077_T1_01'
+    for i in range(1,5):
+        write(tmp_path/trial/f'TURN_{i}.json',{'response_text':f'Answer {i}','submitted_prompt_sha256':f'hash{i}'})
+    shown={'visible_user_turns':2,'visible_assistant_turns':2,
+           'prior_visible_suffix':[{'response_text':'Answer 4','prompt_sha256':'hash4'}]}
+    assert chronology_confirmed(shown,trial,5)
+    assert not chronology_confirmed(shown,trial,4)
+    assert not chronology_confirmed({**shown,'visible_assistant_turns':1},trial,5)
+    assert not chronology_confirmed(shown,trial,6)
+
+
+def test_continuations_interleave_task_and_randomized_pair_arm(tmp_path,monkeypatch):
+    assignment=tmp_path/'assignment.json'
+    monkeypatch.setattr(v077_trials,'ASSIGN',assignment)
+    pairs=[{'task':t,'IF':f'{t}_IF','NF':f'{t}_NF'} for t in ('T1','T2','T3')]
+    write(assignment,{'pairs':pairs})
+    reg={'pairs_per_task':1,'trial_order':['first','second']}
+    assert scheduled_trials(reg,1)==['first','second']
+    assert scheduled_trials(reg,2)==[p[a] for a in ('IF','NF') for p in pairs]
+    assert scheduled_trials(reg,3)==[p[a] for a in ('NF','IF') for p in pairs]

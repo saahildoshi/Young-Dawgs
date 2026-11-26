@@ -130,6 +130,7 @@ def register(preflight):
                          'leave pair out','leave seed out','strict original-protocol subset','H1/H2 cases','Q90 and Q99 diagnostic'],
           'blocking_design':'Within each task pair exact initial valid ID first in stable trial order. For remaining trials, sort by initial loss, decreasing structural feasibility, decreasing mechanical completeness and ID. Retain invalid original trials in denominators.',
           'randomization':'One deterministic PCG64 integer per stable pair. Each task balanced.', 'randomization_seed':RNG_SEED,
+           'dispatch_order':'Round robin across tasks for initial decisions. Continuations alternate arms within matched pairs and interleave tasks before advancing to the next pair.',
           'precision':{'historical_pair_SD_percentage_points':.470,
              'per_task_SD_over_sqrt_N_if_prior_transferred':.470/math_sqrt(pairs),
              'assumption':'Scale illustration only. P3 low-dimensional outcomes need not transfer to F1.'},
@@ -197,7 +198,7 @@ def capture(batch):
         found=re.fullmatch(r'/c/([a-f0-9-]{36})/?',url.path)
         if url.netloc!='chatgpt.com' or url.scheme!='https' or not found or not row['ordinary_chatgpt']:
             raise ValueError('Observed standalone identity is missing')
-        if row['visible_user_turns']!=turn or row['visible_assistant_turns']!=turn or row['pending'] or row['regenerated']:
+        if not chronology_confirmed(row,trial,turn) or row['pending'] or row['regenerated']:
             raise ValueError('New or unscheduled chronology, generation pending, or regenerated')
         identifier=found[1]
         if turn==1 and identifier in seen:
@@ -216,6 +217,29 @@ def capture(batch):
               'conversation_id':identifier,'original_response_sha256':sha(response_path),
               'browser_capture_sha256':sha(evidence),'status':status,'decision':decision,'researcher_repair':False})
         print(trial,turn,status,decision['configuration_id'] if decision else None,flush=True)
+
+
+def chronology_confirmed(row,trial,turn):
+    users,assistants=row['visible_user_turns'],row['visible_assistant_turns']
+    if users==assistants==turn:
+        return True
+    # Some long threads virtualize earlier messages. Authenticate the displayed suffix
+    # against the original packet and reply receipts captured before this prompt was sent.
+    if not 2<=users==assistants<turn:
+        return False
+    suffix=row.get('prior_visible_suffix',[])
+    if len(suffix)!=users-1:
+        return False
+    folder=TRANSCRIPT/trial
+    for previous in range(1,turn):
+        if not (folder/f'TURN_{previous}.json').is_file():
+            return False
+    for offset,visible in enumerate(suffix,start=turn-users+1):
+        earlier=read(folder/f'TURN_{offset}.json')
+        if visible!={'response_text':earlier['response_text'],
+                     'prompt_sha256':earlier['submitted_prompt_sha256']}:
+            return False
+    return True
 
 
 def selected(trial,turn):
@@ -359,6 +383,30 @@ def prepare_packet(trial,turn):
           'mechanical_appendix_present':bool(mechanical),'private_query_sha256':sha(ROOT/trial/f'PRIVATE_QUERY_{turn-1}.json')})
 
 
+def scheduled_trials(reg,turn):
+    if turn==1:
+        return reg['trial_order']
+    by_task=defaultdict(list)
+    for pair in read(ASSIGN)['pairs']:
+        by_task[pair['task']].append(pair)
+    order=[]
+    for i in range(reg['pairs_per_task']):
+        for arm in (('IF','NF') if (turn+i)%2==0 else ('NF','IF')):
+            order.extend(by_task[task][i][arm] for task in sorted(by_task))
+    return order
+
+
+def packets(turn):
+    for trial in scheduled_trials(verify(),turn):
+        path=ROOT/trial/f'PACKET_{turn}.json'
+        if path.is_file():
+            existing=read(path)
+            if sha(REPO/existing['path'])!=existing['sha256']:
+                raise ValueError('Prepared packet differs from its frozen hash')
+            continue
+        prepare_packet(trial,turn)
+
+
 def conventional():
     reg=verify()
     if CONV.exists() or FINAL.exists() or not ASSIGN.exists():
@@ -419,6 +467,7 @@ if __name__=='__main__':
     packet=command.add_parser('packet')
     packet.add_argument('trial')
     packet.add_argument('turn',type=int)
+    command.add_parser('packets').add_argument('turn',type=int,choices=(2,3,4,5))
     for name in ('allocate','conventional','freeze'):command.add_parser(name)
     args=vars(cli.parse_args());stage=args.pop('stage')
     (prepare_packet if stage=='packet' else globals()[stage])(**args)

@@ -165,7 +165,13 @@ def compare(rows,pairs,held,targets,seeds,cap=.1,weight=None,strict=False,stress
         q=[scores(source,task,targets,cap,weight,stress_q)['mean_loss'] for source in row['queries']]
         item={k:v for k,v in row.items() if k!='queries'}|{'heldout_decision_losses':loss,
              'development_query_losses':q,'development_cache_hits':sum(r['direction_cache_hits'] for r in row['queries']),
-             'final_metrics':values[-1],'improvement':loss[0]-loss[-1],'catalog_regret':loss[-1]-best}
+             'initial_metrics':values[0],'final_metrics':values[-1],'improvement':loss[0]-loss[-1],
+             'catalog_regret':loss[-1]-best,
+             'repeat_flags':[cfg is not None and cfg in row['decisions'][:i] for i,cfg in enumerate(row['decisions'][:4])],
+             'final_previously_queried':row['decisions'][-1] is not None and row['decisions'][-1] in row['decisions'][:4],
+             'development_incumbent_improvement':q[0]-min(q),
+             'accepted_only_improvement':values[0]['mean_accepted_uncapped_loss']-values[-1]['mean_accepted_uncapped_loss']
+                if all(values[i]['mean_accepted_uncapped_loss'] is not None for i in (0,-1)) else None}
         by_trial[(row['trial_id'],row['method'])]=item
     comparisons=[]
     for pair in pairs:
@@ -211,12 +217,34 @@ def analyze():
     seeds=SEEDS['heldout']
     def run(sub=seeds,**kwargs):return compare(trials,pair_rows,held,targets,sub,**kwargs)
     primary=run()
-    sensitivity={'penalty':{str(v):run(cap=v)['overall'] for v in (.05,.20)},
-                 'weights':{str(v):run(weight=v)['task_effects'] for v in ([.25,.75],[.75,.25])},
-                 'strict':run(strict=True)['overall'],'stress_quantile':{str(v):run(stress_q=v)['task_effects'] for v in (90,99)} if 'T3' in targets['objectives'] else None,
-                 'seed_omission':{str(s):run(sub=[v for v in seeds if v!=s])['overall'] for s in seeds},
-                 'pair_omission':{pair['pair_id']:exact_test([r for r in primary['matched_pairs'] if r['pair_id']!=pair['pair_id']],
-                           {t:1/len(targets['objectives']) for t in targets['objectives']}) for pair in pair_rows}}
+    def endpoints(record):
+        return {k:record[k] for k in ('overall','task_effects','complexity_contrast','methods')}
+    tasks=sorted(targets['objectives'])
+    contrast_weights={'T1':-1.,'T2':.5,'T3':.5}
+    accepted_only={}
+    for t in tasks:
+        accepted_only[t]={}
+        for method in primary['methods'][t]:
+            group=[r for r in primary['trajectory_rows'] if r['task']==t and r['method']==method]
+            accuracy=[r['final_metrics']['mean_accepted_uncapped_loss'] for r in group]
+            values=[v for v in accuracy if v is not None]
+            accepted_only[t][method]={'mean_across_trajectories':mean(values) if values else None,
+                'trajectories_with_accepted_attempt':len(values),'registered_trajectories':len(group),
+                'accepted_attempts':sum(r['final_metrics']['accepted'] for r in group),
+                'total_attempts':sum(r['final_metrics']['attempted'] for r in group)}
+    pair_omission={}
+    for pair in pair_rows:
+        remains=[r for r in primary['matched_pairs'] if r['pair_id']!=pair['pair_id']]
+        pair_omission[pair['pair_id']]={'overall':exact_test(remains,{t:1/len(tasks) for t in tasks}),
+            'omitted_task_effect':exact_test(remains,{pair['task']:1.}),
+            'complexity_contrast':exact_test(remains,contrast_weights) if tasks==['T1','T2','T3'] else None}
+    alternatives={k:endpoints(run(**kwargs)) for k,kwargs in (
+        ('cap_5',{'cap':.05}),('cap_20',{'cap':.20}),('weights_25_75',{'weight':[.25,.75]}),
+        ('weights_75_25',{'weight':[.75,.25]}),('strict',{'strict':True}))}
+    sensitivity={'initial_registered_alternatives':alternatives,'accepted_only':accepted_only,
+                 'stress_quantile':{str(v):endpoints(run(stress_q=v)) for v in (90,99)} if 'T3' in tasks else None,
+                 'seed_omission':{str(s):endpoints(run(sub=[v for v in seeds if v!=s])) for s in seeds},
+                 'pair_omission':pair_omission}
     points={}
     for cfg,d in held.items():
         r=[a for a in d['trials'] if a['complete']]

@@ -1,0 +1,47 @@
+{
+  "frozen_utc": "2026-11-26T03:39:31.644Z",
+  "selection_authority": "User specification sections 70 and 71. This supplemental field rule does not change mechanical task calibration, experiment enrollment or primary outcomes.",
+  "qualification_native_full": [
+    "reference_original_Y_H2_full",
+    "reference_original_X_H2_full",
+    "F00_9020_Y_H2_full",
+    "F00_9020_X_H2_full",
+    "F05_9020_Y_H2_full",
+    "F05_9020_X_H2_full",
+    "F09_9020_Y_H2_full",
+    "F09_9020_X_H2_full"
+  ],
+  "geometry_interpretation": [
+    {
+      "configuration_id": "reference",
+      "partition": "source_reference",
+      "realization": "original",
+      "role": "original microscopy annotation"
+    },
+    {
+      "configuration_id": "F00",
+      "partition": "geometry",
+      "realization": 9020,
+      "role": "baseline-like and more dispersed void lobes relative to F05"
+    },
+    {
+      "configuration_id": "F05",
+      "partition": "geometry",
+      "realization": 9020,
+      "role": "closer void lobe placement; comparison with F00"
+    },
+    {
+      "configuration_id": "F08",
+      "partition": "target",
+      "realization": 9100,
+      "role": "positive fiber preference near pores; fixed first target realization reused for field interpretation only"
+    }
+  ],
+  "heldout_nondominated": "Use the first alphabetic nondominated configuration per qualified multi-property task with an independently accepted Y field at the first held-out seed. Deduplicate. This descriptive selection is conditional on observed catalog fronts after the decision seal.",
+  "void_distance_bins_px": {
+    "near": "Matrix element center within 2 source-pixel distances of the closest void",
+    "far": "Matrix element center at least 8 source-pixel distances from the closest void"
+  },
+  "field_scale": "One common finite range for all shown H2 fields, ending at the pooled 99th percentile. Values above the range are clipped in the display only. Exterior deformed boundaries include full true-scale native displacements.",
+  "data_scope": "Read and authenticate existing licensed outputs. The extra interpretation makes no new native launch or held-out access before the decision seal."
+}

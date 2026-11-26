@@ -1,7 +1,6 @@
 """Scientific F1 figures and tables built directly from archived observations."""
 import argparse
 import csv
-from pathlib import Path
 from statistics import mean
 
 import matplotlib
@@ -10,7 +9,7 @@ from matplotlib import pyplot as plt
 from matplotlib.colors import ListedColormap
 import numpy as np
 
-from scripts.v070_protocol import read,sha,write
+from scripts.v070_protocol import read
 from scripts.v077_analysis import ANALYSIS,CONFIRM,HOLD
 from scripts.v077_catalog import COLOR,LIMITS,value
 from scripts.v077_geometry import CALIBRATION_SEEDS,MORPHOLOGY,POLICY,REFERENCE_METRICS
@@ -28,7 +27,8 @@ PHASES=('Matrix','Fiber cross-sections','Void')
 def export(fig,name):
     FIG.mkdir(parents=True,exist_ok=True)
     for fmt in ('png','pdf'):
-        fig.savefig(FIG/f'{name}.{fmt}',dpi=200,bbox_inches='tight')
+        metadata={'CreationDate':None,'ModDate':None} if fmt=='pdf' else None
+        fig.savefig(FIG/f'{name}.{fmt}',dpi=200,bbox_inches='tight',metadata=metadata)
     plt.close(fig)
 
 
@@ -42,8 +42,8 @@ def csv_table(path,rows,keys=None):
     if not rows:return
     if keys is None:keys=list(rows[0])
     with path.open('w',encoding='utf-8',newline='') as f:
-        csv.DictWriter(f,fieldnames=keys,lineterminator='\n').writeheader()
         writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
+        writer.writeheader()
         writer.writerows(rows)
 
 
@@ -89,7 +89,8 @@ def structure():
     fig.suptitle('Geometry-only calibration across twelve realizations per design')
     export(fig,'03_F1_structural_calibration')
     csv_table(TABLE/'F1_CATALOG.csv',[{'configuration_id':name,'admitted':True,'calibration_attempts':r['attempted'],
-         'accepted':r['accepted'],'minimum_pairwise_label_hamming':r['minimum_pairwise_label_hamming'],**r['parameters'],**r['descriptor_means']} for name,r in entries.items()])
+         'accepted':r['accepted'],'generator_sha256':study['generator_sha256'],
+         'minimum_pairwise_label_hamming':r['minimum_pairwise_label_hamming'],**r['parameters'],**r['descriptor_means']} for name,r in entries.items()])
     csv_table(TABLE/'F1_STRUCTURAL_FIGURE_DATA.csv',rows)
 
 
@@ -109,6 +110,8 @@ def nominal_table():
         mod=f'{row["E_MPa"]:.3f}' if row['E_MPa'] is not None else 'Unavailable'
         q95=f'{row["matrix_Q95"]:.4f}' if row['matrix_Q95'] is not None else 'Unavailable'
         lines.append(f'| {row["case"].split("_")[0]} | {row["axis"]} | {row["mesh"]} | {row["route"]} | {row["accepted"]} | {mod} | {q95} |')
+    q=route['primary_stress_quantile_if_qualified']
+    stress_note=f'The registered stress metric qualified as Q{q}. ' if q else 'The registered stress metric remains unresolved. '
     doc('V0_7_7_MECHANICAL_QUALIFICATION.md',
         '# Licensed F1 explicit-void mechanics\n\n'
         'The original F1 labels carry matrix and fiber-like solids. Void interiors contain no continuum '
@@ -116,8 +119,7 @@ def nominal_table():
         'into the already verified Y loading frame. This maps the original positive X direction to positive solver Y '
         'without changing pixel geometry. Nominal stress uses the original full square envelope. Both model directions '
         'retain one transverse pin for the connected F1 solid and otherwise permit free lateral movement.\n\n'
-        f"The qualified extraction route is **{route['route']}**. The primary stress metric "
-        f"qualified as **Q{route['primary_stress_quantile_if_qualified']}** if a quantile is reported. "
+        f"The H2 extraction disposition is **{route['route'] or 'unqualified'}**. "+stress_note+
         'Area weighting uses native element volumes at constant thickness, with matrix-only von Mises ETABLE values '
         'and separate native phase energy and axial stress. Each accepted case passed licensed independent readback. '
         'The one-point route retains actual full endpoint fields and the five-point route uses independent solved '
@@ -141,36 +143,6 @@ def nominal_table():
     axs[1].legend(frameon=False,fontsize=8)
     fig.suptitle('F1 native sensitivity on identical pixel geometries')
     export(fig,'12_native_mesh_sensitivity')
-    assets=[r for n,r in plain if r['identity']['direction']=='Y' and r['identity']['mesh_level']==2][:4]
-    if assets:
-        fig,axes=plt.subplots(2,len(assets),figsize=(3.5*len(assets),6),layout='constrained',squeeze=False)
-        representative=[]
-        for i,row in enumerate(assets):
-            fpath=Path(row['native_field_path'])
-            if sha(fpath)!=row['independent_field_sha256']:
-                raise ValueError('Native field authentication failed for rendering')
-            # Element rows follow occupied Cartesian pixel-subcell positions in solver orientation.
-            identity=row['identity']
-            if identity['partition']=='source_reference':
-                labels=np.load(REFERENCE/'evaluation_only_labels.npy',allow_pickle=False)
-            else:
-                labels=np.load(MORPHOLOGY/'calibration'/identity['configuration_id']/f"seed_{identity['realization']}.npy",allow_pickle=False)
-            fine=np.repeat(np.repeat(np.flipud(labels),2,axis=0),2,axis=1)
-            f=np.loadtxt(fpath,delimiter=',',usecols=(1,5))
-            field=np.full(fine.shape,np.nan)
-            occupied=fine!=2
-            field[occupied]=f[:,1]
-            vmax=np.nanpercentile(field,99)
-            im=axes[0,i].imshow(field,origin='lower',cmap='magma',vmin=0,vmax=vmax,interpolation='nearest')
-            fig.colorbar(im,ax=axes[0,i],shrink=.75,label='Element von Mises (MPa)')
-            axes[0,i].set_title(identity['configuration_id']);axes[0,i].set_axis_off()
-            phase=row['phase_results']
-            axes[1,i].bar(('Matrix','Fiber-like'),[100*phase[k]['elastic_energy_share'] for k in ('1','2')],color=COLORS[:2])
-            axes[1,i].set(ylim=(0,100),ylabel='Elastic strain energy share (%)')
-            representative.append({'id':identity['configuration_id'],'field_sha256':sha(fpath),'phase':phase})
-        fig.suptitle('Verified Y-loading stress and phase energy at 0.5% strain')
-        export(fig,'13_native_stress_and_phase_load_sharing')
-        write(FIG/'13_NATIVE_SOURCE.json',{'observations':representative})
 
 
 def property_space():
