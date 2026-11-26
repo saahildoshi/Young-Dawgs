@@ -1,0 +1,33 @@
+{
+  "captured_utc": "2026-11-26T21:24:16.552Z",
+  "deviation": "User moved all enrolled originals to Pipeline Tests after first feedback. This receipt displays the same original conversation in the shared project. Its backend context exposure is unobserved.",
+  "dispatched_utc": "2026-11-26T21:23:42.497Z",
+  "exact_rendered_response_sha256": "e159d663dc1fe45fd2c8c7c6865fc547e08dd8d5ef6a21a52cbb31344865127d",
+  "observed_project_route": "https://chatgpt.com/g/g-p-6adabe4175a48191b0a5bb4986ade2f1-pipeline-tests/c/6b084542-10f0-83e9-a914-993b9e144f91",
+  "observed_url": "https://chatgpt.com/c/6b084542-10f0-83e9-a914-993b9e144f91",
+  "ordinary_chatgpt": true,
+  "pending": false,
+  "prior_visible_suffix": [
+    {
+      "prompt_sha256": "799cde414309baa09f552792ad7216edf765b671833bfa98b1db1ad96ee54e15",
+      "response_text": "{\n\"configuration_id\": \"F05\",\n\"rationale\": \"F05 exhibits a negative directional pair-correlation difference and relatively low fiber fraction variability, making it a plausible candidate for the slightly higher target vertical modulus. Changes in void organization introduce uncertainty in the absolute stiffness response.\",\n\"expected_change\": {\n\"vertical_modulus\": \"uncertain\",\n\"horizontal_modulus\": \"uncertain\"\n}\n}"
+    },
+    {
+      "prompt_sha256": "7c09ddf7da218e16f86905ddb2038f7b726448cb574993d35f87f9d0814ecc36",
+      "response_text": "{\n\"configuration_id\": \"F10\",\n\"rationale\": \"Vertical fiber-center organization provides a directional design perturbation consistent with the slightly higher vertical modulus target. However, increased spatial heterogeneity and the absence of mechanical feedback prevent reliable prediction of absolute modulus changes.\",\n\"expected_change\": {\n\"vertical_modulus\": \"uncertain\",\n\"horizontal_modulus\": \"uncertain\"\n}\n}"
+    }
+  ],
+  "regenerated": false,
+  "response_text": "{\n\"configuration_id\": \"F05\",\n\"rationale\": \"F05 combines the lowest observed fiber and void spatial fraction variability with a modest negative directional pair-correlation difference, favoring uniform load transfer and potentially the slightly higher vertical modulus target. All four realizations satisfy geometric eligibility and exact composition, although mechanical target accuracy remains unverified.\",\n\"expected_change\": {\n\"vertical_modulus\": \"uncertain\",\n\"horizontal_modulus\": \"uncertain\"\n}\n}",
+  "status": "VALID",
+  "submitted_prompt_sha256": "660fcfe61a892927e25d1136706bab2af4896082f16b32a293b46d95c7fecb4f",
+  "task": "T2",
+  "trial_id": "V077_T2_08",
+  "turn": 5,
+  "visible_assistant_turns": 3,
+  "visible_effort": "High",
+  "visible_model": "GPT-6.2",
+  "visible_prompt_length": 1362,
+  "visible_prompt_text": "Match apparent vertical modulus Ey to 2078 MPa and horizontal modulus Ex to 2063 MPa. The loss is the equally weighted mean of the two absolute relative errors. Average all four fixed cohort attempts. Cap per-attempt loss at 10%, and give failed attempts 10% loss. A modulus hit is within 2% of its target.\n\nStructural evaluation of your last selection:\n{\"attempted\":4,\"configuration_id\":\"F10\",\"eligible_geometry\":4,\"exact_composition\":4,\"means\":{\"fiber.S2_x_minus_y_lag8\":-0.000551,\"fiber.complete\":469.75,\"fiber.diameter_mean_px\":7.869135,\"fiber.diameter_sd_px\":2.895057,\"fiber.window_32px_fraction_sd\":0.06397,\"fiber_void.fiber_pixels_within_2px_of_void_fraction\":0.003539,\"void.largest_component_fraction\":0.481294,\"void.window_32px_fraction_sd\":0.076138}}\n\nSelect your final recommendation. There are no additional development queries.\n\nReturn exactly one JSON object containing \"configuration_id\", \"rationale\", and \"expected_change\". \"configuration_id\" is one allowed F1 configuration ID. \"rationale\" is one short scientific explanation. \"expected_change\" has exactly these keys: \"vertical_modulus\", \"horizontal_modulus\". Each value is \"increase\", \"decrease\", \"similar\", or \"uncertain\" relative to your most recent valid configuration or F00 if you lack one. Select only one allowed ID. Use no external tools, extra evaluations, code, or competing choices.",
+  "visible_user_turns": 3
+}

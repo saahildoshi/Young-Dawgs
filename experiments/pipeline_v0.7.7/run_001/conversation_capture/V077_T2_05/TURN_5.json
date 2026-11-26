@@ -1,0 +1,33 @@
+{
+  "captured_utc": "2026-11-26T21:24:16.092Z",
+  "deviation": "User moved all enrolled originals to Pipeline Tests after first feedback. This receipt displays the same original conversation in the shared project. Its backend context exposure is unobserved.",
+  "dispatched_utc": "2026-11-26T21:23:36.928Z",
+  "exact_rendered_response_sha256": "7993a635e3a99bd7df66b437360248cc1a7c64b5176b44f8dcf9c84aa2af28e1",
+  "observed_project_route": "https://chatgpt.com/g/g-p-6adabe4175a48191b0a5bb4986ade2f1-pipeline-tests/c/6b084521-83bc-83ea-bcaa-9e09f813a1a2",
+  "observed_url": "https://chatgpt.com/c/6b084521-83bc-83ea-bcaa-9e09f813a1a2",
+  "ordinary_chatgpt": true,
+  "pending": false,
+  "prior_visible_suffix": [
+    {
+      "prompt_sha256": "799cde414309baa09f552792ad7216edf765b671833bfa98b1db1ad96ee54e15",
+      "response_text": "{\n\"configuration_id\": \"F05\",\n\"rationale\": \"F05 combines relatively uniform fiber distribution with a negative directional pair-correlation imbalance, potentially favoring the slightly higher target vertical modulus. Its altered void organization provides an independent structural adjustment, although mechanical effects remain unverified.\",\n\"expected_change\": {\n\"vertical_modulus\": \"uncertain\",\n\"horizontal_modulus\": \"uncertain\"\n}\n}"
+    },
+    {
+      "prompt_sha256": "7c09ddf7da218e16f86905ddb2038f7b726448cb574993d35f87f9d0814ecc36",
+      "response_text": "{\n\"configuration_id\": \"F08\",\n\"rationale\": \"F08 introduces positive near-pore fiber preference while maintaining relatively uniform fiber distribution and a modest negative directional pair-correlation imbalance. This tests an alternative load-transfer mechanism near void boundaries while preserving approximate isotropy. Without mechanical feedback, improvement over F05 remains uncertain.\",\n\"expected_change\": {\n\"vertical_modulus\": \"uncertain\",\n\"horizontal_modulus\": \"uncertain\"\n}\n}"
+    }
+  ],
+  "regenerated": false,
+  "response_text": "{\n\"configuration_id\": \"F05\",\n\"rationale\": \"F05 exhibited the lowest measured fiber and void spatial variability among the evaluated configurations, reducing potential strain localization. Its modest negative directional pair-correlation imbalance is consistent with the slightly higher vertical modulus target. All four geometries were eligible with exact composition. Without mechanical feedback, this recommendation remains a morphology-based estimate rather than a verified loss minimum.\",\n\"expected_change\": {\n\"vertical_modulus\": \"uncertain\",\n\"horizontal_modulus\": \"uncertain\"\n}\n}",
+  "status": "VALID",
+  "submitted_prompt_sha256": "16414e09867f7fd3f17770d8681543e20b41b2613514b504301cb53d0aa1d8a1",
+  "task": "T2",
+  "trial_id": "V077_T2_05",
+  "turn": 5,
+  "visible_assistant_turns": 3,
+  "visible_effort": "High",
+  "visible_model": "GPT-6.2",
+  "visible_prompt_length": 1361,
+  "visible_prompt_text": "Match apparent vertical modulus Ey to 2078 MPa and horizontal modulus Ex to 2063 MPa. The loss is the equally weighted mean of the two absolute relative errors. Average all four fixed cohort attempts. Cap per-attempt loss at 10%, and give failed attempts 10% loss. A modulus hit is within 2% of its target.\n\nStructural evaluation of your last selection:\n{\"attempted\":4,\"configuration_id\":\"F08\",\"eligible_geometry\":4,\"exact_composition\":4,\"means\":{\"fiber.S2_x_minus_y_lag8\":-0.003418,\"fiber.complete\":465.5,\"fiber.diameter_mean_px\":7.984141,\"fiber.diameter_sd_px\":2.969431,\"fiber.window_32px_fraction_sd\":0.065663,\"fiber_void.fiber_pixels_within_2px_of_void_fraction\":0.00396,\"void.largest_component_fraction\":0.481294,\"void.window_32px_fraction_sd\":0.076138}}\n\nSelect your final recommendation. There are no additional development queries.\n\nReturn exactly one JSON object containing \"configuration_id\", \"rationale\", and \"expected_change\". \"configuration_id\" is one allowed F1 configuration ID. \"rationale\" is one short scientific explanation. \"expected_change\" has exactly these keys: \"vertical_modulus\", \"horizontal_modulus\". Each value is \"increase\", \"decrease\", \"similar\", or \"uncertain\" relative to your most recent valid configuration or F00 if you lack one. Select only one allowed ID. Use no external tools, extra evaluations, code, or competing choices.",
+  "visible_user_turns": 3
+}
