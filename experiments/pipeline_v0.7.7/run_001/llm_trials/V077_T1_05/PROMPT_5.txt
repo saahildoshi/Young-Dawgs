@@ -1,0 +1,11 @@
+Match apparent vertical modulus Ey to 2078 MPa. The per-realization loss is absolute relative vertical target error. Average all four fixed cohort attempts. Cap per-attempt loss at 10%, and give failed attempts 10% loss. A modulus hit is within 2% of its target.
+
+Structural evaluation of your last selection:
+{"attempted":4,"configuration_id":"F01","eligible_geometry":4,"exact_composition":4,"means":{"fiber.S2_x_minus_y_lag8":0.000291,"fiber.complete":461.5,"fiber.diameter_mean_px":8.024426,"fiber.diameter_sd_px":2.852722,"fiber.window_32px_fraction_sd":0.061302,"fiber_void.fiber_pixels_within_2px_of_void_fraction":0.00343,"void.largest_component_fraction":0.481294,"void.window_32px_fraction_sd":0.076138}}
+
+Measured licensed development response:
+{"all_attempt_loss":0.0127443,"component_summaries":{"E_y_MPa":{"mean":2089.8148753,"sample_sd":27.5005999}},"jointly_accepted":4,"measured_cohort_in_registered_order":[{"E_y_MPa":2101.8706869,"loss":0.0114873,"y_relative_error":0.0114873},{"E_y_MPa":2106.217301,"loss":0.0135791,"y_relative_error":0.0135791},{"E_y_MPa":2048.6642858,"loss":0.0141173,"y_relative_error":-0.0141173},{"E_y_MPa":2102.5072275,"loss":0.0117937,"y_relative_error":0.0117937}],"target_hits_2pct":4}
+
+Select your final recommendation. There are no additional development queries.
+
+Return exactly one JSON object containing "configuration_id", "rationale", and "expected_change". "configuration_id" is one allowed F1 configuration ID. "rationale" is one short scientific explanation. "expected_change" has exactly these keys: "vertical_modulus". Each value is "increase", "decrease", "similar", or "uncertain" relative to your most recent valid configuration or F00 if you lack one. Select only one allowed ID. Use no external tools, extra evaluations, code, or competing choices.
