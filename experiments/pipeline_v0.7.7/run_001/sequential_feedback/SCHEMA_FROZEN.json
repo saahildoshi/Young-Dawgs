@@ -1,0 +1,32 @@
+{
+  "IF_fields": {
+    "T1": [
+      "E_y_MPa"
+    ],
+    "T2": [
+      "E_y_MPa",
+      "E_x_MPa"
+    ]
+  },
+  "NF_mechanics": false,
+  "common_fields": [
+    "fiber.complete",
+    "fiber.diameter_mean_px",
+    "fiber.diameter_sd_px",
+    "fiber.window_32px_fraction_sd",
+    "fiber.S2_x_minus_y_lag8",
+    "void.largest_component_fraction",
+    "void.window_32px_fraction_sd",
+    "fiber_void.fiber_pixels_within_2px_of_void_fraction"
+  ],
+  "query_after_turns": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "schema_by_task": {
+    "T1": "Return exactly one JSON object containing \"configuration_id\", \"rationale\", and \"expected_change\". \"configuration_id\" is one allowed F1 configuration ID. \"rationale\" is one short scientific explanation. \"expected_change\" has exactly these keys: \"vertical_modulus\". Each value is \"increase\", \"decrease\", \"similar\", or \"uncertain\" relative to your most recent valid configuration or F00 if you lack one. Select only one allowed ID. Use no external tools, extra evaluations, code, or competing choices.",
+    "T2": "Return exactly one JSON object containing \"configuration_id\", \"rationale\", and \"expected_change\". \"configuration_id\" is one allowed F1 configuration ID. \"rationale\" is one short scientific explanation. \"expected_change\" has exactly these keys: \"vertical_modulus\", \"horizontal_modulus\". Each value is \"increase\", \"decrease\", \"similar\", or \"uncertain\" relative to your most recent valid configuration or F00 if you lack one. Select only one allowed ID. Use no external tools, extra evaluations, code, or competing choices."
+  }
+}

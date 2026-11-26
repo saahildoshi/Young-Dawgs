@@ -49,8 +49,12 @@ def archive_case(row,source,role):
         for side in (0.,1.):
             line=nodes[np.isclose(nodes[:,axis],side,rtol=0,atol=1e-12)]
             line=line[np.argsort(line[:,3-axis])]
-            xy=line[:,1:3]
-            outlines.append(np.column_stack((xy,xy+line[:,3:5])))
+            gap=np.flatnonzero(np.diff(line[:,3-axis])>1.01/fine.shape[0])+1
+            for segment in np.split(line,gap):
+                if len(segment)<2:
+                    continue
+                xy=segment[:,1:3]
+                outlines.append(np.column_stack((xy,xy+segment[:,3:5])))
     extent=np.concatenate(outlines)
     COMPACT.mkdir(parents=True,exist_ok=True)
     path=COMPACT/(identity['configuration_id']+'_'+identity['partition']+'.npz')

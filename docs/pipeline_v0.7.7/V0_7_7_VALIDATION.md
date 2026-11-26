@@ -15,11 +15,11 @@
 | F1_STRESS_METRIC_QUALIFIED | PASS | Native matrix quantiles and registered H2/H3 comparison |
 | F1_H3_NUMERICAL_VERIFICATION | PASS | Two preregistered geometries in X and Y |
 | F1_NATIVE_FULL_CURVES_AVAILABLE | PASS | Actual five solved checkpoints in both directions |
-| SCALAR_TARGET_REGISTERED | NOT_RUN | Private calibration selection and resolution gates |
-| DIRECTIONAL_TARGETS_REGISTERED | NOT_RUN | Private calibration selection and resolution gates |
-| STIFFNESS_STRESS_TARGET_REGISTERED | NOT_RUN | Private calibration selection and resolution gates |
-| DIRECTIONAL_TASK_NONREDUNDANCY_SUPPORTED | NOT_RUN | Private calibration selection and resolution gates |
-| STIFFNESS_STRESS_TRADEOFF_SUPPORTED | NOT_RUN | Private calibration selection and resolution gates |
+| SCALAR_TARGET_REGISTERED | PASS | Private calibration selection and resolution gates |
+| DIRECTIONAL_TARGETS_REGISTERED | PASS | Private calibration selection and resolution gates |
+| STIFFNESS_STRESS_TARGET_REGISTERED | NOT_ESTABLISHED | Private calibration selection and resolution gates |
+| DIRECTIONAL_TASK_NONREDUNDANCY_SUPPORTED | PASS | Private calibration selection and resolution gates |
+| STIFFNESS_STRESS_TRADEOFF_SUPPORTED | NOT_ESTABLISHED | Private calibration selection and resolution gates |
 | GENUINE_LLM_CONVERSATIONS_CAPTURED | NOT_RUN | 0 observed receipts and 0 original chats |
 | SAME_CONVERSATION_CONTINUITY_VERIFIED | NOT_RUN | Original conversation IDs are unique across starts and constant within original chats |
 | EQUAL_DECISION_BUDGET_VERIFIED | NOT_RUN | Five original decisions and four recorded development query slots per chat |
@@ -29,7 +29,7 @@
 | FINAL_DECISIONS_FROZEN | NOT_RUN | All genuine and conventional decisions sealed before held-out access |
 | F1_SCALAR_INVERSE_DESIGN_SUPPORTED | NOT_RUN | Existence of a held-out joint target hit from a registered recommendation under the finite catalog |
 | F1_DIRECTIONAL_INVERSE_DESIGN_SUPPORTED | NOT_RUN | Existence of a held-out joint target hit from a registered recommendation under the finite catalog |
-| F1_STIFFNESS_STRESS_INVERSE_DESIGN_SUPPORTED | NOT_RUN | Existence of a held-out joint target hit from a registered recommendation under the finite catalog |
+| F1_STIFFNESS_STRESS_INVERSE_DESIGN_SUPPORTED | NOT_ESTABLISHED | Existence of a held-out joint target hit from a registered recommendation under the finite catalog |
 | CROSS_FAMILY_INVERSE_DESIGN_APPLICABILITY | NOT_RUN | Separate historical P3 and finite-catalog F1 scalar feasibility |
 | MECHANICAL_FEEDBACK_ADVANTAGE_SUPPORTED | NOT_RUN | Observed direction, registered sharp-null test, and all listed sensitivity signs. A task contrast is conditional on available registered tasks. |
 | TASK_DEPENDENT_FEEDBACK_EFFECT_SUPPORTED | NOT_RUN | Observed direction, registered sharp-null test, and all listed sensitivity signs. A task contrast is conditional on available registered tasks. |
