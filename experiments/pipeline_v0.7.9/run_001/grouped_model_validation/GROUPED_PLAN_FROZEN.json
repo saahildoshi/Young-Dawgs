@@ -1,0 +1,80 @@
+{
+  "O2_gate": "M4 relative joint prediction MAE improves over M1 and M2 on average and in >=3 of 4 groups; improves on both after omission. Otherwise report O2 as exploratory discovery only.",
+  "absolute": "Intercept and train-only scaling and median imputation.",
+  "alpha": 0.25,
+  "dataset_scope": "v0.7.8 accepted F1 source arrays at H2 only. SHA deduplicated. Four scan groups.",
+  "extrapolation": "Flag any input feature outside discovery training ranges. Apply O1 fallback for production use.",
+  "folds": "Leave one group out. Group-equal fitting and reporting.",
+  "model_source_sha256": "c9ad162157196f6ffe5223c0c3d9777012e9237b2f7f75555de442fb2e562878",
+  "models": {
+    "M0": [
+      "fiber_fraction",
+      "void_fraction"
+    ],
+    "M1": [
+      "fiber_fraction",
+      "void_fraction",
+      "fiber.complete",
+      "fiber.diameter_mean_px",
+      "fiber.diameter_sd_px",
+      "fiber.centroid_nn_mean_px",
+      "fiber.S2_x_minus_y_8",
+      "void.count4",
+      "void.diameter_mean_px"
+    ],
+    "M2": [
+      "fiber_fraction",
+      "void_fraction",
+      "fiber.complete",
+      "fiber.diameter_mean_px",
+      "fiber.diameter_sd_px",
+      "fiber.centroid_nn_mean_px",
+      "fiber.S2_x_minus_y_8",
+      "void.count4",
+      "void.diameter_mean_px",
+      "fiber_pair16_x",
+      "fiber_pair16_y",
+      "void_pair8_x",
+      "void_pair8_y",
+      "fiber_void_proximity4",
+      "fiber_local_sd24"
+    ],
+    "M3": [
+      "fiber_fraction",
+      "void_fraction",
+      "solid_section_q01_x",
+      "solid_section_q01_y",
+      "fiber_section_q10_x",
+      "fiber_section_q10_y",
+      "matrix_clearance_q20",
+      "fiber_void_proximity4"
+    ],
+    "M4": [
+      "fiber_fraction",
+      "void_fraction",
+      "fiber.complete",
+      "fiber.diameter_mean_px",
+      "fiber.diameter_sd_px",
+      "fiber.centroid_nn_mean_px",
+      "fiber.S2_x_minus_y_8",
+      "void.count4",
+      "void.diameter_mean_px",
+      "solid_section_q01_x",
+      "solid_section_q01_y",
+      "fiber_section_q10_x",
+      "fiber_section_q10_y",
+      "matrix_clearance_q20",
+      "fiber_void_proximity4"
+    ]
+  },
+  "omit_F1_EXT_02": "Repeat all folds with the influential scan group removed.",
+  "registered_utc": "2026-11-27T13:54:25.938531+00:00",
+  "relative": "No intercept, reference-relative feature and directional response differences.",
+  "withheld_definition": {
+    "fiber_local_iqr48": 0.1,
+    "fiber_pair27_x": 0.035,
+    "fiber_pair27_y": 0.035,
+    "void_chord_q75_x": 0.035,
+    "void_chord_q75_y": 0.035
+  }
+}
