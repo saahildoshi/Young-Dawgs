@@ -1,0 +1,5 @@
+# Frozen generator transfer
+
+The v0.7.6 P3 and v0.7.7 F1 parent sources match their locked SHA-256 identities. Separate v0.7.8 modules pass the native phase counts into the inherited count allocation and checks. F1 supports zero requested void pixels with an empty mask. P3 retains native IDs 1 and 5, and F1 retains 0, 1 and 2. Morphology presets, candidate limits, layout routines, and the historical source files are preserved. Each adapter reproduced the original categorical raster exactly on three audited seeds at historical composition.
+
+These shared modules are researcher-prepared transfer adapters. All registered F1 methods start from the same code and exact field-specific composition. The P3 adapter has historical replay evidence and no admitted external field under the source gate. The distinction between representation transfer, parameter calibration, and LLM code changes is recorded in the methods. [Historical replay receipt](../../experiments/pipeline_v0.7.8/run_001/composition_conditioning/HISTORICAL_REPLAY.json)
