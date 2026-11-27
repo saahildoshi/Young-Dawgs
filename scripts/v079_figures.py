@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
 import numpy as np
 from PIL import Image
 
@@ -44,6 +45,12 @@ def categorical(ax, path, title):
     ax.set_axis_off()
 
 
+def phase_key(fig):
+    entries = [Patch(facecolor=color, label=phase) for color, phase in
+               zip(PHASE.colors, ['Matrix', 'Transverse fiber', 'Void'], strict=True)]
+    fig.legend(handles=entries, loc='outside lower center', ncol=3, frameon=False, fontsize=8)
+
+
 def schematic():
     fig, ax = plt.subplots(figsize=(9, 2), layout='constrained')
     pieces = ['Captured LLM\nadaptations', 'Controlled\nmechanism ablations', 'Frozen stochastic\nrepresentations', 'Structural candidate\nselection', 'Native X/Y\nverification']
@@ -66,6 +73,7 @@ def historical():
         row = case['outcome']['rows'][0]
         categorical(ax, row.get('relative_array_path'), label)
     fig.suptitle('Discovery | F1_EXT_02 and historical seed 10200')
+    phase_key(fig)
     save(fig, '02_historical_F1_EXT_02')
 
     with (HISTORICAL_ANALYSIS / 'HISTORICAL_RESIDUALS.csv').open(encoding='utf-8') as stream:
@@ -98,6 +106,7 @@ def mechanisms():
     for ax, method in zip(axes.ravel(), methods, strict=True):
         categorical(ax, samples[method].get('array'), method.replace('_', ' '))
     fig.suptitle('Discovery | Isolated rank-placement mechanisms and authentic replays')
+    phase_key(fig)
     save(fig, '04_mechanism_geometry')
 
     summary = data['summary'][field]
@@ -156,6 +165,7 @@ def confirmation_geometry():
         ax.axis('off')
         categorical(am, row['categorical_array_path'], f'{field} native annotation')
     fig.suptitle('Prospective | Two archive fields, one scan group, specimen unknown')
+    phase_key(fig)
     save(fig, '08_confirmation_cohort')
     scores = read(STRUCTURE)['observations']
     fig, axes = plt.subplots(len(fields), len(METHODS) - 1, figsize=(13, 4), squeeze=False, layout='constrained')
@@ -164,6 +174,7 @@ def confirmation_geometry():
             item = next(r for r in scores if r['field'] == field and r['method'] == label and r['seed'] == 11500)
             categorical(ax, item.get('array'), f'{field[-2:]} {label}')
     fig.suptitle('Prospective | All structural methods at native evaluation seed 11500')
+    phase_key(fig)
     save(fig, '09_reconstruction_methods')
 
 

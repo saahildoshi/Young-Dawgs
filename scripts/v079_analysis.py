@@ -12,7 +12,7 @@ from scripts.v079_calibration import ROOT as CAL, read_eligible_array
 from scripts.v079_descriptors import describe
 from scripts.v079_discovery import csv_write
 from scripts.v079_model import DATA
-from scripts.v079_native import FINAL, LOCK, PICK
+from scripts.v079_native import FINAL, PICK
 from scripts.v079_protocol import RUN
 from scripts.v079_sources import MANIFEST, METHODS
 
@@ -79,8 +79,9 @@ def aggregate_mechanics():
     outcomes = {(r['field'], r['method']): r for r in observed}
     geometry = read(MANIFEST)['fields']
     rule = read(METHODS)['primary_compares']
+    structural = aggregate_structure('confirmation')[0]
     for field, ref in geometry.items():
-        summary = {r['method']: r for r in aggregate_structure('confirmation')[0] if r['field'] == field}
+        summary = {r['method']: r for r in structural if r['field'] == field}
         baseline = summary['R0_O0']
         for comparison, (left, right) in rule.items():
             a, b = outcomes[field, left], outcomes[field, right]
