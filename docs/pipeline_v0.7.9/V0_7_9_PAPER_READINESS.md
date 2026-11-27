@@ -1,0 +1,7 @@
+# Paper readiness
+
+The study supports a bounded computational materials paper about LLM-assisted representation discovery, stochastic reconstruction fidelity and mechanical-feedback limits. The particularly successful discovery field remains a case study. The prospective archive study tests the frozen selection procedure on low-void fields. Organize the current evidence around those two observations and give the separate direct benchmark its own information budget.
+
+For manuscript integration, place the genuine generator benchmark, the controlled F1_EXT_02 mechanism result and the frozen prospective reconstruction as the main narrative. Summarize the repeated limits of mechanical feedback and include detailed optimizer, inverse design, porous compression and earlier release tables in supplementary material as relevant. Before claiming specimen-level or broad active-mechanism generalization, obtain multiple authenticated independently prepared transverse sections spanning a documented pore morphology range. Then apply the existing freeze and evaluate more than one mechanical seed per method. An expanded cross-family P3 program and additional raw stress exports are optional for a narrowly scoped paper.
+
+An independent reproducibility audit of the source identities, calibration freeze and compact/native results is publication-critical for the narrow numerical claims. Physical specimen replication, reliable pixel scale and annotations are necessary for broader claims. Data acquisition drafts are prepared and remain unsent.

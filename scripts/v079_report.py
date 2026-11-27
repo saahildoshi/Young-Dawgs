@@ -136,6 +136,11 @@ def numerics(result):
                             phases.append({'arm': arm, 'axis': axis, 'native_phase': phase, 'metric': name,
                                            'relative_mesh_difference': abs(other[name] / value - 1)})
     csv_write(REPRO / 'PROSPECTIVE_PHASE_METRIC_MESH_SHIFT.csv', phases)
+    phase_keys = sorted({row['metric'] for row in phases if row['native_phase'] == '1'})
+    matrix_metrics = markdown(['Prospective matrix metric','Maximum H2/H3 relative shift (%)'], [
+        [name, fmt(max(row['relative_mesh_difference'] for row in phases
+                       if row['metric'] == name and row['native_phase'] == '1'), 100)]
+        for name in phase_keys])
     convergence = markdown(['Prospective method','H2 joint error %','H3 joint error %'], [
         [m,fmt(x['H2']['joint_error'],100),fmt(x['H3']['joint_error'],100)] for m,x in confirmed.items()])
     standard_meshes = confirmed['R0_O0']
@@ -149,7 +154,7 @@ def numerics(result):
              'H2 and H3 use four and sixteen PLANE182 elements per source pixel. Reference-relative error is computed at the same mesh for each pair. Planned F1_CONF_01 R0_O0 and R1_O2 selected one identical geometry, so the prospective paired zero contrast measures the identity reuse rather than the convergence of a difference between distinct geometries.',
              convergence, shift, '## Active ranked-void discovery controls', active, report,
              'The discovery control has one paired ablation seed per field. Numerical sign preservation at both meshes supports interpretation of this realized geometry only. The 0.20 percentage-point practical threshold refers to prospective methods.',
-             '## Phase and fixed-pixel diagnostics', num,
+             '## Phase and fixed-pixel diagnostics', matrix_metrics, num,
              f'The two five-checkpoint Y curves provide {len(curve_rows)} independently read native points on the reference and generated comparison. Actual displacements, reactions, final-point secant and energy appear in the curve table. Phase-level metrics are compared separately from source-tile integrals. Refinement diagnoses numerical sensitivity and does not establish continuum convergence.')
     return matched, active, report, tile_max
 
@@ -215,6 +220,7 @@ def execute():
              'The numerical responses reflect spatial load transfer beyond composition. In F1_EXT_04, the reference Ex/Ey was 1.170, while the observed historical generated ratios ranged from 0.954 to 1.127. '
              'The source has a lower bottom-tail solid cross-section fraction for Y loading (0.817) than X (0.941). This is a geometric correlate. Its relation to fiber arrangement and void distribution remains coupled. '
              'Quarter-turn descriptor checks exchange directional statistics; no new rotated F1_EXT_04 native experiment was run.',
+             'Ranked void placement improved the one registered F1_EXT_02 seed at H2 and H3 while improving historical strict fidelity. The F1_EXT_04 control improved H2 mechanics with slightly worse strict fidelity. Its contrast was not refined at H3. Fixed-pixel phase integrals show variations in spatial load sharing, and one seed per field cannot isolate pore shape from the induced change in fiber packing.',
              primary, independence, 'A bounded direct calibration gives a practical estimate of information gained from additional solves in one field. ' + direct,
              'The physical significance is limited by approximate source circles, source provenance, the constitutive model, finite domains, stochastic sampling and numerical refinement. '
              'The fitted descriptor model predicts signed relative responses in the authenticated numerical discovery data. External predictive performance, accurate physical material properties, damage and failure remain outside the evidence.',
