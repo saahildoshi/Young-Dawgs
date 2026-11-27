@@ -1,0 +1,766 @@
+...................................F.................................... [  4%]
+F..................................F.F.................................. [  9%]
+........................................................................ [ 13%]
+..................F..................................................... [ 18%]
+........................................................................ [ 23%]
+.....F...........................F...................................... [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+.......F................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 96%]
+.........FFFFF.FFFFF.FFFFF......FF..F..........F..F.                     [100%]
+================================== FAILURES ===================================
+_________________ test_real_1024_sources_and_expected_blocker _________________
+
+    def test_real_1024_sources_and_expected_blocker():
+        root = Path(__file__).resolve().parents[1]
+        for name, status in (("design_000/seed_000", "HOLD_GEOMETRY"), ("design_009/seed_001", "PASS_EXACT_BASELINE")):
+            folder = root/'experiments/pipeline_v0.4.1/resolution_validation'/name/'1024'
+>           manifest = json.loads((folder/'manifest.json').read_text())
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments\pipeline_v0.5\baseline_vectorization\run_003\code_snapshot\tests\test_geometry_exact.py:180:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<USER_DIRECTORY>/Projects/Young-Dawgs-VSCode/experiments/pipeline_v0.5/baseline_vectorization/run_003/code_snapshot/experiments/pipeline_v0.4.1/resolution_validation/design_000/seed_000/1024/manifest.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<USER_DIRECTORY>\\Projects\\Young-Dawgs-VSCode\\experiments\\pipeline_v0.5\\baseline_vectorization\\run_003\\code_snapshot\\experiments\\pipeline_v0.4.1\\resolution_validation\\design_000\\seed_000\\1024\\manifest.json'
+
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+_________________ test_real_1024_sources_and_expected_blocker _________________
+
+    def test_real_1024_sources_and_expected_blocker():
+        root = Path(__file__).resolve().parents[1]
+        for name, status in (("design_000/seed_000", "HOLD_GEOMETRY"), ("design_009/seed_001", "PASS_EXACT_BASELINE")):
+            folder = root/'experiments/pipeline_v0.4.1/resolution_validation'/name/'1024'
+>           manifest = json.loads((folder/'manifest.json').read_text())
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments\pipeline_v0.5\manifold_qualification\run_001\code_snapshot\tests\test_geometry_exact.py:180:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<USER_DIRECTORY>/Projects/Young-Dawgs-VSCode/experiments/pipeline_v0.5/manifold_qualification/run_001/code_snapshot/experiments/pipeline_v0.4.1/resolution_validation/design_000/seed_000/1024/manifest.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<USER_DIRECTORY>\\Projects\\Young-Dawgs-VSCode\\experiments\\pipeline_v0.5\\manifold_qualification\\run_001\\code_snapshot\\experiments\\pipeline_v0.4.1\\resolution_validation\\design_000\\seed_000\\1024\\manifest.json'
+
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+_________________ test_real_primary_contact_and_pass_through __________________
+
+    def test_real_primary_contact_and_pass_through():
+        root=Path(__file__).resolve().parents[1]
+        for name,count in [('design_000/seed_000',1),('design_009/seed_001',0)]:
+            path=root/'experiments/pipeline_v0.4.1/resolution_validation'/name/'1024/microstructure.npy'
+>           mask=np.load(path,allow_pickle=False);exact=convert_exact(mask)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments\pipeline_v0.5\manifold_qualification\run_001\code_snapshot\tests\test_manifold_qualification.py:214:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+file = WindowsPath('<USER_DIRECTORY>/Projects/Young-Dawgs-VSCode/experiments/pipeline_v0.5/manifold_qualification/run_001/code_snapshot/experiments/pipeline_v0.4.1/resolution_validation/design_000/seed_000/1024/microstructure.npy')
+mmap_mode = None, allow_pickle = False, fix_imports = True, encoding = 'ASCII'
+max_header_size = 10000
+
+    @set_module('numpy')
+    def load(file, mmap_mode=None, allow_pickle=False, fix_imports=True,
+             encoding='ASCII', *, max_header_size=_MAX_HEADER_SIZE):
+        """
+        Load arrays or pickled objects from ``.npy``, ``.npz`` or pickled files.
+
+        .. warning:: Loading files that contain object arrays uses the ``pickle``
+                     module, which is not secure against erroneous or maliciously
+                     constructed data. Consider passing ``allow_pickle=False`` to
+                     load data that is known not to contain object arrays for the
+                     safer handling of untrusted sources.
+
+        Parameters
+        ----------
+        file : file-like object, string, or pathlib.Path
+            The file to read. File-like objects must support the
+            ``seek()`` and ``read()`` methods and must always
+            be opened in binary mode.  Pickled files require that the
+            file-like object support the ``readline()`` method as well.
+        mmap_mode : {None, 'r+', 'r', 'w+', 'c'}, optional
+            If not None, then memory-map the file, using the given mode (see
+            `numpy.memmap` for a detailed description of the modes).  A
+            memory-mapped array is kept on disk. However, it can be accessed
+            and sliced like any ndarray.  Memory mapping is especially useful
+            for accessing small fragments of large files without reading the
+            entire file into memory.
+        allow_pickle : bool, optional
+            Allow loading pickled object arrays stored in npy files. Reasons for
+            disallowing pickles include security, as loading pickled data can
+            execute arbitrary code. If pickles are disallowed, loading object
+            arrays will fail. Default: False
+        fix_imports : bool, optional
+            Only useful when loading Python 2 generated pickled files,
+            which includes npy/npz files containing object arrays. If `fix_imports`
+            is True, pickle will try to map the old Python 2 names to the new names
+            used in Python 3.
+        encoding : str, optional
+            What encoding to use when reading Python 2 strings. Only useful when
+            loading Python 2 generated pickled files, which includes
+            npy/npz files containing object arrays. Values other than 'latin1',
+            'ASCII', and 'bytes' are not allowed, as they can corrupt numerical
+            data. Default: 'ASCII'
+        max_header_size : int, optional
+            Maximum allowed size of the header.  Large headers may not be safe
+            to load securely and thus require explicitly passing a larger value.
+            See :py:func:`ast.literal_eval()` for details.
+            This option is ignored when `allow_pickle` is passed.  In that case
+            the file is by definition trusted and the limit is unnecessary.
+
+        Returns
+        -------
+        result : array, tuple, dict, etc.
+            Data stored in the file. For ``.npz`` files, the returned instance
+            of NpzFile class must be closed to avoid leaking file descriptors.
+
+        Raises
+        ------
+        OSError
+            If the input file does not exist or cannot be read.
+        UnpicklingError
+            If ``allow_pickle=True``, but the file cannot be loaded as a pickle.
+        ValueError
+            The file contains an object array, but ``allow_pickle=False`` given.
+        EOFError
+            When calling ``np.load`` multiple times on the same file handle,
+            if all data has already been read
+
+        See Also
+        --------
+        save, savez, savez_compressed, loadtxt
+        memmap : Create a memory-map to an array stored in a file on disk.
+        lib.format.open_memmap : Create or load a memory-mapped ``.npy`` file.
+
+        Notes
+        -----
+        - If the file contains pickle data, then whatever object is stored
+          in the pickle is returned.
+        - If the file is a ``.npy`` file, then a single array is returned.
+        - If the file is a ``.npz`` file, then a dictionary-like object is
+          returned, containing ``{filename: array}`` key-value pairs, one for
+          each file in the archive.
+        - If the file is a ``.npz`` file, the returned value supports the
+          context manager protocol in a similar fashion to the open function::
+
+            with load('foo.npz') as data:
+                a = data['a']
+
+          The underlying file descriptor is closed when exiting the 'with'
+          block.
+
+        Examples
+        --------
+        >>> import numpy as np
+
+        Store data to disk, and load it again:
+
+        >>> np.save('/tmp/123', np.array([[1, 2, 3], [4, 5, 6]]))
+        >>> np.load('/tmp/123.npy')
+        array([[1, 2, 3],
+               [4, 5, 6]])
+
+        Store compressed data to disk, and load it again:
+
+        >>> a=np.array([[1, 2, 3], [4, 5, 6]])
+        >>> b=np.array([1, 2])
+        >>> np.savez('/tmp/123.npz', a=a, b=b)
+        >>> data = np.load('/tmp/123.npz')
+        >>> data['a']
+        array([[1, 2, 3],
+               [4, 5, 6]])
+        >>> data['b']
+        array([1, 2])
+        >>> data.close()
+
+        Mem-map the stored array, and then access the second row
+        directly from disk:
+
+        >>> X = np.load('/tmp/123.npy', mmap_mode='r')
+        >>> X[1, :]
+        memmap([4, 5, 6])
+
+        """
+        if encoding not in ('ASCII', 'latin1', 'bytes'):
+            # The 'encoding' value for pickle also affects what encoding
+            # the serialized binary data of NumPy arrays is loaded
+            # in. Pickle does not pass on the encoding information to
+            # NumPy. The unpickling code in numpy._core.multiarray is
+            # written to assume that unicode data appearing where binary
+            # should be is in 'latin1'. 'bytes' is also safe, as is 'ASCII'.
+            #
+            # Other encoding values can corrupt binary data, and we
+            # purposefully disallow them. For the same reason, the errors=
+            # argument is not exposed, as values other than 'strict'
+            # result can similarly silently corrupt numerical data.
+            raise ValueError("encoding must be 'ASCII', 'latin1', or 'bytes'")
+
+        pickle_kwargs = {'encoding': encoding, 'fix_imports': fix_imports}
+
+        with contextlib.ExitStack() as stack:
+            if hasattr(file, 'read'):
+                fid = file
+                own_fid = False
+            else:
+>               fid = stack.enter_context(open(os.fspath(file), "rb"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '<USER_DIRECTORY>\\Projects\\Young-Dawgs-VSCode\\experiments\\pipeline_v0.5\\manifold_qualification\\run_001\\code_snapshot\\experiments\\pipeline_v0.4.1\\resolution_validation\\design_000\\seed_000\\1024\\microstructure.npy'
+
+.venv\Lib\site-packages\numpy\lib\_npyio_impl.py:454: FileNotFoundError
+______________ test_historical_exact_source_hashes_remain_frozen ______________
+
+    def test_historical_exact_source_hashes_remain_frozen():
+        import json
+        root=Path(__file__).resolve().parents[1]
+>       protocol=json.loads((root/'experiments/pipeline_v0.5/baseline_vectorization/run_003/protocol.json').read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments\pipeline_v0.5\manifold_qualification\run_001\code_snapshot\tests\test_manifold_qualification.py:237:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<USER_DIRECTORY>/Projects/Young-Dawgs-VSCode/experiments/pipeline_v0.5/manifold_qualification/run_001/code_snapshot/experiments/pipeline_v0.5/baseline_vectorization/run_003/protocol.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<USER_DIRECTORY>\\Projects\\Young-Dawgs-VSCode\\experiments\\pipeline_v0.5\\manifold_qualification\\run_001\\code_snapshot\\experiments\\pipeline_v0.5\\baseline_vectorization\\run_003\\protocol.json'
+
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+_________ test_original_failure_saved_coordinates_and_versioned_gate __________
+
+    def test_original_failure_saved_coordinates_and_versioned_gate():
+>       root=Path(__file__).resolve().parents[1];p=root/'experiments/pipeline_v0.5/scientific_validation/run_001/parameter_holdouts/design_004_seed_001';g=shapely.from_wkb((p/'G2.wkb').read_bytes());model=BoundaryModel(g);ids=np.array([9,10,11,12]);w=chord_width_gate(model,8,ids,model.xy[8][ids],SETTINGS)
+                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments\pipeline_v0.5\scientific_requalification\run_001\algorithm_version\tests\test_feature_protection_v2.py:145:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:777: in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<USER_DIRECTORY>/Projects/Young-Dawgs-VSCode/experiments/pipeline_v0.5/scientific_requalification/run_001/algorithm_version/experiments/pipeline_v0.5/scientific_validation/run_001/parameter_holdouts/design_004_seed_001/G2.wkb')
+mode = 'rb', buffering = 0, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<USER_DIRECTORY>\\Projects\\Young-Dawgs-VSCode\\experiments\\pipeline_v0.5\\scientific_requalification\\run_001\\algorithm_version\\experiments\\pipeline_v0.5\\scientific_validation\\run_001\\parameter_holdouts\\design_004_seed_001\\G2.wkb'
+
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+______ test_saved_ordinary_and_regularized_sources_and_historical_hashes ______
+
+    def test_saved_ordinary_and_regularized_sources_and_historical_hashes():
+        for name in ('design_000_seed_000','design_009_seed_001'):
+>           f=load_fixture(ROOT,CONFIG,name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments\pipeline_v0.5\simplification_sensitivity\run_001\code_snapshot\tests\test_simplification_sensitivity.py:155:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+metamaterial_eval\geometry\sensitivity\sources.py:17: in load_fixture
+    expected={r['path']:r.get('sha256') for r in json.loads((study/'verification/new_files.json').read_text())['new_files']}
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<USER_DIRECTORY>/Projects/Young-Dawgs-VSCode/experiments/pipeline_v0.5/simplification_sensitivity/run_001/code_snapshot/experiments/pipeline_v0.5/manifold_qualification/run_001/verification/new_files.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<USER_DIRECTORY>\\Projects\\Young-Dawgs-VSCode\\experiments\\pipeline_v0.5\\simplification_sensitivity\\run_001\\code_snapshot\\experiments\\pipeline_v0.5\\manifold_qualification\\run_001\\verification\\new_files.json'
+
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+______ test_saved_ordinary_and_regularized_sources_and_historical_hashes ______
+
+    def test_saved_ordinary_and_regularized_sources_and_historical_hashes():
+        for name in ('design_000_seed_000','design_009_seed_001'):
+>           f=load_fixture(ROOT,CONFIG,name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments\pipeline_v0.5\simplification_sensitivity\run_002\code_snapshot\tests\test_simplification_sensitivity.py:155:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+metamaterial_eval\geometry\sensitivity\sources.py:17: in load_fixture
+    expected={r['path']:r.get('sha256') for r in json.loads((study/'verification/new_files.json').read_text())['new_files']}
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<USER_DIRECTORY>/Projects/Young-Dawgs-VSCode/experiments/pipeline_v0.5/simplification_sensitivity/run_002/code_snapshot/experiments/pipeline_v0.5/manifold_qualification/run_001/verification/new_files.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<USER_DIRECTORY>\\Projects\\Young-Dawgs-VSCode\\experiments\\pipeline_v0.5\\simplification_sensitivity\\run_002\\code_snapshot\\experiments\\pipeline_v0.5\\manifold_qualification\\run_001\\verification\\new_files.json'
+
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+__________ test_default_workflow_detects_clones_and_ignored_controls __________
+
+tmp_path = WindowsPath('<USER_DIRECTORY>/AppData/Local/Temp/pytest-of-sd22446/pytest-253/test_default_workflow_detects_0')
+
+    def test_default_workflow_detects_clones_and_ignored_controls(tmp_path):
+        run = prepare(tmp_path)
+        m = resume_exploration(run)
+        assert m["status"] == "WAITING_FOR_LLM"
+        (run / "response.txt").write_bytes(("\ufeff```python\r\n" + CONSTANT_GENERATOR.replace('\n', '\r\n') + "```\r\n").encode('utf-8'))
+        with pytest.raises(ValueError, match="NOT sandboxed"):
+            resume_exploration(run)
+        m = resume_exploration(run, execute=True)
+>       assert m["status"] == "COMPLETE"
+E       AssertionError: assert 'FAILED' == 'COMPLETE'
+E
+E         - COMPLETE
+E         + FAILED
+
+tests\test_pipeline_exploration.py:66: AssertionError
+_______________ TestValidityRule.test_valid_with_small_islands ________________
+
+self = <validation.test_evaluator.TestValidityRule object at 0x0000018D0D450A50>
+
+    def test_valid_with_small_islands(self) -> None:
+        image = spanning_cross()
+        image[1, 1] = 1
+>       assert EVALUATOR.structure_is_valid(EVALUATOR.basic_metrics(image))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluator_under_test' has no attribute 'structure_is_valid'
+
+validation\test_evaluator.py:158: AttributeError
+_________ TestValidityRule.test_invalid_at_about_95_percent_connected _________
+
+self = <validation.test_evaluator.TestValidityRule object at 0x0000018D0D450B90>
+
+    def test_invalid_at_about_95_percent_connected(self) -> None:
+        image = spanning_cross()
+        # Cross has 97 pixels; five isolated pixels give 97/102 = 0.95098.
+        for coordinate in ((1, 1), (3, 3), (5, 5), (7, 7), (9, 9)):
+            image[coordinate] = 1
+        metrics = EVALUATOR.basic_metrics(image)
+        assert metrics["f_largest"] == pytest.approx(97 / 102)
+>       assert not EVALUATOR.structure_is_valid(metrics)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluator_under_test' has no attribute 'structure_is_valid'
+
+validation\test_evaluator.py:167: AttributeError
+_________ TestValidityRule.test_invalid_when_one_direction_is_missing _________
+
+self = <validation.test_evaluator.TestValidityRule object at 0x0000018D0D3D1F30>
+
+    def test_invalid_when_one_direction_is_missing(self) -> None:
+        image = np.zeros((64, 64), dtype=np.uint8)
+        image[30:34, :] = 1
+        metrics = EVALUATOR.basic_metrics(image)
+        assert metrics["f_largest"] == 1.0
+>       assert not EVALUATOR.structure_is_valid(metrics)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluator_under_test' has no attribute 'structure_is_valid'
+
+validation\test_evaluator.py:174: AttributeError
+_____________ TestValidityRule.test_exact_threshold_is_inclusive ______________
+
+self = <validation.test_evaluator.TestValidityRule object at 0x0000018D0D3D2060>
+
+    def test_exact_threshold_is_inclusive(self) -> None:
+        image = spanning_cross()
+        image[23, 23] = 1  # adjacent to the cross: main component is now 98
+        image[1, 1] = 1
+        image[3, 3] = 1
+        metrics = EVALUATOR.basic_metrics(image)
+        assert metrics["f_largest"] == 0.98
+>       assert EVALUATOR.structure_is_valid(metrics)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluator_under_test' has no attribute 'structure_is_valid'
+
+validation\test_evaluator.py:183: AttributeError
+______________ TestValidityRule.test_below_threshold_is_invalid _______________
+
+self = <validation.test_evaluator.TestValidityRule object at 0x0000018D0D37AE70>
+
+    def test_below_threshold_is_invalid(self) -> None:
+        image = spanning_cross()
+        image[3, 3] = 1
+        image[5, 5] = 1
+        metrics = EVALUATOR.basic_metrics(image)
+        assert metrics["f_largest"] == pytest.approx(97 / 99)
+        assert metrics["f_largest"] < 0.98
+>       assert not EVALUATOR.structure_is_valid(metrics)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluator_under_test' has no attribute 'structure_is_valid'
+
+validation\test_evaluator.py:192: AttributeError
+_____ TestLocalDimensions.test_uniform_bar_calibrates_to_nominal_width[4] _____
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D450E10>
+width = 4
+
+    @pytest.mark.parametrize("width", [2, 4, 8, 16])
+    def test_uniform_bar_calibrates_to_nominal_width(self, width: int) -> None:
+        image = np.zeros((128, 128), dtype=np.uint8)
+        start = 64 - width // 2
+        image[start : start + width, 10:118] = 1
+        values = EVALUATOR.local_dimensions(image)["strut_diameters"]
+>       assert float(np.median(values)) == pytest.approx(width, abs=1.0)
+E       assert 2.0 == 4 � 1
+E
+E         comparison failed
+E         Obtained: 2.0
+E         Expected: 4 � 1
+
+validation\test_evaluator.py:202: AssertionError
+_____ TestLocalDimensions.test_uniform_bar_calibrates_to_nominal_width[8] _____
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D3D2190>
+width = 8
+
+    @pytest.mark.parametrize("width", [2, 4, 8, 16])
+    def test_uniform_bar_calibrates_to_nominal_width(self, width: int) -> None:
+        image = np.zeros((128, 128), dtype=np.uint8)
+        start = 64 - width // 2
+        image[start : start + width, 10:118] = 1
+        values = EVALUATOR.local_dimensions(image)["strut_diameters"]
+>       assert float(np.median(values)) == pytest.approx(width, abs=1.0)
+E       assert 4.0 == 8 � 1
+E
+E         comparison failed
+E         Obtained: 4.0
+E         Expected: 8 � 1
+
+validation\test_evaluator.py:202: AssertionError
+____ TestLocalDimensions.test_uniform_bar_calibrates_to_nominal_width[16] _____
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D3D22C0>
+width = 16
+
+    @pytest.mark.parametrize("width", [2, 4, 8, 16])
+    def test_uniform_bar_calibrates_to_nominal_width(self, width: int) -> None:
+        image = np.zeros((128, 128), dtype=np.uint8)
+        start = 64 - width // 2
+        image[start : start + width, 10:118] = 1
+        values = EVALUATOR.local_dimensions(image)["strut_diameters"]
+>       assert float(np.median(values)) == pytest.approx(width, abs=1.0)
+E       assert 8.0 == 16 � 1
+E
+E         comparison failed
+E         Obtained: 8.0
+E         Expected: 16 � 1
+
+validation\test_evaluator.py:202: AssertionError
+_____ TestLocalDimensions.test_bar_width_response_is_monotonic_and_linear _____
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D37B410>
+
+    def test_bar_width_response_is_monotonic_and_linear(self) -> None:
+        nominal = np.array([2.0, 4.0, 8.0, 16.0])
+        measured = []
+        for width in nominal.astype(int):
+            image = np.zeros((128, 128), dtype=np.uint8)
+            start = 64 - width // 2
+            image[start : start + width, 10:118] = 1
+            measured.append(
+                np.median(EVALUATOR.local_dimensions(image)["strut_diameters"])
+            )
+        measured_array = np.asarray(measured)
+>       assert np.all(np.diff(measured_array) > 0)
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x0000018D5FA1F2F0>(array([0., 2., 4.]) > 0)
+E        +    where <function all at 0x0000018D5FA1F2F0> = np.all
+E        +    and   array([0., 2., 4.]) = <function diff at 0x0000018D5FB439F0>(array([2., 2., 4., 8.]))
+E        +      where <function diff at 0x0000018D5FB439F0> = np.diff
+
+validation\test_evaluator.py:216: AssertionError
+_______ TestLocalDimensions.test_mixed_width_p10_tracks_thinner_feature _______
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D3DA9C0>
+
+    def test_mixed_width_p10_tracks_thinner_feature(self) -> None:
+        image = np.zeros((128, 128), dtype=np.uint8)
+        image[20:24, 10:118] = 1
+        image[80:90, 10:118] = 1
+        values = EVALUATOR.local_dimensions(image)["strut_diameters"]
+        assert 4.0 <= float(np.mean(values)) <= 10.0
+>       assert float(np.percentile(values, 10)) == pytest.approx(4.0, abs=1.0)
+E       assert 2.0 == 4.0 � 1
+E
+E         comparison failed
+E         Obtained: 2.0
+E         Expected: 4.0 � 1
+
+validation\test_evaluator.py:226: AssertionError
+______ TestLocalDimensions.test_circular_pore_calibrates_to_diameter[5] _______
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D475050>
+radius = 5
+
+    @pytest.mark.parametrize("radius", [5, 10, 20])
+    def test_circular_pore_calibrates_to_diameter(self, radius: int) -> None:
+        values = EVALUATOR.local_dimensions(
+            disk_void(128, radius)
+        )["pore_diameters"]
+>       assert values.size == 1
+E       assert 81 == 1
+E        +  where 81 = array([ 2.        ,  2.        ,  2.        ,  2.        ,  2.82842712,\n        2.        ,  2.        ,  2.        , ...  2.        ,  2.        ,\n        2.        ,  2.82842712,  2.        ,  2.        ,  2.        ,\n        2.        ]).size
+
+validation\test_evaluator.py:241: AssertionError
+______ TestLocalDimensions.test_circular_pore_calibrates_to_diameter[10] ______
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D475250>
+radius = 10
+
+    @pytest.mark.parametrize("radius", [5, 10, 20])
+    def test_circular_pore_calibrates_to_diameter(self, radius: int) -> None:
+        values = EVALUATOR.local_dimensions(
+            disk_void(128, radius)
+        )["pore_diameters"]
+>       assert values.size == 1
+E       assert 317 == 1
+E        +  where 317 = array([ 2.        ,  2.        ,  2.        ,  2.        ,  2.        ,\n        2.82842712,  2.        ,  2.        , ...  2.        ,\n        2.        ,  2.82842712,  2.        ,  2.        ,  2.        ,\n        2.        ,  2.        ]).size
+
+validation\test_evaluator.py:241: AssertionError
+______ TestLocalDimensions.test_circular_pore_calibrates_to_diameter[20] ______
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D446300>
+radius = 20
+
+    @pytest.mark.parametrize("radius", [5, 10, 20])
+    def test_circular_pore_calibrates_to_diameter(self, radius: int) -> None:
+        values = EVALUATOR.local_dimensions(
+            disk_void(128, radius)
+        )["pore_diameters"]
+>       assert values.size == 1
+E       assert 1257 == 1
+E        +  where 1257 = array([2., 2., 2., ..., 2., 2., 2.], shape=(1257,)).size
+
+validation\test_evaluator.py:241: AssertionError
+__________ TestLocalDimensions.test_two_pores_are_weighted_per_pore ___________
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D4464E0>
+
+    def test_two_pores_are_weighted_per_pore(self) -> None:
+        image = np.ones((160, 160), dtype=np.uint8)
+        yy, xx = np.ogrid[:160, :160]
+        image[(yy - 50) ** 2 + (xx - 50) ** 2 <= 5**2] = 0
+        image[(yy - 105) ** 2 + (xx - 105) ** 2 <= 15**2] = 0
+        values = np.sort(EVALUATOR.local_dimensions(image)["pore_diameters"])
+>       assert values.size == 2
+E       assert 790 == 2
+E        +  where 790 = array([ 2.        ,  2.        ,  2.        ,  2.        ,  2.        ,\n        2.        ,  2.        ,  2.        , ...488798, 27.78488798, 27.78488798, 27.78488798,\n       28.0713377 , 28.0713377 , 28.0713377 , 28.0713377 , 30.06659276]).size
+
+validation\test_evaluator.py:250: AssertionError
+__ TestLocalDimensions.test_open_edge_void_is_excluded_from_pore_population ___
+
+self = <validation.test_evaluator.TestLocalDimensions object at 0x0000018D0D45F230>
+
+    def test_open_edge_void_is_excluded_from_pore_population(self) -> None:
+        image = np.ones((64, 64), dtype=np.uint8)
+        image[20:44, :20] = 0
+        values = EVALUATOR.local_dimensions(image)["pore_diameters"]
+>       assert values.size == 0
+E       assert 480 == 0
+E        +  where 480 = array([ 2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,\n        2.,  2.,  2.,  2.,  2.,  2.,  2.,  4.,...,  4.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,\n        2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.,  2.]).size
+
+validation\test_evaluator.py:259: AssertionError
+________________ TestLinealPath.test_directional_bar_response _________________
+
+self = <validation.test_evaluator.TestLinealPath object at 0x0000018D0D3D2650>
+
+    def test_directional_bar_response(self) -> None:
+        horizontal = np.zeros((64, 64), dtype=np.uint8)
+        horizontal[30:34, :] = 1
+        vertical = horizontal.T.copy()
+>       horizontal_curves = EVALUATOR.lineal_path_periodic_directional(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            horizontal, 12
+        )
+E       AttributeError: module 'evaluator_under_test' has no attribute 'lineal_path_periodic_directional'
+
+validation\test_evaluator.py:321: AttributeError
+_______ TestLinealPath.test_broken_bar_reduces_full_segment_probability _______
+
+self = <validation.test_evaluator.TestLinealPath object at 0x0000018D0D3D2780>
+
+    def test_broken_bar_reduces_full_segment_probability(self) -> None:
+        continuous = np.zeros((64, 64), dtype=np.uint8)
+        continuous[30:34, :] = 1
+        broken = continuous.copy()
+        broken[:, 32] = 0
+>       full = EVALUATOR.lineal_path_periodic_directional(continuous, 20)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluator_under_test' has no attribute 'lineal_path_periodic_directional'
+
+validation\test_evaluator.py:333: AttributeError
+_ TestSampleDiscoveryAndCleaning.test_discovery_is_npy_only_natural_and_audited _
+
+self = <validation.test_evaluator.TestSampleDiscoveryAndCleaning object at 0x0000018D0D4516D0>
+tmp_path = WindowsPath('<USER_DIRECTORY>/AppData/Local/Temp/pytest-of-sd22446/pytest-253/test_discovery_is_npy_only_nat0')
+
+    def test_discovery_is_npy_only_natural_and_audited(self, tmp_path: Path) -> None:
+        array = np.zeros((8, 8), dtype=np.uint8)
+        np.save(tmp_path / "sample_001.npy", array)
+        np.save(tmp_path / "sample_000.npy", array)
+        np.save(tmp_path / "sample_000_copy.npy", array)
+        (tmp_path / "sample_002.png").write_bytes(b"plot")
+        (tmp_path / "notes.txt").write_text("notes", encoding="utf-8")
+        (tmp_path / "subfolder").mkdir()
+        discovered = EVALUATOR.find_samples(tmp_path)
+        assert [path.name for path in discovered] == [
+            "sample_000.npy",
+            "sample_000_copy.npy",
+            "sample_001.npy",
+        ]
+>       audit = EVALUATOR.audit_sample_seeds(discovered, expected_seeds=range(3))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluator_under_test' has no attribute 'audit_sample_seeds'
+
+validation\test_evaluator.py:368: AttributeError
+__________ TestEnsembleStatistics.test_population_standard_deviation __________
+
+self = <validation.test_evaluator.TestEnsembleStatistics object at 0x0000018D0D451950>
+
+    def test_population_standard_deviation(self) -> None:
+        records = [{"phi_s": value} for value in (0.2, 0.4, 0.6)]
+        summary = EVALUATOR.metric_summary(records, "phi_s")
+        assert summary["mean"] == pytest.approx(0.4)
+>       assert summary["std"] == pytest.approx(0.16329931618554522)
+E       assert 0.19999999999999998 == 0.16329931618554522 � 1.6e-07
+E
+E         comparison failed
+E         Obtained: 0.19999999999999998
+E         Expected: 0.16329931618554522 � 1.6e-07
+
+validation\test_evaluator.py:421: AssertionError
+_______ TestCopyDetection.test_transformation_aware_ordering_and_flags ________
+
+self = <validation.test_evaluator.TestCopyDetection object at 0x0000018D0D451BD0>
+
+    def test_transformation_aware_ordering_and_flags(self) -> None:
+        rng = np.random.default_rng(31)
+        target = (rng.random((64, 64)) < 0.37).astype(np.uint8)
+        noisy = target.copy().ravel()
+        changed = rng.choice(noisy.size, size=int(0.01 * noisy.size), replace=False)
+        noisy[changed] = 1 - noisy[changed]
+        cases = {
+            "exact": target,
+            "shifted": np.roll(target, (5, 9), axis=(0, 1)),
+            "rotated": np.rot90(target),
+            "mirrored": np.fliplr(target),
+            "one_percent_noise": noisy.reshape(target.shape),
+            "unrelated": (rng.random(target.shape) < 0.37).astype(np.uint8),
+        }
+        results = {
+>           name: EVALUATOR.transformation_aware_similarity(sample, target)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            for name, sample in cases.items()
+        }
+E       AttributeError: module 'evaluator_under_test' has no attribute 'transformation_aware_similarity'
+
+validation\test_evaluator.py:485: AttributeError
+=========================== short test summary info ===========================
+FAILED experiments/pipeline_v0.5/baseline_vectorization/run_003/code_snapshot/tests/test_geometry_exact.py::test_real_1024_sources_and_expected_blocker
+FAILED experiments/pipeline_v0.5/manifold_qualification/run_001/code_snapshot/tests/test_geometry_exact.py::test_real_1024_sources_and_expected_blocker
+FAILED experiments/pipeline_v0.5/manifold_qualification/run_001/code_snapshot/tests/test_manifold_qualification.py::test_real_primary_contact_and_pass_through
+FAILED experiments/pipeline_v0.5/manifold_qualification/run_001/code_snapshot/tests/test_manifold_qualification.py::test_historical_exact_source_hashes_remain_frozen
+FAILED experiments/pipeline_v0.5/scientific_requalification/run_001/algorithm_version/tests/test_feature_protection_v2.py::test_original_failure_saved_coordinates_and_versioned_gate
+FAILED experiments/pipeline_v0.5/simplification_sensitivity/run_001/code_snapshot/tests/test_simplification_sensitivity.py::test_saved_ordinary_and_regularized_sources_and_historical_hashes
+FAILED experiments/pipeline_v0.5/simplification_sensitivity/run_002/code_snapshot/tests/test_simplification_sensitivity.py::test_saved_ordinary_and_regularized_sources_and_historical_hashes
+FAILED tests/test_pipeline_exploration.py::test_default_workflow_detects_clones_and_ignored_controls
+FAILED validation/test_evaluator.py::TestValidityRule::test_valid_with_small_islands
+FAILED validation/test_evaluator.py::TestValidityRule::test_invalid_at_about_95_percent_connected
+FAILED validation/test_evaluator.py::TestValidityRule::test_invalid_when_one_direction_is_missing
+FAILED validation/test_evaluator.py::TestValidityRule::test_exact_threshold_is_inclusive
+FAILED validation/test_evaluator.py::TestValidityRule::test_below_threshold_is_invalid
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_uniform_bar_calibrates_to_nominal_width[4]
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_uniform_bar_calibrates_to_nominal_width[8]
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_uniform_bar_calibrates_to_nominal_width[16]
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_bar_width_response_is_monotonic_and_linear
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_mixed_width_p10_tracks_thinner_feature
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_circular_pore_calibrates_to_diameter[5]
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_circular_pore_calibrates_to_diameter[10]
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_circular_pore_calibrates_to_diameter[20]
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_two_pores_are_weighted_per_pore
+FAILED validation/test_evaluator.py::TestLocalDimensions::test_open_edge_void_is_excluded_from_pore_population
+FAILED validation/test_evaluator.py::TestLinealPath::test_directional_bar_response
+FAILED validation/test_evaluator.py::TestLinealPath::test_broken_bar_reduces_full_segment_probability
+FAILED validation/test_evaluator.py::TestSampleDiscoveryAndCleaning::test_discovery_is_npy_only_natural_and_audited
+FAILED validation/test_evaluator.py::TestEnsembleStatistics::test_population_standard_deviation
+FAILED validation/test_evaluator.py::TestCopyDetection::test_transformation_aware_ordering_and_flags
+28 failed, 1536 passed in 104.10s (0:01:44)
