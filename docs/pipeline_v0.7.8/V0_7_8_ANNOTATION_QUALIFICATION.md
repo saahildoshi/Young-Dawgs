@@ -1,0 +1,5 @@
+# Native phase annotation qualification
+
+The evaluator arrays exactly reproduce the source masks. Author-provided circles around detected centers approximate transverse fiber profiles. Void markings come from an intensity threshold. The four recorded compositions include a broad spread of fiber area and nearly an order of magnitude of void count. Source labels and boundary-censored features are preserved.
+
+The annotation overlays show bright fiber cross-sections and selected dark voids. Some dark features in F1_EXT_02 and F1_EXT_04 remain labeled as solid in the native masks. Only the source annotation defines the numerical geometry. Overlay pixels and display scaling are separate from the native inputs. A one-pixel boundary perturbation measures descriptor sensitivity in the evaluator without changing the primary arrays or generator counts. Independent corrected contours are unavailable. [Review montage](../../experiments/pipeline_v0.7.8/run_001/annotation_qualification/F1_SOURCE_AND_ANNOTATION_REVIEW.png)
