@@ -1,0 +1,4098 @@
+# YOUNG DAWGS — PIPELINE v0.7.8
+# Independent Microscopy Validation, Generator Generalization, and Mechanical Reconstruction
+# External Reference Fields | Conventional Structural Calibration | LLM-Assisted Generator Adaptation
+# Numerical Verification | Structure–Property Relationships | Manuscript-Grade Research
+# ANSYS Mechanical APDL 2024 R1
+
+---
+
+# 1. ROLE AND MISSION
+
+You are acting as a senior computational materials researcher, statistical microstructure characterization specialist, composite micromechanics engineer, finite-element analyst, scientific experimental-design researcher, materials inverse-design specialist, and research software engineer.
+
+You are continuing the Young Dawgs research project under Dr. Xianqiao Wang.
+
+The long-term objective is to develop a scientifically defensible research project capable of supporting a peer-reviewed publication.
+
+Implement and execute:
+
+**Pipeline v0.7.8 — Independent Microscopy Validation, Generator Generalization, and Mechanical Reconstruction.**
+
+The project has already demonstrated:
+
+- Procedural generation of porous mechanical metamaterials.
+- LLM generation of stochastic microstructures from real microscopy references.
+- Quantitative structural reconstruction.
+- Verified native finite-element mechanical evaluation.
+- Numerical mechanical optimization through LLM-authored generator revisions.
+- Morphology-constrained inverse design.
+- Randomized matched comparisons of mechanical-feedback and no-feedback LLM revisions.
+- Fixed parametric inverse design.
+- Conventional numerical optimizer comparisons.
+- Mechanical inverse design across P3 and F1 composite families.
+- Joint vertical and horizontal apparent stiffness matching.
+
+However, the research continues to have three important limitations:
+
+1. Most methodological development has been based on two selected microscopy fields.
+2. The additional benefit of measured mechanical feedback remains unresolved.
+3. Small differences between optimization methods can be comparable to or smaller than observed finite-element mesh sensitivity.
+
+The next milestone must address the first and third limitations directly.
+
+**Do not conduct another routine replication of the mechanical-feedback experiment.**
+
+Instead:
+
+1. Authenticate additional microscopy fields.
+2. Establish their actual specimen and imaging provenance.
+3. Determine whether the existing generative representations transfer to new fields.
+4. Compare conventional descriptor-based calibration against genuine LLM-assisted generator adaptation.
+5. Evaluate structural reconstruction and mechanical reconstruction separately.
+6. Strengthen finite-element numerical verification.
+7. Determine which structural descriptors are associated with mechanical reconstruction accuracy.
+8. Produce reproducible independent-validation evidence suitable for manuscript integration.
+
+This is a publication-oriented scientific validation milestone.
+
+Do not work on presentations, slides, new STL files, or fabrication.
+
+---
+
+# 2. PRIMARY SCIENTIFIC QUESTIONS
+
+Investigate the following research questions.
+
+## Question A — External-field generalization
+
+Can the procedural generative representations developed for P3 and F1 reconstruct previously unused microscopy fields belonging to their respective material families?
+
+## Question B — Representation transfer
+
+How much reconstruction accuracy is retained when an existing frozen generator is transferred to a new reference field without morphology recalibration?
+
+## Question C — Conventional structural calibration
+
+Can a conventional numerical method calibrate the existing generator's parameters using structural information from the new reference field?
+
+## Question D — LLM-assisted generative adaptation
+
+Can an LLM improve reconstruction accuracy by modifying or extending the underlying procedural generative representation?
+
+Does this capability provide measurable value beyond conventional parameter calibration?
+
+## Question E — Mechanical reconstruction
+
+Do stochastic structures generated from independent microscopy fields reproduce the apparent directional elastic response of those reference fields under the same numerical material model?
+
+## Question F — Structure–property relationships
+
+Which measured structural descriptors are associated with improved mechanical reconstruction accuracy?
+
+Does lower structural reconstruction error consistently correspond to lower mechanical reconstruction error?
+
+## Question G — Numerical reliability
+
+Which mechanical quantities are sufficiently stable under finite-element mesh refinement to support defensible publication-level conclusions?
+
+Keep these questions separate.
+
+Successful structural reconstruction does not automatically establish mechanical reconstruction.
+
+Successful mechanical reconstruction does not establish physical material calibration.
+
+Successful LLM adaptation does not automatically establish superiority over conventional parameter calibration.
+
+---
+
+# 3. AUTHORITATIVE PREVIOUS RESEARCH
+
+Read and authenticate the completed research through v0.7.7.
+
+Expected repository:
+
+`C:/Users/sd22446/Projects/Young-Dawgs-VSCode`
+
+Latest reported v0.7.7 release commit:
+
+`9fb73b9f`
+
+Resolve and record its full commit hash.
+
+Verify actual repository state and current HEAD.
+
+Do not assume that HEAD has remained unchanged since the last handoff.
+
+The completed v0.7.7 study reported:
+
+- Twelve frozen F1 design configurations.
+- Twenty-four genuine ordinary ChatGPT conversations.
+- One hundred twenty genuine model replies.
+- Twelve exact-start randomized IF/NF pairs.
+- Four development queries per optimization trajectory.
+- Three conventional optimization methods.
+- Seventy-two structurally qualified held-out F1 arrays.
+- Seventy-one complete X/Y mechanical response vectors.
+- Three hundred fifty-eight native source solves.
+- Three hundred fifty-eight independent native readbacks.
+- Approximately 341.80 GiB of logical raw native artifacts.
+- One thousand nine passing scoped software tests.
+- Six thousand eight hundred sixty-six authenticated final package hashes.
+
+The registered F1 targets were:
+
+- T1: Ey = 2078 MPa.
+- T2: Ey = 2078 MPa and Ex = 2063 MPa, equally weighted.
+
+The observed feedback effects were:
+
+| Task | Mean IF-minus-NF improvement | Exact two-sided p-value |
+|---|---:|---:|
+| T1 | −0.206 percentage points | 0.25000 |
+| T2 | +0.027 percentage points | 0.21875 |
+| Overall | −0.090 percentage points | 0.23193 |
+
+The proposed stiffness–stress task did not qualify because its competitive stress-metric separation was smaller than the registered numerical-sensitivity criterion.
+
+Reported quantities:
+
+- Competitive Q95 spread: 1.309%.
+- Paired refinement shift: 1.496%.
+
+The largest observed mesh-induced task-loss shift was approximately 2.289 percentage points.
+
+All study conversations were moved into Pipeline Tests during the feedback rounds. Conversation continuity was preserved, but potential project-context interference remained unresolved. No pairs qualified for the strict standalone sensitivity analysis.
+
+The correct scientific conclusion remains:
+
+`MECHANICAL_FEEDBACK_ADVANTAGE_NOT_ESTABLISHED`
+
+Verify all historical quantities from the actual research evidence before including them in manuscript materials.
+
+Do not retrospectively modify the completed v0.7.7 study.
+
+---
+
+# 4. HISTORICAL SCIENTIFIC FINDINGS TO PRESERVE
+
+The research has evolved through several distinct experimental stages.
+
+## v0.7.0
+
+Genuine LLM-generated stochastic reconstructions of real P3 and F1 microscopy fields.
+
+Image-only, descriptor-informed, and structural-feedback conditions were investigated.
+
+Structural accuracy and structural validity were measured.
+
+## v0.7.1
+
+Qualified native P3 mechanical characterization of reference and generated structures.
+
+Actual stress–strain curves were obtained.
+
+## v0.7.2
+
+LLM revisions approximately doubled apparent vertical stiffness.
+
+However, the revisions formed segmented reinforcement lanes that substantially departed from the intended reference-like morphology.
+
+Measured mechanical feedback did not outperform the matched no-feedback control.
+
+## v0.7.3
+
+Stronger morphology descriptors and feasibility constraints were developed.
+
+All forty historical lane-forming structures were detected.
+
+The experiment reached its registered target-feasibility stop before new LLM trials.
+
+## v0.7.4
+
+Same-conversation LLM target-property inverse design was restored.
+
+Actual F1 mechanics were established.
+
+Mechanical-feedback improvement remained inconclusive.
+
+## v0.7.5
+
+Randomized matched replication with twelve independent conversations and all-attempt failure scoring.
+
+The mechanical-feedback advantage remained unresolved.
+
+## v0.7.6
+
+Frozen P3 parametric inverse-design catalog.
+
+Two mechanical target tasks.
+
+Budget-matched conventional optimizer comparisons.
+
+No established mechanical-feedback advantage.
+
+## v0.7.7
+
+Frozen F1 parametric inverse-design catalog.
+
+Scalar and directional stiffness tasks.
+
+Explicit void mechanics and robust matrix stress measurements.
+
+No established mechanical-feedback advantage.
+
+The stiffness–stress optimization task remained unqualified.
+
+Do not combine these experiments into a single pooled treatment-effect estimate.
+
+Their objectives, representations, experimental conditions, numerical evaluators, and scoring conventions differ.
+
+---
+
+# 5. REQUIRED SCIENTIFIC DELIVERABLES
+
+Complete the following.
+
+## A. Independent microscopy reference dataset
+
+- Authenticated source dataset manifests.
+- Prospective reference-field selection.
+- Verified annotation provenance.
+- Specimen and image hierarchy.
+- Additional P3 reference fields.
+- Additional F1 reference fields.
+- Exact native phase counts.
+- Source-array identities.
+- Explicit independence classifications.
+
+## B. Generator generalization
+
+- Frozen-generator direct-transfer evaluation.
+- Composition-conditioned transfer where necessary.
+- Conventional descriptor-based parameter calibration.
+- Genuine LLM-assisted generator adaptation.
+- Independent held-out stochastic realizations.
+- Structural feasibility and diversity evaluation.
+
+## C. Mechanical reconstruction
+
+- Native reference mechanical responses.
+- Native generated-structure mechanical responses.
+- Both apparent loading directions.
+- Reference-relative modulus errors.
+- Directional stiffness errors.
+- Phase load-sharing diagnostics.
+- Robust phase-specific stress summaries.
+
+## D. Numerical verification
+
+- H1/H2/H3 comparisons on predetermined geometries.
+- Limited H4 verification if scientifically justified and computationally feasible.
+- Explicit identification of mechanically unresolved quantities.
+- Improved numerical-sensitivity reporting.
+
+## E. Materials-science analysis
+
+- Structural reconstruction versus mechanical reconstruction.
+- Descriptor–response associations.
+- Field-level and family-level generalization.
+- Generator reliability.
+- Conventional versus LLM adaptation comparison.
+- Explicit limitations related to specimen independence.
+
+## F. Publication materials
+
+- Verified literature update.
+- Manuscript-grade figures.
+- Complete experimental methods.
+- Evidence-grounded results and discussion.
+- Reproducibility package.
+- Data availability and redistribution assessment.
+- Paper-readiness audit.
+
+Do not substitute another large infrastructure-only milestone for actual experimental evidence.
+
+---
+
+# 6. PERMANENT GIT POLICY
+
+Create a descriptive Git commit after every coherent set of repository changes.
+
+Before beginning:
+
+1. Read `AGENTS.md` and applicable repository instructions.
+2. Inspect `git status`.
+3. Confirm the repository and branch.
+4. Record complete starting HEAD.
+5. Identify unrelated user modifications.
+6. Preserve all existing work.
+
+After each completed stage:
+
+1. Review the exact diff.
+2. Run relevant verification.
+3. Stage only intended changes.
+4. Create a descriptive Git commit.
+5. Record the complete hash.
+6. Verify working-tree status.
+
+Suggested commits:
+
+- `docs(research): register independent microscopy validation protocol`
+- `feat(data): authenticate additional P3 and F1 microscopy reference fields`
+- `test(data): verify specimen hierarchy and reject duplicate reference fields`
+- `feat(generator): expose composition-conditioned transfer interfaces`
+- `feat(calibration): implement conventional structural parameter calibration`
+- `feat(llm): capture genuine external-field generator adaptations`
+- `feat(mechanics): evaluate independent reference and reconstructed microstructures`
+- `test(mechanics): qualify cross-family mesh refinement diagnostics`
+- `feat(analysis): compare structural and mechanical reconstruction generalization`
+- `docs(research): deliver v0.7.8 independent validation and manuscript evidence`
+
+Do not push automatically.
+
+Do not force-push.
+
+Do not rewrite historical commits.
+
+Do not amend frozen research evidence.
+
+Do not delete historical native artifacts without explicit user authorization.
+
+---
+
+# 7. EXPERIMENT DIRECTORY AND ARTIFACT POLICY
+
+Create:
+
+`experiments/pipeline_v0.7.8/run_001/`
+
+`docs/pipeline_v0.7.8/`
+
+Use the configured `YD_ARTIFACT_ROOT` for large native mechanical outputs.
+
+Suggested organization:
+
+- `audit/`
+- `literature/`
+- `protocol/`
+- `source_dataset_inventory/`
+- `specimen_hierarchy/`
+- `field_selection/`
+- `p3_external_references/`
+- `f1_external_references/`
+- `annotation_qualification/`
+- `frozen_generator_transfer/`
+- `composition_conditioning/`
+- `descriptor_calibration/`
+- `llm_adaptation/`
+- `conversation_capture/`
+- `development_geometry/`
+- `heldout_geometry/`
+- `reference_mechanics/`
+- `generated_mechanics/`
+- `mesh_verification/`
+- `structure_property_analysis/`
+- `generalization_analysis/`
+- `manuscript_figures/`
+- `reproducibility/`
+- `validation/`
+- `summary/`
+
+Adapt these paths to existing repository conventions.
+
+Reuse the established evaluators, generation infrastructure, native solver launcher, independent readback system, mechanical cache, and resource monitoring.
+
+Do not rewrite existing research pipelines merely to introduce another generalized software architecture.
+
+---
+
+# 8. SOURCE DATASET AUTHENTICATION
+
+Identify and authenticate the original datasets underlying P3 and F1.
+
+## P3 source
+
+The existing P3 field is derived from the Safdar microscopy dataset associated with:
+
+`10.5281/zenodo.17315241`
+
+The previously used reference was a selected horizontally flipped SEM augmentation with a prepared 256 × 256 field.
+
+Verify the original archive structure, dataset version, image identities, annotations, and raw label definitions.
+
+The phase-5 chemistry has previously been provisional.
+
+Attempt to authenticate the raw phase-label mapping directly from the original dataset documentation.
+
+Do not invent phase chemistry if the original source does not establish it.
+
+## F1 source
+
+The existing F1 reference is derived from the Fernhout C/PEEK microscopy dataset associated with:
+
+`10.4121/bf11171a-1f57-4a8a-9768-757850d13665`
+
+The existing source field is:
+
+`Data set I/Original data set/Images/2_3_2_L_cut_128_15616.tif`
+
+Verify the original archive, image naming conventions, specimen information, annotation sources, and relevant documentation.
+
+The historical categorical F1 annotation contains approximately circular fiber outlines and thresholded void labels.
+
+Do not represent these as independently verified exact physical material interfaces.
+
+For both source datasets, record:
+
+- Dataset title.
+- Authors.
+- DOI.
+- Dataset version.
+- Associated publication.
+- Original archive filenames.
+- Original source URLs.
+- License and redistribution conditions.
+- Relevant documentation.
+- Archive and source-file hashes.
+
+Do not fabricate bibliographic or provenance records.
+
+---
+
+# 9. SPECIMEN IDENTITY AND SAMPLING HIERARCHY
+
+This is one of the most important publication requirements.
+
+Construct a source hierarchy wherever supported by actual metadata:
+
+`material_system → physical_specimen → section → original_micrograph → field_or_crop → augmentation`
+
+Not every dataset will provide every hierarchy level.
+
+Use explicit unknown values when metadata are unavailable.
+
+Distinguish the following.
+
+## A. Independent physical specimens
+
+Images derived from different authenticated physical specimens.
+
+These provide the strongest independent material validation.
+
+## B. Independent sections or original microscopy images
+
+Images from different sections or separate original micrographs.
+
+They may still come from the same physical specimen.
+
+## C. Nonoverlapping fields from one original micrograph
+
+These can provide useful within-image spatial validation.
+
+They are not independent physical specimens.
+
+## D. Overlapping fields
+
+These contain partially duplicated spatial information.
+
+Do not count them as independent reference-field observations in the primary validation.
+
+## E. Augmented images
+
+Rotations, reflections, flips, resized copies, and other transformations of an original image.
+
+These are not independent microscopy fields.
+
+Create a machine-readable provenance manifest containing the actual known relationships.
+
+Never infer independent specimen identity from different filenames alone.
+
+If the dataset lacks sufficient specimen-level metadata, state that limitation explicitly.
+
+Use terminology such as:
+
+- Independent-specimen validation.
+- Independent-original-micrograph validation.
+- Nonoverlapping within-micrograph validation.
+- Specimen identity unknown.
+
+Do not use these terms interchangeably.
+
+---
+
+# 10. DUPLICATE AND AUGMENTATION AUDIT
+
+Before selecting additional references:
+
+1. Inventory all eligible original microscopy files.
+2. Identify augmented dataset directories.
+3. Identify known relationships between originals and augmentations.
+4. Check exact file hashes.
+5. Check image-array hashes.
+6. Detect obvious transformed duplicates.
+7. Review crop coordinates where available.
+8. Check potential overlap with the original P3 and F1 references.
+
+Where appropriate, use transform-aware duplicate detection for:
+
+- Horizontal flips.
+- Vertical flips.
+- 90-degree rotations.
+- Exact or near-identical crops.
+
+Do not claim that a perceptual-hash difference establishes physical specimen independence.
+
+Automated image similarity is supplementary evidence.
+
+Specimen metadata and source provenance remain authoritative.
+
+Record all exclusions and reasons.
+
+The original P3 and F1 fields must remain outside the new external-field validation cohort.
+
+They may be retained as historical calibration or regression controls.
+
+---
+
+# 11. PROSPECTIVE REFERENCE-FIELD SELECTION
+
+The new fields must not be selected because they happen to produce favorable generator reconstruction or mechanical outcomes.
+
+Register the selection procedure before calculating new mechanical responses or evaluating generator adaptation performance.
+
+Preferred initial design:
+
+- Three to five additional P3 fields.
+- Three to five additional F1 fields.
+
+Prefer fields from distinct authenticated physical specimens when available.
+
+If the source datasets contain sufficient independent specimens, select across specimens before selecting multiple fields from the same specimen.
+
+Use a documented sampling rule.
+
+Examples:
+
+- Uniform random selection from eligible original images.
+- Stratified selection by authenticated specimen identity.
+- A fixed spatial sampling grid within eligible original micrographs.
+- A prospectively registered combination of these approaches.
+
+Record:
+
+- Eligible population.
+- Inclusion criteria.
+- Exclusion criteria.
+- Randomization algorithm.
+- Random seed.
+- Selected source identities.
+- Selected crop coordinates.
+- Rejected source identities and reasons.
+
+Do not inspect candidate mechanical moduli and then select fields that appear particularly easy to reconstruct.
+
+Do not choose all fields based on visual resemblance to the original reference.
+
+The purpose is to investigate actual transferability.
+
+---
+
+# 12. SOURCE ELIGIBILITY POLICY
+
+Before sampling, define scientifically reasonable source eligibility requirements.
+
+Potential requirements:
+
+- Original microscopy identity authenticated.
+- Correct material-family identity.
+- Usable native phase annotation or independently defensible annotation procedure.
+- Sufficient image area.
+- Appropriate image quality.
+- No duplicate or overlapping reference field.
+- Defined native phase semantics.
+- No severe annotation corruption.
+- No decorative overlays or scale-bar pixels contaminating the mechanical geometry.
+
+Do not exclude a field merely because:
+
+- Its phase fraction differs from the historical reference.
+- Its morphology is challenging.
+- Its expected stiffness is inconvenient.
+- The existing generator may reconstruct it poorly.
+
+Such variation is central to the validation question.
+
+Mechanical topology restrictions may be required for particular mechanical models.
+
+However, retain mechanically ineligible source fields in the source inventory with their documented disposition.
+
+Do not silently replace an inconvenient source with a favorable alternative.
+
+---
+
+# 13. INDEPENDENT-FIELD AVAILABILITY GATE
+
+Determine what level of validation is actually supported by the source datasets.
+
+Possible outcomes:
+
+## Outcome A
+
+Multiple independently authenticated physical specimens are available.
+
+Proceed with specimen-level external validation.
+
+## Outcome B
+
+Multiple original micrographs are available, but physical specimen identities are incomplete.
+
+Proceed with original-micrograph-level validation and explicitly limit specimen-level claims.
+
+## Outcome C
+
+Only one original microscopy image is usable, but several nonoverlapping fields can be extracted.
+
+Proceed with within-image spatial validation if scientifically useful.
+
+Do not call it independent-specimen generalization.
+
+## Outcome D
+
+No additional defensibly annotated reference fields are available.
+
+Document the blocker.
+
+Investigate whether the original authors provide additional usable annotations or whether another openly available, scientifically comparable microscopy dataset can be authenticated.
+
+A new dataset with different material processing, chemistry, or annotation methodology must be registered as a separate transfer domain.
+
+Do not silently substitute it into the original-family validation cohort.
+
+Do not fabricate independent specimens.
+
+---
+
+# 14. FIELD DIMENSIONS AND PHYSICAL SCALE
+
+Prefer 256 × 256 native-pixel fields for comparability with the completed generation studies.
+
+However, verify whether the original images have differing physical pixel scales or acquisition resolutions.
+
+Do not assume that equal pixel dimensions imply equal physical dimensions.
+
+For each field, record:
+
+- Original image resolution.
+- Prepared field dimensions.
+- Crop coordinates.
+- Physical pixel scale, if authenticated.
+- Whether any resizing occurred.
+- Whether any augmentation occurred.
+- Imaging modality.
+- Known specimen preparation information.
+
+Prefer extracting native-resolution fields without resampling.
+
+If resizing is required for a separate experimental condition:
+
+- Register the procedure.
+- Preserve the original image.
+- Document interpolation and annotation treatment.
+- Evaluate its effect on measured descriptors.
+
+Do not fabricate micrometer calibration.
+
+If scales differ or remain unknown, interpret the primary mechanical model as a normalized finite-domain numerical benchmark rather than a calibrated physical specimen comparison.
+
+---
+
+# 15. ANNOTATION PROVENANCE AND QUALIFICATION
+
+The quality of the reference annotation directly limits the scientific conclusions.
+
+For each new field, distinguish:
+
+- Native source-provided phase annotation.
+- Source-provided instance annotation.
+- Researcher-derived categorical annotation.
+- Threshold-based segmentation.
+- Approximate geometric fiber annotation.
+- Manually corrected annotation.
+- Unknown annotation provenance.
+
+Preserve source-provided annotations where available.
+
+If a consistent derived annotation procedure is required, freeze that procedure before comparing experimental methods.
+
+For F1:
+
+- Retain distinct matrix, fiber, and void labels.
+- Clearly identify approximate circular fiber annotation limitations.
+- Do not claim exact physical fiber boundaries from approximate circles.
+
+For P3:
+
+- Preserve authenticated raw phase IDs.
+- Document any derived matrix/reinforcement mapping.
+- Do not invent chemical interpretation.
+
+Where possible, conduct a limited annotation-quality assessment:
+
+- Source image and categorical overlay.
+- Ambiguous boundary regions.
+- Overlapping instance annotations.
+- Potential threshold artifacts.
+- Small-region sensitivity.
+- Phase-count consistency.
+
+Do not optimize annotation thresholds to obtain desired mechanical properties.
+
+If an annotation is too uncertain for a particular analysis, classify that limitation before running the comparison.
+
+---
+
+# 16. REFERENCE FIELD MANIFEST
+
+Create a manifest for every selected field.
+
+Suggested fields:
+
+- Reference ID.
+- Material family.
+- Dataset identity.
+- Dataset version.
+- Physical specimen ID or unknown.
+- Section ID or unknown.
+- Original microscopy image ID.
+- Original source path.
+- Source image SHA-256.
+- Native annotation SHA-256.
+- Prepared categorical array SHA-256.
+- Crop coordinates.
+- Field dimensions.
+- Physical pixel scale or unknown.
+- Annotation methodology.
+- Native phase labels.
+- Exact phase counts.
+- Structural descriptor values.
+- Independence classification.
+- Mechanical eligibility.
+- Licensing and redistribution status.
+
+Assign stable IDs, for example:
+
+- `P3_EXT_01`
+- `P3_EXT_02`
+- `F1_EXT_01`
+- `F1_EXT_02`
+
+Do not encode unsupported specimen independence into the reference ID.
+
+Freeze the selected reference manifest before experimental generator adaptation.
+
+---
+
+# 17. EXACT FIELD-SPECIFIC COMPOSITION
+
+The historical P3 reference has:
+
+- 20,731 reinforcement pixels.
+- 44,805 matrix pixels.
+
+The historical F1 reference has:
+
+- 34,585 matrix pixels.
+- 29,668 fiber pixels.
+- 1,283 void pixels.
+
+These counts apply to their original respective fields.
+
+**Do not impose these historical counts on every new microscopy reference.**
+
+For each external field, measure its actual native phase counts.
+
+Every accepted field-conditioned reconstruction should preserve that field's exact registered composition.
+
+For P3:
+
+- Exact matrix count.
+- Exact reinforcement count.
+
+For F1:
+
+- Exact matrix count.
+- Exact fiber count.
+- Exact void count.
+
+Use the correct field-specific counts in all applicable reconstruction conditions.
+
+This removes composition as a trivial explanation for mechanical differences between a new reference and its reconstructed ensembles.
+
+The evaluator must not repair generated phase counts.
+
+Any internal count correction must be part of the frozen generator implementation and must preserve the registered geometry requirements.
+
+---
+
+# 18. AUTHENTICATE THE EXISTING FROZEN GENERATORS
+
+For P3, identify and authenticate:
+
+`P3_PARAMETRIC_FROZEN_V076`
+
+For F1, identify and authenticate:
+
+`F1_PARAMETRIC_FROZEN_V077`
+
+Verify:
+
+- Exact source files.
+- Complete source hashes.
+- Existing parameter definitions.
+- Original calibration configuration.
+- Original design catalogs.
+- Source phase semantics.
+- Original composition constants.
+- Runtime limits.
+- Candidate-generation limits.
+- Existing morphology feasibility policies.
+
+Preserve both original frozen generators unchanged.
+
+Do not edit historical modules in place.
+
+The new experiment must distinguish between:
+
+1. Transfer of the existing representation.
+2. Calibration of its existing parameters.
+3. Actual modification of its underlying generative algorithm.
+
+These are not the same scientific intervention.
+
+---
+
+# 19. COMPOSITION-CONDITIONING ADAPTER
+
+The original frozen generators may contain hardcoded phase counts specific to the original reference fields.
+
+To support a scientifically fair external-field comparison, establish a minimal shared composition-conditioning interface where necessary.
+
+The purpose is to allow the existing representation to generate a prescribed field-specific phase composition without otherwise redesigning its morphology algorithm.
+
+Permitted changes may include:
+
+- Replacing fixed phase-count constants with input counts.
+- Generalizing existing bounded count-correction logic.
+- Passing the field dimensions through an explicit interface, if required.
+- Generalizing existing hardcoded composition-related calculations.
+
+Do not introduce new field-specific morphology parameters during this preparation.
+
+Do not tune the composition-conditioning adapter using external-field mechanical outcomes.
+
+Verify that the adapter reproduces the historical generator behavior when supplied with the original composition and parameters, where exact reproduction is technically achievable.
+
+If exact historical replay changes:
+
+- Identify the reason.
+- Quantify the difference.
+- Preserve the original generator.
+- Do not claim the adaptation is behaviorally identical.
+
+Create new versioned source identities.
+
+Suggested:
+
+- `P3_COMPOSITION_CONDITIONED_TRANSFER_V078`
+- `F1_COMPOSITION_CONDITIONED_TRANSFER_V078`
+
+Document that these are researcher-prepared shared adapters.
+
+They are not genuine new ChatGPT responses.
+
+---
+
+# 20. THREE PRIMARY RECONSTRUCTION CONDITIONS
+
+For every eligible external reference, evaluate three primary reconstruction strategies.
+
+## A — Frozen-representation transfer
+
+Use the existing generator representation with its original baseline-like morphology parameters.
+
+Permit only the shared field-specific composition conditioning described above.
+
+Do not calibrate morphology parameters to the new reference.
+
+Do not expose new reference morphology statistics to the generation algorithm beyond what is required for composition and common validity.
+
+This tests how well the existing generative representation transfers without new morphology calibration.
+
+Label this condition accurately as:
+
+`A_COMPOSITION_CONDITIONED_TRANSFER`
+
+It is not completely unchanged zero-shot transfer if the original generator required composition conditioning.
+
+## B — Conventional descriptor-based calibration
+
+Use the same shared generator representation.
+
+Permit adjustment of its existing registered morphology parameters.
+
+Use measured structural descriptors from the new reference as the calibration objective.
+
+Do not rewrite the underlying generative algorithm.
+
+Do not use measured target mechanical responses during calibration.
+
+Label:
+
+`B_CONVENTIONAL_STRUCTURAL_CALIBRATION`
+
+## C — LLM-assisted generator adaptation
+
+Provide a genuine ordinary ChatGPT conversation with:
+
+- The common generator source.
+- New reference structural information.
+- Field-specific phase counts.
+- Relevant source morphology context.
+- Allowed procedural constraints.
+
+Permit the LLM to modify the underlying generative representation or its parameterization.
+
+Use a registered structural-development feedback round where applicable.
+
+Do not provide target mechanical responses during adaptation.
+
+Label:
+
+`C_LLM_GENERATIVE_ADAPTATION`
+
+This tests whether language-model flexibility provides useful reconstruction capability beyond calibration of a fixed existing representation.
+
+---
+
+# 21. STRICT UNCHANGED TRANSFER DIAGNOSTIC
+
+Where technically meaningful, separately evaluate the original unmodified frozen generator without any composition conditioning.
+
+This is an optional diagnostic, not a replacement for the primary Condition A.
+
+Label:
+
+`A0_STRICT_FROZEN_TRANSFER`
+
+The purpose is to measure how much of the apparent transfer limitation is attributable simply to the original reference-specific composition constants.
+
+Report:
+
+- Composition mismatch.
+- Structural reconstruction error.
+- Geometry feasibility.
+- Other relevant differences.
+
+Do not mechanically compare A0 directly against exact-composition conditions as though composition were controlled.
+
+Keep A0 separate.
+
+If the original generator cannot accept the new field's composition, that is an expected representation limitation, not a reason to invent a successful direct-transfer result.
+
+---
+
+# 22. EXPERIMENTAL INFORMATION FAIRNESS
+
+The primary B-versus-C comparison should control the target structural information as carefully as possible.
+
+Both conditions should receive or be permitted access to the same:
+
+- Reference phase semantics.
+- Field-specific phase counts.
+- Visible structural descriptor values.
+- Common morphology requirements.
+- Generator interface.
+- Computational constraints.
+- Structural calibration metric.
+
+Condition B adjusts existing parameters.
+
+Condition C can alter the underlying representation.
+
+This difference is intentional.
+
+Do not claim the two methods are identical except for use of an LLM.
+
+They differ in the flexibility of the representation search.
+
+For the cleanest primary comparison, use the same numerical target descriptors for both conditions.
+
+The LLM may additionally receive the raw microscopy field if the protocol explicitly permits it.
+
+If the conventional method does not use raw imagery directly, disclose that information asymmetry.
+
+Prefer treating raw-image-assisted LLM adaptation as a separately labeled secondary condition rather than silently introducing unequal target information into the primary comparison.
+
+Do not provide the target categorical raster to the generator.
+
+No model or generated script may embed or copy reference-mask pixels.
+
+---
+
+# 23. VISIBLE AND WITHHELD STRUCTURAL DESCRIPTORS
+
+Reuse the scientific distinction established during the original v0.7.0 reconstruction work.
+
+Divide structural fidelity descriptors into:
+
+## Visible descriptors
+
+These are available for conventional calibration and LLM adaptation.
+
+Examples for P3:
+
+- Phase fraction.
+- Complete-region population.
+- Equivalent diameter mean and spread.
+- Selected shape statistics.
+- Selected spacing statistics.
+
+Examples for F1:
+
+- Exact phase fractions.
+- Fiber-region population.
+- Fiber diameter mean and spread.
+- Selected void-region statistics.
+- Selected spatial-organization statistics.
+
+## Withheld descriptors
+
+These are evaluated independently after the generators and calibration decisions are frozen.
+
+Examples:
+
+- Additional two-point correlation lags.
+- Higher-order shape-tail summaries.
+- Additional nearest-neighbor distribution statistics.
+- Interface density.
+- Multiscale local phase-fraction heterogeneity.
+- Additional spatial correlation summaries.
+- Fiber–void association descriptors.
+- Additional pore or void topology statistics.
+
+Use actual validated descriptors.
+
+Do not choose hidden descriptors after observing which method performs well.
+
+Avoid excessive descriptor redundancy.
+
+Some hard feasibility constraints may overlap with visible structural descriptors.
+
+The purpose of the withheld set is to evaluate reconstruction behavior that was not directly optimized.
+
+Do not describe a descriptor as fully hidden if it is explicitly used as a generator hard constraint or provided to the model.
+
+Separate:
+
+- Visible calibrated descriptors.
+- Public hard feasibility descriptors.
+- Genuinely withheld diagnostic descriptors.
+
+---
+
+# 24. FIELD-SPECIFIC MORPHOLOGY FEASIBILITY
+
+Do not blindly apply the original P3 or F1 reference-specific numerical thresholds to every new field.
+
+The historical envelopes were calibrated around particular source crops.
+
+New references may have legitimately different:
+
+- Phase fractions.
+- Region counts.
+- Particle sizes.
+- Fiber distributions.
+- Void clustering.
+- Spatial heterogeneity.
+
+Separate:
+
+## A. Family-level hard requirements
+
+Examples:
+
+- Correct native labels.
+- Exact composition.
+- Finite nonperiodic geometry.
+- Appropriate solid-domain connectivity.
+- No artificial isolated noise.
+- No obviously inappropriate spanning reinforcement bands.
+- No unsupported artificial void channels.
+- Mechanical topology requirements.
+- Genuine stochastic diversity.
+
+## B. Field-conditioned morphology bounds
+
+Use prospectively defined rules based on the new reference's authenticated structural characteristics.
+
+## C. Continuous reconstruction fidelity
+
+Measure deviations from the reference without classifying every descriptor deviation as a hard failure.
+
+The field-conditioned policy must be established using reference geometry and previously registered scientific rules before comparing experimental method outputs.
+
+Do not tailor acceptance thresholds to make a particular generated structure pass.
+
+Do not impose a field-conditioned bound that rejects the authenticated reference itself without a clearly documented reason.
+
+Preserve meaningful anti-lane and anti-artifact protections from historical work.
+
+---
+
+# 25. STRUCTURAL RECONSTRUCTION LOSS
+
+Define a transparent continuous structural fidelity objective.
+
+For each registered descriptor k, let:
+
+- `d_ref,k` = measured reference descriptor.
+- `d_gen,k` = measured generated descriptor.
+- `s_k` = prospectively registered normalization scale.
+
+A possible normalized error is:
+
+`e_k = abs(d_gen,k - d_ref,k) / s_k`
+
+Aggregate descriptor errors using predefined weights.
+
+Use a consistent approach informed by the validated v0.7.0 evaluator.
+
+Important:
+
+- Do not normalize by zero or near-zero reference values.
+- Do not let descriptors with larger numerical units dominate.
+- Do not count many highly correlated descriptors as independent scientific evidence.
+- Do not call normalized descriptor error a percentage reconstruction accuracy unless the definition supports that interpretation.
+
+Use fixed family-specific normalization scales or explicit field-conditioned scaling rules registered before method evaluation.
+
+Report separately:
+
+- Visible-descriptor error.
+- Withheld-descriptor error.
+- Individual descriptor errors.
+- Distribution-level fidelity.
+- Hard structural validity.
+- Diversity.
+
+The primary structural endpoint should emphasize withheld-descriptor reconstruction error.
+
+Visible-descriptor error primarily measures success at the supplied calibration objective.
+
+---
+
+# 26. DISTRIBUTION-LEVEL MORPHOLOGY RECONSTRUCTION
+
+A stochastic generator is intended to produce a family of related structures.
+
+Do not evaluate reconstruction solely by comparing average particle diameter or another single mean.
+
+Where appropriate, compare:
+
+- Equivalent diameter distributions.
+- Region-area distributions.
+- Aspect-ratio distributions.
+- Nearest-neighbor distance distributions.
+- Void-size distributions.
+- Local phase-fraction distributions.
+- Spatial correlation functions.
+
+Use defensible metrics such as:
+
+- Wasserstein distance.
+- Registered histogram distance.
+- Quantile differences.
+- Cumulative-distribution differences.
+- Normalized correlation-function error.
+
+Define the exact metrics prospectively.
+
+Do not treat the individual particles or fibers within one image as independent physical specimens.
+
+Report annotation and boundary-censoring limitations.
+
+The source reference remains one observed finite field, not the complete underlying material probability distribution.
+
+---
+
+# 27. CONVENTIONAL STRUCTURAL CALIBRATION
+
+Implement a transparent conventional calibration method for Condition B.
+
+The method may adjust only the existing registered generator parameters.
+
+Potential approaches:
+
+- Discrete search over the existing catalog.
+- Bounded coordinate search.
+- Random search within approved parameter ranges.
+- A fixed low-dimensional model-based structural optimizer.
+- Another justified derivative-free calibration procedure.
+
+The authoritative calibration objective is the visible structural reconstruction loss.
+
+No mechanical-response measurements may enter the primary calibration objective.
+
+Freeze:
+
+- Search space.
+- Parameter bounds.
+- Initial configuration.
+- Candidate-generation policy.
+- Number of proposed configurations.
+- Number of development realizations per candidate.
+- Structural objective.
+- Failure handling.
+- Tie-breaking.
+- Final recommendation rule.
+
+Do not tune the search algorithm against withheld structural or mechanical outcomes.
+
+Include a credible, reasonably strong conventional calibration baseline.
+
+Do not intentionally restrict it to a weak method merely to make LLM adaptation appear favorable.
+
+---
+
+# 28. MATCHED STRUCTURAL EVALUATION BUDGET
+
+Condition C can modify the representation, while Condition B searches existing parameter values.
+
+Their computational effort cannot be assumed identical.
+
+Nevertheless, establish a primary comparison under a matched number of external structural evaluation opportunities.
+
+Suggested primary design for each calibration trajectory:
+
+1. Evaluate the shared baseline representation.
+2. Evaluate the first adaptation or parameter proposal.
+3. Evaluate the second adaptation or parameter proposal.
+4. Select the best eligible candidate using the registered visible-development structural loss.
+
+For each candidate, use the same fixed development seed cohort.
+
+A repeated proposal consumes a registered evaluation opportunity.
+
+An invalid proposal remains an attempted opportunity.
+
+Both methods may retain the common baseline if neither new proposal improves its registered visible-development loss.
+
+Do not use withheld descriptors or mechanical data for final candidate selection.
+
+Additionally, execute a stronger conventional calibration benchmark with a larger prospectively fixed budget, such as sixteen candidate configurations.
+
+Label it:
+
+`B_EXTENDED_STRUCTURAL_CALIBRATION`
+
+This provides two useful comparisons:
+
+- Matched external structural evaluation budget.
+- Comparison with a more thoroughly calibrated conventional representation.
+
+Report actual internal generator candidate counts, runtime, and available model interaction cost.
+
+Do not claim matched external evaluations establish equal total computational effort.
+
+---
+
+# 29. LLM-ASSISTED GENERATOR ADAPTATION
+
+Use genuine ordinary ChatGPT conversations for Condition C.
+
+The model receives:
+
+- A shared starting-generator source.
+- New reference field phase semantics.
+- Exact field-specific composition.
+- Registered visible structural descriptors.
+- Appropriate family-level morphology constraints.
+- Required procedural interface.
+- Allowed dependencies.
+- Runtime and candidate-generation limits.
+- The structural reconstruction objective.
+
+The model should return a complete Python module.
+
+It may:
+
+- Modify particle or fiber placement logic.
+- Modify geometry distributions.
+- Modify void-generation logic.
+- Introduce new interpretable parameters.
+- Improve bounded geometry construction.
+- Change procedural spatial organization within the registered scientific family.
+
+It may not:
+
+- Copy or embed reference-mask pixels.
+- Read target reference arrays.
+- Read evaluator files.
+- Access native solver results.
+- Call ANSYS.
+- Use held-out seed-specific corrections.
+- Introduce unbounded search.
+- Use external file, network, API, or subprocess access.
+- Deliberately evade structural constraints.
+
+The purpose is adapting a stochastic generative representation to a previously unused microscopy field.
+
+Do not ask the LLM to optimize apparent modulus in this milestone.
+
+Mechanical reconstruction is an independent downstream evaluation.
+
+---
+
+# 30. SAME-CONVERSATION STRUCTURAL FEEDBACK
+
+Preserve the established same-conversation workflow.
+
+For each independent Condition C trajectory:
+
+## Initial generation turn
+
+Create a new independent ChatGPT conversation.
+
+Provide the approved field-specific task and starting-generator source.
+
+Capture the actual first returned generator, `r0`.
+
+## Development structural evaluation
+
+Execute `r0` on the registered development seeds.
+
+Calculate actual:
+
+- Phase-count compliance.
+- Structural feasibility.
+- Visible descriptor errors.
+- Permitted structural diagnostic summaries.
+- Runtime.
+- Generation failures.
+
+Do not calculate or provide hidden-descriptor performance as feedback.
+
+Do not provide measured mechanical results.
+
+## Structural feedback turn
+
+Return to the same original conversation.
+
+Provide the actual registered structural feedback.
+
+Request one revised generator, `r1`.
+
+Capture the genuine response.
+
+Do not open a new conversation for feedback.
+
+Do not reattach the old generated script to a new thread as a substitute for continuation.
+
+Do not add troubleshooting or repair turns.
+
+The initial assistant-generated adaptation and its revision must occur in the same original chat.
+
+The common source template is researcher-prepared background, not the original assistant response for this trajectory.
+
+---
+
+# 31. GENUINE LLM TRIAL COUNT
+
+Preferred design:
+
+Two independent LLM adaptation trajectories per external reference field.
+
+For eight external reference fields, this would produce:
+
+- Sixteen independent conversations.
+- Sixteen initial adaptations.
+- Sixteen same-conversation revisions.
+- Thirty-two genuine assistant responses.
+
+These are proposed planning values.
+
+Register the actual sample before submitting experimental prompts.
+
+Do not selectively increase the number of LLM attempts for difficult fields.
+
+If resource limits require a smaller design, preserve balance across material families and fields.
+
+The independent external reference field or physical specimen is the primary unit of generalization.
+
+The independent LLM conversations are nested adaptation replicates within a field.
+
+Do not treat multiple conversations adapting the same field as independent material specimens.
+
+---
+
+# 32. CHATGPT CONTEXT CONTROL
+
+The previous project-context issues remain important.
+
+For this experiment:
+
+- Prefer a consistent documented standalone environment.
+- Do not move experimental conversations into or out of projects during their registered scientific turns.
+- Do not expose one field's adaptation results to another field's conversation.
+- Do not expose previous trial performance.
+- Do not use prior project chats as hidden scientific context.
+- Use a consistent visible model and reasoning configuration.
+
+Conduct a preflight.
+
+Do not change account-wide privacy, memory, or personalization settings without explicit user authorization.
+
+If supported context isolation cannot be verified, document the limitation.
+
+Preserve:
+
+- Conversation IDs.
+- Actual prompts.
+- Actual responses.
+- Scientific turn counts.
+- Initial and revised module hashes.
+- Available model metadata.
+- Context configuration.
+- Project membership.
+- Deviations.
+
+Do not claim complete model independence when backend context is unobserved.
+
+If genuine ChatGPT execution is unavailable, prepare a precise human-submission gate and complete independent conventional and mechanical work where scientifically possible.
+
+Never fabricate experimental LLM responses.
+
+---
+
+# 33. GENERATOR EXECUTION CONTRACT
+
+Require a consistent interface:
+
+`generate_microstructure(seed, parameters)`
+
+Return:
+
+- NumPy ndarray.
+- Registered field dimensions.
+- Dtype `uint8`.
+- Exact native phase labels.
+- Exact field-specific composition.
+
+Require:
+
+- Local `numpy.random.default_rng(seed)`.
+- Same-seed determinism.
+- Genuine stochastic variation.
+- Finite nonperiodic boundaries.
+- Appropriate boundary-censored features.
+- Bounded runtime.
+- Bounded geometry generation.
+- No import-time generation.
+- No reference-mask loading.
+- No external mechanical evaluator.
+- No native solver calls.
+- No hidden result caches.
+- No external file or network calls.
+- No subprocess execution.
+
+Use the approved dependency policy.
+
+Audit every returned LLM module.
+
+Do not manually repair returned source.
+
+If code fails the source audit, preserve the raw response and classify the failure.
+
+Do not provide an additional model call to correct it.
+
+The scheduled structural revision remains permitted even if the initial generator fails.
+
+Supply factual failure information rather than fabricated structural measurements.
+
+---
+
+# 34. CANDIDATE SELECTION AND FINAL REPRESENTATION FREEZE
+
+For the primary matched-budget comparison, use the same candidate-selection policy for Conditions B and C.
+
+Eligible candidates may include:
+
+- The common baseline representation.
+- First proposed adaptation.
+- Second proposed adaptation.
+
+Choose the candidate with the lowest registered visible-development structural loss, subject to the prospectively frozen eligibility policy.
+
+Apply deterministic tie-breaking.
+
+Do not use:
+
+- Withheld structural descriptor errors.
+- Final held-out generation results.
+- Reference mechanical responses.
+- Generated mechanical responses.
+- Post-hoc visual preferences.
+
+Preserve all attempted candidates.
+
+Report separately:
+
+- Common baseline result.
+- First adaptation result.
+- Second adaptation result.
+- Selected final representation.
+- Whether the method reverted to the baseline.
+- Why a candidate was excluded.
+
+For Condition C, also report `r0 → r1` structural change as a secondary analysis.
+
+The final selected representation and the revised LLM module need not be identical.
+
+Do not conceal an unsuccessful LLM revision by reporting only the selected incumbent.
+
+---
+
+# 35. SEED PARTITIONS
+
+Use fresh, prospectively registered seed partitions.
+
+Suggested:
+
+- Shared adapter qualification: `10000–10005`
+- Development structural calibration: `10100–10103`
+- Final held-out structural evaluation: `10200–10209`
+- Final mechanical evaluation subset: `10200–10203`
+
+Verify the full historical seed registry.
+
+Replace collisions prospectively.
+
+Use common seed IDs across reconstruction conditions within a field.
+
+Use identical held-out seed policies across fields where practical.
+
+Do not expose final held-out seed identities to experimental models.
+
+The primary held-out structural evaluation should use approximately ten realizations per selected generator.
+
+The primary mechanical evaluation may use the first four of those registered seeds if a larger native campaign is impractical.
+
+The mechanical subset must be frozen before final geometry evaluation.
+
+Do not select mechanically evaluated specimens based on how well they match the reference structurally.
+
+Do not substitute failed seeds.
+
+---
+
+# 36. HELD-OUT STRUCTURAL EVALUATION
+
+After all candidate selection decisions are frozen, evaluate the registered independent stochastic realizations.
+
+For every field and reconstruction condition:
+
+1. Generate each registered output.
+2. Preserve generation success or failure.
+3. Verify deterministic replay.
+4. Verify exact native phase counts.
+5. Evaluate family-level structural feasibility.
+6. Evaluate field-conditioned constraints.
+7. Calculate visible reconstruction errors.
+8. Calculate genuinely withheld reconstruction errors.
+9. Calculate distribution-level fidelity.
+10. Evaluate stochastic diversity.
+11. Record runtime.
+
+Report:
+
+- Attempted realizations.
+- Generated realizations.
+- Exact composition.
+- Structural feasibility.
+- Complete generator qualification.
+- Visible descriptor accuracy.
+- Withheld descriptor accuracy.
+- Diversity.
+- Failure classifications.
+
+Preserve invalid arrays and failed generation receipts.
+
+Do not repair outputs.
+
+Do not allow a method to appear superior because unsuccessful outputs were omitted from its accuracy calculation.
+
+---
+
+# 37. STRUCTURAL FAILURE SCORING
+
+Register structural failure handling prospectively.
+
+Report both:
+
+## Conditional structural fidelity
+
+Descriptor error among accepted generated realizations.
+
+## All-attempt structural performance
+
+A prospectively bounded structural loss or explicit failure-aware outcome across every registered generation attempt.
+
+Because structural loss is not identical to mechanical relative target error, do not blindly reuse the historical 10% mechanical failure penalty.
+
+Define a justified structural scoring cap and failure penalty using the registered descriptor normalization convention.
+
+Alternatively, use co-primary outcomes of feasibility and conditional withheld-descriptor error with a clearly defined interpretation rule.
+
+Register the actual convention before final generation.
+
+Report sensitivity to reasonable alternative failure treatments.
+
+Do not convert missing descriptors into arbitrary zero values.
+
+A highly accurate generator that frequently fails is not equivalent to a reliably accurate generator.
+
+---
+
+# 38. STOCHASTIC DIVERSITY
+
+Reuse established diversity metrics where appropriate.
+
+Assess:
+
+- Exact replay.
+- Unique array hashes.
+- Pairwise Hamming distances.
+- Configuration signatures.
+- Rigid-transform invariance.
+- Between-seed descriptor variation.
+- Between-seed mechanical variation where available.
+
+An adaptation must not reconstruct a target by returning a fixed structure.
+
+Do not count translations, reflections, or rotations of one fixed arrangement as sufficient stochastic diversity.
+
+The goal is generating a family of plausible stochastic structures conditioned on a reference field.
+
+Exact phase composition is intentional.
+
+Do not require composition variability as evidence of stochastic diversity.
+
+---
+
+# 39. REFERENCE MECHANICAL EVALUATION
+
+For each mechanically eligible external reference field, execute actual licensed ANSYS mechanical evaluation.
+
+Use the authenticated categorical annotation directly.
+
+Do not substitute a generator reconstruction for the reference.
+
+Evaluate:
+
+- Apparent vertical modulus, Ey.
+- Apparent horizontal modulus, Ex.
+- Directional stiffness ratio.
+- Nominal stress.
+- Reaction equilibrium.
+- Elastic strain energy.
+- Phase-specific stress summaries.
+- Phase elastic-energy shares.
+
+Use the same registered material model for the reference and every reconstructed structure belonging to that field.
+
+Reference mechanical values are evaluator-only during generator adaptation.
+
+The generator calibration process must not know those values.
+
+This is essential because the experiment asks whether **structural reconstruction alone transfers to mechanical reconstruction**.
+
+---
+
+# 40. P3 MECHANICAL MODEL
+
+Retain the qualified P3 numerical protocol unless a documented audit reveals a fundamental inconsistency.
+
+Native labels:
+
+- 1 = matrix-like solid.
+- 5 = reinforcement-like solid.
+
+Material properties:
+
+- Matrix E = 1000 MPa.
+- Reinforcement E = 10000 MPa.
+- Both Poisson ratios = 0.30.
+
+Use:
+
+- PLANE182.
+- Previously qualified KEYOPT settings.
+- Plane stress.
+- Linear static elasticity.
+- NLGEOM OFF.
+- Shared-node ideal bonded interfaces.
+
+Computational dimensions:
+
+- 1 mm normalized square.
+- 1 mm computational thickness.
+
+These are illustrative numerical conventions.
+
+Perform X and Y loading under equivalent rotated boundary-condition definitions.
+
+The previous P3 benchmark primarily used Y loading.
+
+Reuse or independently qualify the equivalent X-loading implementation before accepting new directional results.
+
+Do not claim experimental calibration of Ni–WC properties.
+
+---
+
+# 41. F1 MECHANICAL MODEL
+
+Retain the qualified F1 numerical protocol.
+
+Native phase labels:
+
+- 0 = matrix-like solid.
+- 1 = transverse fiber-like solid.
+- 2 = void.
+
+Material properties:
+
+- Matrix E = 1000 MPa.
+- Transverse reinforcement E = 10000 MPa.
+- Both Poisson ratios = 0.30.
+
+Void:
+
+- No continuum material.
+- No solid finite elements.
+
+Use:
+
+- Previously qualified PLANE182 formulation.
+- Plane stress.
+- Small-strain linear elasticity.
+- Ideal shared-node matrix/fiber bonding.
+- Traction-free exposed void boundaries.
+- Equivalent X and Y direct-displacement loading.
+
+Preserve the distinction between explicit void removal and assigning a weak material to void pixels.
+
+Do not assign a longitudinal carbon-fiber modulus to the transverse section.
+
+Do not claim calibrated C/PEEK material predictions.
+
+---
+
+# 42. MECHANICAL TOPOLOGY REQUIREMENTS
+
+Before solving a reference or generated structure:
+
+- Verify actual solid connectivity.
+- Verify both loading directions are mechanically supported.
+- Verify valid boundary-node selection.
+- Identify disconnected solid islands.
+- Identify diagonal-only mechanical contacts.
+- Verify void-boundary treatment.
+- Verify absence of unsupported rigid-body modes.
+- Verify valid material assignment.
+
+Do not:
+
+- Fill voids.
+- Remove material islands.
+- Add artificial springs.
+- Add arbitrary extra restraints.
+- Smooth phase geometry.
+- Change source labels.
+
+If a reference field is mechanically unsuitable under the registered model, retain its structural validation results and classify mechanical reconstruction as unavailable for that field.
+
+Do not silently replace the reference.
+
+If a generated structure fails mechanical topology checks, preserve the failed attempt and apply the registered mechanical failure policy.
+
+---
+
+# 43. MECHANICAL LOADING AND NORMALIZATION
+
+Use the qualified small-strain direct-displacement problem.
+
+For Y loading:
+
+- Bottom-edge solid nodes restrained in Y.
+- Top-edge solid nodes prescribed negative Y displacement.
+- Minimal justified horizontal rigid-body restraint.
+- Free lateral boundaries.
+
+For X loading:
+
+- Left-edge solid nodes restrained in X.
+- Right-edge solid nodes prescribed negative X displacement.
+- Minimal justified vertical rigid-body restraint.
+- Free transverse boundaries.
+
+Use the registered nominal strain, preferably:
+
+`epsilon = 0.005`
+
+Normalize reaction force using the original outer computational cross-sectional envelope.
+
+Do not silently switch to solid-only area normalization for F1.
+
+Calculate:
+
+`Ey = nominal_stress_y / engineering_strain_y`
+
+`Ex = nominal_stress_x / engineering_strain_x`
+
+`R = Ey / Ex`
+
+Do not describe Ey and Ex as a complete homogenized stiffness tensor.
+
+These are apparent directional finite-domain elastic responses.
+
+---
+
+# 44. H2 PRIMARY MECHANICAL EVALUATION
+
+Use H2 as the primary mechanical benchmark, consistent with v0.7.6 and v0.7.7.
+
+H2 subdivides each source pixel into 2 × 2 finite elements.
+
+Preserve the identical categorical geometry.
+
+The completed F1 study qualified an efficient scalar mechanical evaluation route.
+
+Reuse that route only if:
+
+- Source identity matches.
+- Mechanical assumptions match.
+- Material mapping matches.
+- Boundary-condition conventions match.
+- Native response extraction is independently verified.
+- Its prior qualification is applicable.
+
+For P3, verify the corresponding X/Y evaluation route.
+
+Do not infer a five-point stress–strain curve from a single solved displacement.
+
+Routine apparent-modulus evaluation may use the qualified scalar route.
+
+Retain actual full native curves for a prospectively selected confirmation subset.
+
+---
+
+# 45. MECHANICAL RECONSTRUCTION METRICS
+
+For every external field, measure its actual native reference response:
+
+- `Ey_ref`
+- `Ex_ref`
+
+For each accepted generated realization:
+
+`e_y = abs(Ey_gen - Ey_ref) / Ey_ref`
+
+`e_x = abs(Ex_gen - Ex_ref) / Ex_ref`
+
+Define the primary joint mechanical reconstruction error:
+
+`e_mech = 0.5 * e_y + 0.5 * e_x`
+
+Report:
+
+- Vertical relative error.
+- Horizontal relative error.
+- Joint directional relative error.
+- Signed vertical bias.
+- Signed horizontal bias.
+- Directional ratio error.
+- Modulus variability.
+- Mechanical target-hit rate within ±2%.
+- Joint hit rate within ±2%.
+- Tighter ±1% diagnostic hit rate.
+
+The reference target is now the actual new field's measured apparent response.
+
+Do not use the old fixed P3 targets of 1640/1740 MPa or F1 targets of 2078/2063 MPa for the new reconstruction experiment.
+
+Do not optimize these reference mechanical errors during generator adaptation.
+
+---
+
+# 46. MECHANICAL FAILURE SCORING
+
+Retain every registered mechanical evaluation slot.
+
+For an accepted realization:
+
+`L_mech = min(e_mech, 0.10)`
+
+For an attempted output without the required complete accepted mechanical response:
+
+`L_mech = 0.10`
+
+This follows the historical bounded mechanical scoring convention.
+
+Report sensitivity using 5% and 20% caps and penalties.
+
+Also report uncapped accepted-only mechanical errors.
+
+For the primary joint directional outcome, require both X and Y responses.
+
+Do not report a missing directional response as zero.
+
+If only one direction qualifies, preserve that value as a secondary partial mechanical observation.
+
+Do not classify it as a complete joint reconstruction success.
+
+---
+
+# 47. PRIMARY MECHANICAL EVALUATION COHORT
+
+The number of native simulations can become very large.
+
+For the primary registered mechanical comparison, use a balanced prospectively fixed subset of held-out generated structures.
+
+Suggested:
+
+- Four stochastic realizations per selected representation.
+- Both loading directions.
+- All eligible external reference fields.
+
+For each field, include:
+
+- Actual reference.
+- Condition A.
+- Condition B.
+- Condition C.
+
+If two adaptation trajectories are registered per field, preserve the trajectory-level outcomes.
+
+Where identical generator, parameters, seed, and source array occur across conditions, reuse authenticated mechanical results.
+
+Do not rerun identical scientific inputs merely to increase the native solve count.
+
+If the complete mechanical plan exceeds available resources, register a balanced smaller plan before final mechanical outcomes are inspected.
+
+Do not preferentially evaluate successful LLM adaptations.
+
+Do not select only favorable reference fields.
+
+---
+
+# 48. NUMERICAL VERIFICATION — PRIMARY REQUIREMENT
+
+Numerical resolution is now a publication-critical issue.
+
+The previous F1 benchmark reported:
+
+- Maximum observed mesh-induced task-loss shift of 2.289 percentage points.
+- Stress-metric separation smaller than its registered refinement diagnostic.
+
+Do not assume that H2 is sufficient for every new field.
+
+Register a focused numerical verification experiment using representative geometries from both families.
+
+Select geometries before final method performance is known.
+
+Include, where feasible:
+
+- At least one external P3 reference.
+- At least one external F1 reference.
+- A generated P3 structure.
+- A generated F1 structure.
+- Additional morphology extremes selected by structural characteristics rather than favorable mechanical outcomes.
+
+For each selected geometry, compare:
+
+- H1.
+- H2.
+- H3.
+
+Evaluate both loading directions where resources permit.
+
+The numerical verification should address:
+
+- Global stiffness.
+- Directional ratio.
+- Phase load sharing.
+- Robust phase stress statistics.
+- Reference-relative mechanical reconstruction error.
+
+---
+
+# 49. H1, H2, H3, AND LIMITED H4
+
+Use geometry-preserving structured refinement.
+
+| Mesh | Subdivision per source pixel | Full-solid 256² element count |
+|---|---|---:|
+| H1 | 1 × 1 | 65,536 |
+| H2 | 2 × 2 | 262,144 |
+| H3 | 4 × 4 | 1,048,576 |
+| H4 | 8 × 8 | 4,194,304 |
+
+For F1, actual solid element counts will be lower according to the void fraction.
+
+H4 is optional.
+
+Do not automatically execute H4 for every reference or generated specimen.
+
+Before any H4 execution:
+
+1. Estimate native solver memory requirements.
+2. Estimate available disk space.
+3. Verify licensing and solver limits.
+4. Estimate result-file size.
+5. Review actual H3 resource consumption.
+6. Identify a specific scientific question that H4 would address.
+7. Register a finite maximum number of H4 jobs.
+
+A reasonable H4 scope would be one or two representative geometries if technically justified.
+
+Do not restart historical large-strain million-element contact campaigns.
+
+This is a linear-elastic numerical verification study only.
+
+---
+
+# 50. MESH-CONVERGENCE INTERPRETATION
+
+For each refinement geometry, calculate:
+
+- Apparent modulus at each mesh level.
+- Relative change between mesh levels.
+- Directional-ratio change.
+- Phase-energy-share change.
+- Robust stress-metric change.
+- Reference-relative reconstruction-error change where applicable.
+
+Where sufficient evidence exists, investigate convergence behavior.
+
+Do not automatically apply Richardson extrapolation or a grid-convergence index without verifying their assumptions.
+
+Pixelated material boundaries, corner singularities, and limited mesh levels can complicate apparent convergence.
+
+Distinguish:
+
+- Numerical stability observed over registered mesh levels.
+- Evidence consistent with convergence.
+- Nonmonotonic refinement behavior.
+- Insufficient mesh evidence.
+- Quantities materially sensitive to refinement.
+
+Do not call an observed H2/H3 difference a rigorous uncertainty bound.
+
+When evaluating reference-relative mechanical reconstruction error across mesh levels, compare reference and generated geometry at the same mesh level.
+
+Do not combine H3 generated moduli with H2 reference moduli and label the resulting difference a refinement-confirmed reconstruction error.
+
+---
+
+# 51. ROBUST LOCAL STRESS METRICS
+
+The previous F1 work qualified a matrix stress index:
+
+`S_y = area-weighted matrix von Mises Q95 / abs(nominal Y stress)`
+
+Retain this metric as a diagnostic.
+
+Do not make it the primary reconstruction optimization objective.
+
+Investigate additional mechanically meaningful quantities that may be less sensitive to local pixel-corner singularities.
+
+Examples:
+
+- Phase-average axial stress.
+- Phase-average equivalent stress.
+- Phase elastic-energy share.
+- Area-weighted Q90 and Q95.
+- Spatially aggregated matrix stress over fixed source-pixel regions.
+- Phase-integrated stress or energy measures.
+
+Use independently validated material-specific extraction.
+
+Do not use phase-mixed nodal averaging for authoritative phase-specific quantities.
+
+Do not assume that any alternative metric is automatically more stable.
+
+Test actual mesh sensitivity.
+
+Where an aggregate is selected as a future optimization candidate, register the rationale and validate it independently.
+
+Do not retroactively replace the v0.7.7 stress metric or its feasibility-stop conclusion.
+
+Do not claim reduced damage, failure, or fracture risk from a linear-elastic stress statistic.
+
+---
+
+# 52. ACTUAL FULL NATIVE STRESS–STRAIN CURVES
+
+Retain genuine five-checkpoint stress–strain curves for a small predetermined verification cohort.
+
+Use actual solved checkpoints:
+
+- 0.1% compression.
+- 0.2%.
+- 0.3%.
+- 0.4%.
+- 0.5%.
+
+Include representative external reference and generated structures from both families.
+
+Use both loading directions where practical.
+
+Verify:
+
+- Actual prescribed displacement.
+- Actual achieved strain.
+- Upper and lower reactions.
+- Nominal stress.
+- Fitted modulus.
+- Final-point secant modulus.
+- Reaction equilibrium.
+- Elastic strain energy.
+- Native result-file identity.
+
+Do not manufacture intermediate strain checkpoints from one scalar solution.
+
+Use the actual native evidence in manuscript figures.
+
+---
+
+# 53. MECHANICAL CACHE AND REUSE
+
+Reuse and extend the existing exact-identity mechanical cache.
+
+Each cache entry must contain:
+
+- Family.
+- Reference field identity where relevant.
+- Generator source hash.
+- Parameter identity.
+- Stochastic seed.
+- Source array hash.
+- Native phase counts.
+- Mesh level.
+- Loading direction.
+- Material protocol.
+- Boundary-condition protocol.
+- Mechanical evaluator version.
+- Stress-extraction protocol.
+- Native result identity.
+- Independent acceptance status.
+
+Only reuse a result when the complete scientific input identity matches.
+
+Do not reuse results across different source arrays, mesh levels, or loading directions.
+
+A reference field's response and a generated field's response remain separate unless their actual categorical arrays and all scientific inputs are identical.
+
+Report:
+
+- Logical mechanical evaluation requests.
+- Unique source geometries.
+- Unique native solves.
+- Cache hits.
+- Independent readbacks.
+
+Do not inflate scientific sample sizes using duplicated cached results.
+
+---
+
+# 54. PRIMARY STRUCTURAL GENERALIZATION ANALYSIS
+
+For each field, compare:
+
+- Condition A: composition-conditioned transfer.
+- Condition B: matched-budget conventional structural calibration.
+- Condition C: matched-budget LLM generative adaptation.
+- Optional extended conventional calibration.
+
+Primary structural endpoint:
+
+Field-level mean withheld-descriptor reconstruction error, with the registered failure treatment.
+
+Secondary endpoints:
+
+- Visible-descriptor error.
+- Distribution-level errors.
+- Exact composition rate.
+- Structural validity.
+- Stochastic diversity.
+- Runtime.
+- Representation complexity.
+
+Calculate paired field-level differences.
+
+For example:
+
+`Delta_BA = L_A - L_B`
+
+`Delta_CA = L_A - L_C`
+
+`Delta_CB = L_B - L_C`
+
+Positive values indicate improvement by the second-named method.
+
+Report:
+
+- Every individual field.
+- Family-specific summaries.
+- Specimen-level summaries where identities are authenticated.
+- Between-field variability.
+- Adaptation-trajectory variability.
+- Structural failure rates.
+
+Do not collapse all descriptor values, particles, seeds, and conversations into one artificially large sample.
+
+---
+
+# 55. PRIMARY MECHANICAL GENERALIZATION ANALYSIS
+
+For the same external fields, compare reference-relative mechanical reconstruction.
+
+For each condition, calculate field-level mean joint directional reconstruction loss.
+
+Report:
+
+- Ey reference.
+- Ex reference.
+- Generated Ey distribution.
+- Generated Ex distribution.
+- Signed mechanical bias.
+- Joint mechanical error.
+- Mechanical hit rate.
+- Mechanical failure rate.
+- Directional-ratio error.
+
+Compare:
+
+- A versus B.
+- A versus C.
+- B versus C.
+- C versus extended conventional calibration, if executed.
+
+The central question is whether improvements in structural reconstruction translate to improvements in mechanical reconstruction.
+
+Do not assume that the method with the lowest structural descriptor error must also have the lowest modulus error.
+
+Report disagreement explicitly.
+
+---
+
+# 56. STATISTICAL UNITS AND SAMPLING HIERARCHY
+
+Preserve the actual hierarchy.
+
+Possible levels include:
+
+1. Material family.
+2. Physical specimen.
+3. Original microscopy image.
+4. External reference field.
+5. Independent calibration trajectory.
+6. Stochastic generated realization.
+7. Mechanical loading direction.
+8. Mesh refinement level.
+
+These are not interchangeable independent observations.
+
+For material generalization:
+
+- Prefer physical specimen as the independent unit where authenticated.
+- Otherwise use the strongest defensible field or original-micrograph unit.
+- Preserve unknown dependence rather than assuming independence.
+
+For LLM adaptation variability:
+
+- Independent conversations are nested within reference fields.
+
+For generator stochastic variability:
+
+- Realizations are nested within generators and fields.
+
+For mechanical numerical verification:
+
+- Mesh levels and loading directions are repeated evaluations of the same geometry.
+
+Do not count them as independent specimens.
+
+With a small number of external reference fields, prioritize:
+
+- Field-level paired effects.
+- Individual field results.
+- Descriptive uncertainty.
+- Robustness checks.
+- Transparent limitations.
+
+Do not manufacture statistically significant generalization claims.
+
+---
+
+# 57. STRUCTURAL FIDELITY VERSUS MECHANICAL FIDELITY
+
+Investigate whether structural reconstruction accuracy is associated with mechanical reconstruction accuracy.
+
+For each accepted generated realization or appropriately aggregated generator-level outcome, retain:
+
+- Visible descriptor error.
+- Withheld descriptor error.
+- Individual structural descriptor errors.
+- Ey error.
+- Ex error.
+- Joint mechanical error.
+- Directional-ratio error.
+- Phase load-sharing differences.
+
+Produce scatter plots and field-level summaries.
+
+Investigate:
+
+1. Whether lower visible descriptor error predicts lower mechanical error.
+2. Whether withheld descriptors are more informative about mechanical reconstruction.
+3. Whether different descriptor families matter for P3 and F1.
+4. Whether improved spatial descriptors correspond to improved directional stiffness.
+5. Whether exact composition alone explains a substantial portion of the observed mechanical agreement.
+6. Whether some generated structures reproduce mechanical responses despite imperfect morphology.
+7. Whether some structures reproduce descriptor statistics while remaining mechanically different.
+
+Do not infer causal structure–property relationships solely from correlations.
+
+Account for shared reference fields and covarying morphology.
+
+Distinguish absolute property prediction from reference-relative reconstruction error.
+
+---
+
+# 58. DESCRIPTOR IMPORTANCE ANALYSIS
+
+Investigate which descriptor groups are associated with mechanical reconstruction.
+
+Potential descriptor families:
+
+## P3
+
+- Region-size distribution.
+- Area-weighted aspect ratio.
+- Shape-tail behavior.
+- Orientation organization.
+- Directional two-point correlation.
+- Gap-tolerant organization.
+- Interface density.
+- Local reinforcement heterogeneity.
+- Nearest-neighbor spacing.
+
+## F1
+
+- Fiber diameter distribution.
+- Fiber spatial dispersion.
+- Fiber clustering.
+- Directional fiber organization.
+- Void-size distribution.
+- Void largest-component fraction.
+- Void spatial heterogeneity.
+- Fiber–void proximity.
+- Matrix ligament geometry.
+
+Potential analytical approaches:
+
+- Descriptive rank correlations.
+- Field-centered correlations.
+- Interpretable regularized regression.
+- Grouped descriptor ablation.
+- Leave-one-field-out prediction.
+
+Do not fit a complex predictive model to a very small dataset and claim robust descriptor importance.
+
+If multiple fields originate from the same physical specimen or micrograph, split by the corresponding higher-level identity where appropriate.
+
+Do not randomly split generated realizations from one field across training and testing and call that independent-field generalization.
+
+Distinguish:
+
+- Predicting another stochastic realization from an observed field.
+- Predicting a previously unseen field.
+- Predicting an independent physical specimen.
+
+These are different generalization questions.
+
+---
+
+# 59. RETROSPECTIVE PREDICTIVE MODELING
+
+If the final dataset is sufficient, build a small interpretable retrospective model relating structural descriptors to mechanical responses.
+
+This is a secondary scientific analysis.
+
+It must not affect the already completed reconstruction methods.
+
+Prefer:
+
+- Ridge regression.
+- Another transparent regularized linear model.
+- Simple physically motivated nonlinear terms.
+- A small model with limited degrees of freedom.
+
+Evaluate using appropriate grouped cross-validation.
+
+If the sample is too small for defensible predictive modeling, report descriptive relationships instead.
+
+Do not report high in-sample R² as evidence of successful external prediction.
+
+Do not tune the model using held-out fields and then reuse those same fields as an unbiased test.
+
+Clearly distinguish exploratory modeling from prospectively registered confirmatory analysis.
+
+---
+
+# 60. QUALITATIVE MORPHOLOGY ASSESSMENT
+
+Scalar descriptors do not completely establish morphology-family identity.
+
+Produce actual image comparisons for every external field.
+
+Include:
+
+- Original microscopy image.
+- Categorical reference annotation.
+- Condition A representative output.
+- Condition B representative output.
+- Condition C representative output.
+- Optional extended conventional calibration output.
+
+Use predetermined held-out seed identities.
+
+Do not select only visually attractive or mechanically favorable examples.
+
+If the selected output fails generation, show the failure disposition rather than replacing it silently.
+
+Examine:
+
+- Artificial spatial regularity.
+- Excessively uniform particle sizes.
+- Loss of realistic boundary irregularity.
+- Artificial alignment.
+- Void shape simplification.
+- Unnatural clustering.
+- Repeated geometric motifs.
+- Excessive reliance on feasibility correction.
+
+Document qualitative morphology drift separately from registered numerical acceptance.
+
+Do not retroactively modify hard constraints after identifying unfavorable generated structures.
+
+---
+
+# 61. GENERALIZATION OF THE GENERATIVE REPRESENTATION
+
+For each external field, determine whether reconstruction limitations arise primarily from:
+
+- Composition conditioning.
+- Insufficient existing parameter ranges.
+- Inadequate particle shape representation.
+- Inadequate spatial placement mechanism.
+- Inadequate void-generation mechanism.
+- Annotation differences.
+- Mechanical topology restrictions.
+- Stochastic construction failures.
+- Reference morphology beyond the original generator's representational capacity.
+
+Compare Condition B and Condition C.
+
+If conventional parameter calibration performs poorly but the LLM adaptation succeeds, examine what the model actually changed.
+
+If both methods perform similarly, determine whether the original parameterization was already sufficient.
+
+If the LLM improves visible descriptors but worsens withheld descriptors, report possible overfitting to the supplied structural statistics.
+
+If the LLM increases generator failure rates, include that cost.
+
+Do not claim generative flexibility is beneficial without corresponding measured fidelity and reliability evidence.
+
+---
+
+# 62. LLM GENERATOR CHANGE ANALYSIS
+
+For every genuine adaptation, compare returned source against the common starting template.
+
+Identify observable changes such as:
+
+- New particle-placement mechanisms.
+- Modified size distributions.
+- New spatial correlation controls.
+- Changes to void placement.
+- Changes to shape generation.
+- Changes to boundary handling.
+- Changes to exact-composition correction.
+- Changes to internal feasibility screening.
+- Increased computational effort.
+
+Record code size and complexity where useful.
+
+Classify changes as:
+
+- Parameter adjustment.
+- Algorithmic modification.
+- New representation component.
+- Error-handling modification.
+- Increased candidate-search effort.
+- Other.
+
+Do not infer hidden model reasoning.
+
+Analyze actual code and explicitly stated rationale where present.
+
+Do not represent more complex code as scientifically superior merely because it appears sophisticated.
+
+---
+
+# 63. REGISTERED ROBUSTNESS ANALYSES
+
+At minimum conduct:
+
+## A. Structural failure treatment
+
+Compare the registered primary scoring convention with reasonable alternative failure treatment.
+
+## B. Mechanical failure treatment
+
+Compare 5%, 10%, and 20% cap/failure-penalty conventions.
+
+## C. Field omission
+
+Repeat the main paired comparisons while omitting each external field in turn.
+
+## D. Specimen omission
+
+Where multiple fields belong to one authenticated physical specimen, perform specimen-level omission checks.
+
+## E. Seed omission
+
+Examine sensitivity to the registered stochastic cohort.
+
+Do not treat seed omissions as independent experiments.
+
+## F. Annotation sensitivity
+
+Where a prospectively justified alternative annotation exists, evaluate a small predetermined subset.
+
+Do not choose alternate annotations based on favorable reconstruction results.
+
+## G. Numerical refinement
+
+Compare mechanical reconstruction errors on the registered finer-mesh subset.
+
+## H. Calibration budget
+
+Compare matched-budget conventional calibration with the extended conventional benchmark.
+
+## I. LLM trial variability
+
+Compare independent adaptation trajectories within the same external field.
+
+## J. Descriptor weighting
+
+Assess a limited set of prospectively registered alternative descriptor-group weightings.
+
+Do not change the primary weighting to favor one method.
+
+---
+
+# 64. RESOURCE BUDGET
+
+The v0.7.7 campaign generated approximately 341.80 GiB of logical native artifacts.
+
+Do not allow the v0.7.8 campaign to expand without an explicit resource plan.
+
+Before mechanical execution:
+
+1. Inspect actual free disk space.
+2. Inspect available physical memory.
+3. Inspect native artifact sizes from H2 and H3 jobs.
+4. Estimate the number of external fields.
+5. Estimate the number of selected representations.
+6. Estimate the number of mechanical seeds.
+7. Estimate two-direction solve counts.
+8. Estimate independent readback costs.
+9. Estimate H3 and possible H4 resource requirements.
+10. Register finite solver and storage budgets.
+
+A planning example:
+
+For six external fields, with:
+
+- One reference per field.
+- One direct-transfer representation per field.
+- Two conventional calibration trajectories per field.
+- Two LLM adaptation trajectories per field.
+- Four mechanical realizations per selected representation.
+
+The maximum distinct primary geometry count before caching would be:
+
+`6 × (1 + 5 × 4) = 126`
+
+Both loading directions could require up to 252 H2 source solves, excluding numerical qualification, optional extended conventional calibration, and finer-mesh verification.
+
+This is an illustrative planning bound.
+
+The actual scope must be registered from available resources.
+
+Prefer preserving more independent reference fields over excessive stochastic mechanical replication within one field.
+
+Do not remove an underperforming condition after observing its mechanical outcomes.
+
+---
+
+# 65. BALANCED SCOPE REDUCTION
+
+If the preferred experiment cannot fit within the registered storage and solver budget, reduce scope prospectively in the following order:
+
+1. Omit optional H4.
+2. Reduce redundant full-field exports.
+3. Reduce optional extended-calibration mechanical evaluation while preserving its structural evaluation.
+4. Reduce routine mechanical stochastic realizations evenly across conditions.
+5. Limit H3 verification to a smaller scientifically informative balanced subset.
+6. Reduce the number of adaptation replicates evenly if necessary.
+7. Reduce the number of external fields only if unavoidable.
+
+Prefer retaining both P3 and F1 where authentic external fields exist.
+
+Do not sacrifice the primary independent-field validation question merely to run more simulations on the original references.
+
+Do not change Windows pagefile settings.
+
+Do not terminate unrelated user applications.
+
+Use existing resource supervision.
+
+Do not conceal resource-related incomplete execution.
+
+---
+
+# 66. RESEARCH DATA RETENTION
+
+Preserve all scientifically necessary evidence.
+
+Required:
+
+- Source dataset metadata.
+- Original microscopy identities.
+- Reference annotations.
+- Prepared categorical arrays.
+- Frozen generator sources.
+- Candidate parameter values.
+- Genuine LLM responses.
+- Structural evaluation records.
+- Mechanical input files.
+- Native mechanical result identities.
+- Independent readback records.
+- Mechanical acceptance manifests.
+- Compact quantitative result tables.
+- Figure-generation code.
+- Reproduction instructions.
+
+Avoid unnecessary duplication.
+
+Use lossless archival compression where scientifically appropriate and technically validated.
+
+Verify recoverability and hashes.
+
+Do not delete historical native evidence without explicit authorization.
+
+Do not compromise the ability to independently reopen and authenticate accepted results.
+
+---
+
+# 67. EXPERIMENT REGISTRATION AND FREEZE
+
+Before the corresponding experimental outcomes are observed, freeze:
+
+- Research questions.
+- Dataset eligibility policy.
+- Specimen hierarchy.
+- Reference selection algorithm.
+- Selected reference manifest.
+- Annotation procedures.
+- Field-specific phase counts.
+- Existing generator identities.
+- Shared composition-conditioning adapters.
+- Structural feasibility policies.
+- Visible descriptors.
+- Genuinely withheld descriptors.
+- Descriptor normalization.
+- Structural scoring.
+- Conventional calibration algorithms.
+- Matched evaluation budgets.
+- Extended conventional budget.
+- Genuine LLM trial counts.
+- Initial prompt schemas.
+- Structural-feedback schemas.
+- Model context policy.
+- Final candidate-selection rule.
+- Development seed partition.
+- Held-out seed partition.
+- Mechanical seed subset.
+- Mechanical material protocols.
+- X/Y loading protocols.
+- Mechanical failure scoring.
+- Numerical verification subset.
+- Statistical analysis.
+- Resource budget.
+
+Some registration stages legitimately depend on prior source authentication or geometry-only calibration.
+
+Record those dependencies.
+
+Do not retrospectively describe decisions made after outcomes as prospective.
+
+---
+
+# 68. HOLDOUT AND MECHANICAL INFORMATION ISOLATION
+
+Implement strict separation between:
+
+## Source reference information
+
+The permitted structural conditioning data.
+
+## Development structural information
+
+Available for conventional calibration and registered LLM structural feedback.
+
+## Withheld structural information
+
+Evaluator-only until final candidate selection is frozen.
+
+## Held-out stochastic realizations
+
+Evaluator-only until all adaptation decisions are frozen.
+
+## Reference mechanical responses
+
+Evaluator-only during every adaptation and calibration stage.
+
+## Generated mechanical responses
+
+Evaluator-only until the reconstruction experiment is frozen.
+
+No LLM or conventional structural calibration method may access the mechanical reference targets.
+
+Do not allow a model to infer them from hidden mechanical-result filenames or cached tables.
+
+Do not include earlier field-specific mechanical measurements in the adaptation prompt.
+
+The primary experiment is structural-to-mechanical transfer.
+
+Providing actual mechanical target feedback would change the scientific question.
+
+---
+
+# 69. AUTHENTIC LLM RESPONSE CAPTURE
+
+Preserve actual ordinary ChatGPT responses.
+
+For each adaptation trajectory, retain:
+
+- Field ID.
+- Trial ID.
+- Original conversation ID.
+- Initial prompt.
+- Initial response.
+- Initial code.
+- Initial source-audit status.
+- Development structural results.
+- Actual feedback prompt.
+- Revised response.
+- Revised code.
+- Revision source-audit status.
+- Exact chronological evidence.
+- Prompt and response hashes.
+- Model interface metadata.
+- Protocol deviations.
+
+Do not fabricate responses.
+
+Do not substitute Codex-authored experimental generators and label them ordinary ChatGPT outputs.
+
+Do not manually repair returned modules.
+
+If an existing response must be recaptured, recover it from the original conversation without generating a new response.
+
+If the original thread cannot be continued, preserve the failure.
+
+Do not open a new chat to deliver its feedback.
+
+---
+
+# 70. SOFTWARE VERIFICATION
+
+Add focused tests for the new scientific requirements.
+
+## Dataset and provenance
+
+- Source hash authentication.
+- Duplicate detection.
+- Augmentation exclusion.
+- Crop-overlap detection.
+- Specimen hierarchy validation.
+- Unknown metadata handling.
+- Reproducible field selection.
+
+## Annotation
+
+- Correct phase semantics.
+- Exact phase counts.
+- Source-to-prepared-array mapping.
+- Annotation provenance.
+- Boundary censoring.
+
+## Generator transfer
+
+- Historical replay where applicable.
+- Composition-conditioned generation.
+- Exact field-specific counts.
+- Parameter bounds.
+- Deterministic replay.
+- Stochastic diversity.
+- Bounded candidate generation.
+
+## Structural calibration
+
+- Visible-descriptor-only objective.
+- Hidden descriptor isolation.
+- Query-budget accounting.
+- Candidate eligibility.
+- Deterministic selection.
+- Failure retention.
+
+## LLM experiments
+
+- Genuine source capture.
+- Same-thread feedback.
+- Equal registered opportunities.
+- No mechanical feedback leakage.
+- No hidden descriptor leakage.
+- No manual repair.
+
+## Mechanics
+
+- Field-specific material mapping.
+- X/Y loading.
+- Correct void handling.
+- Nominal stress normalization.
+- Complete directional response.
+- Reference-relative error.
+- Mesh-level identity.
+- Native result reopening.
+
+## Analysis
+
+- Field-level aggregation.
+- Specimen hierarchy.
+- Matched structural comparisons.
+- Matched mechanical comparisons.
+- Failure scoring.
+- Grouped validation.
+- Descriptor–mechanical association analysis.
+
+Do not weaken earlier scientific tests.
+
+Do not count repeated tests as independent material experiments.
+
+---
+
+# 71. LICENSED ANSYS EVIDENCE
+
+All authoritative mechanical measurements must come from actual licensed ANSYS execution.
+
+For every accepted result, preserve:
+
+- Source array hash.
+- Exact phase composition.
+- Native mesh identity.
+- Material inventory.
+- Loading direction.
+- Boundary-condition inventory.
+- Actual prescribed displacement.
+- Actual reactions.
+- Nominal stress.
+- Engineering strain.
+- Elastic strain energy.
+- Required phase stress summaries.
+- Native result-file hash.
+- Independent readback.
+- Mechanical acceptance.
+
+Report separately:
+
+- Reference source solves.
+- Generated source solves.
+- H1 source solves.
+- H2 source solves.
+- H3 source solves.
+- H4 source solves, if executed.
+- X-loading solves.
+- Y-loading solves.
+- Independent readback processes.
+- Unique geometries.
+- Cache reuse.
+- Failed attempts.
+
+Do not manufacture native evidence through interpolation, historical copying, or surrogate prediction.
+
+---
+
+# 72. MANUSCRIPT-GRADE FIGURES
+
+Produce reproducible scientific figures from actual data.
+
+## Figure 1 — Independent-validation framework
+
+Show the source hierarchy, reference sampling, reconstruction conditions, structural evaluation, and downstream mechanical evaluation.
+
+Label as schematic.
+
+## Figure 2 — External microscopy reference cohort
+
+Show actual P3 and F1 external fields with their categorical annotations and independence classifications.
+
+## Figure 3 — Generator transfer comparison
+
+Show representative actual outputs from Conditions A, B, and C.
+
+## Figure 4 — Visible structural reconstruction error
+
+Show field-level results and adaptation variability.
+
+## Figure 5 — Withheld structural reconstruction error
+
+Show the primary independent structural fidelity outcomes.
+
+## Figure 6 — Structural descriptor distributions
+
+Compare selected reference and generated size, shape, spacing, and void distributions.
+
+## Figure 7 — Mechanical reconstruction
+
+Show Ey and Ex reference-versus-generated values.
+
+## Figure 8 — Joint mechanical reconstruction error
+
+Show paired field-level condition comparisons.
+
+## Figure 9 — Structural versus mechanical fidelity
+
+Show relationships between structural error and mechanical reconstruction error.
+
+## Figure 10 — Descriptor importance
+
+Show defensible descriptive associations or grouped predictive-model results, depending on available evidence.
+
+## Figure 11 — Mesh verification
+
+Show actual H1/H2/H3/H4 results where available.
+
+## Figure 12 — Robust stress and phase-energy reconstruction
+
+Show phase-specific stress and load-sharing comparisons.
+
+## Figure 13 — Generator reliability and adaptation cost
+
+Show generation failures, structural qualification, candidate effort, and computational requirements.
+
+## Figure 14 — Cross-family generalization summary
+
+Distinguish P3 and F1 findings and actual specimen-level support.
+
+Use actual stored microscopy, generated arrays, and native measurements.
+
+Do not fabricate mechanical fields or curves.
+
+Export vector figures where appropriate.
+
+Preserve the underlying data and plotting code.
+
+---
+
+# 73. LITERATURE UPDATE
+
+Read the previous verified literature reviews.
+
+Extend the review to address:
+
+- Statistical microstructure reconstruction.
+- Descriptor completeness and degeneracy.
+- Stochastic reconstruction generalization.
+- External validation of generative materials models.
+- Relationships between structural descriptors and effective properties.
+- Image-based composite micromechanics.
+- Representative-volume considerations.
+- Microscopy sampling and specimen dependence.
+- Segmentation uncertainty.
+- Mesh verification in heterogeneous microstructures.
+- LLM-assisted procedural generation.
+- Hybrid generative design and conventional calibration.
+
+Verify all citations.
+
+For each retained source, record:
+
+- Bibliographic identity.
+- DOI or stable URL.
+- Publication status.
+- Access level.
+- Actual contribution.
+- Relevance to this study.
+- Distinction from the proposed manuscript.
+
+Do not claim novelty merely because the project uses an LLM and ANSYS.
+
+The intended contribution should be grounded in the combination of:
+
+- Controlled generative representations.
+- Independent external-field validation.
+- Quantitative withheld structural fidelity.
+- Native mechanical reconstruction.
+- Transparent comparison of LLM adaptation and conventional calibration.
+- Demonstrated limitations of simulation feedback and numerical optimization.
+
+If literature access is unavailable, document the unresolved review tasks.
+
+Do not fabricate a research gap.
+
+---
+
+# 74. MANUSCRIPT METHODS PACKAGE
+
+Create:
+
+`MANUSCRIPT_METHODS_V078.md`
+
+Include:
+
+1. Source datasets.
+2. Physical specimen and image hierarchy.
+3. Prospective reference selection.
+4. Annotation provenance.
+5. Exact field-specific phase composition.
+6. Historical generator identities.
+7. Shared composition conditioning.
+8. Frozen-representation transfer.
+9. Conventional descriptor calibration.
+10. Genuine LLM generator adaptation.
+11. Same-conversation structural feedback.
+12. Visible and withheld descriptors.
+13. Structural feasibility.
+14. Candidate-selection rules.
+15. Stochastic seed partitions.
+16. Held-out structural evaluation.
+17. Native reference mechanical evaluation.
+18. Native generated mechanical evaluation.
+19. Directional mechanical response.
+20. Reference-relative mechanical reconstruction.
+21. Mesh verification.
+22. Statistical sampling hierarchy.
+23. Structure–property analysis.
+24. Failure handling.
+25. Reproducibility and data availability.
+
+Describe actual completed procedures.
+
+Do not describe unexecuted plans as completed methods.
+
+---
+
+# 75. MANUSCRIPT RESULTS PACKAGE
+
+Create:
+
+`MANUSCRIPT_RESULTS_V078.md`
+
+Include actual:
+
+- Number of eligible original microscopy fields.
+- Number of authenticated physical specimens.
+- Number of selected external reference fields.
+- Annotation limitations.
+- Exact composition compliance.
+- Frozen-generator transfer performance.
+- Conventional calibration performance.
+- LLM adaptation performance.
+- Withheld-descriptor reconstruction fidelity.
+- Stochastic diversity.
+- Generator reliability.
+- Native reference mechanical responses.
+- Generated mechanical response distributions.
+- Mechanical reconstruction accuracy.
+- Directional reconstruction accuracy.
+- Numerical mesh sensitivity.
+- Structural–mechanical fidelity relationships.
+- Descriptor associations.
+- Family-specific generalization.
+
+Separate:
+
+- Registered primary analyses.
+- Registered secondary analyses.
+- Exploratory analyses.
+- Post-hoc observations.
+
+Do not hide unfavorable fields or failed generator adaptations.
+
+---
+
+# 76. MANUSCRIPT DISCUSSION
+
+Create:
+
+`MANUSCRIPT_DISCUSSION_V078.md`
+
+Address:
+
+1. Whether the frozen representations transfer to previously unused fields.
+2. Whether composition conditioning alone is sufficient.
+3. Whether conventional parameter calibration substantially improves reconstruction.
+4. Whether LLM adaptation provides additional generative flexibility.
+5. Whether that flexibility improves withheld structural fidelity.
+6. Whether structural improvements translate into mechanical reconstruction.
+7. Which descriptors appear most informative mechanically.
+8. Whether the results differ between P3 and F1.
+9. Whether LLM adaptations create new reliability limitations.
+10. Whether numerical sensitivity limits mechanical conclusions.
+11. Whether observed generalization is at the field, image, or specimen level.
+12. Whether the research now supports broader methodological claims.
+13. What additional validation is needed before publication.
+14. How the findings relate to verified prior literature.
+
+Do not force the discussion toward LLM superiority.
+
+A result in which conventional structural calibration is sufficient is scientifically valuable.
+
+A result in which LLM adaptation improves reconstruction only on particular fields is also valuable.
+
+The objective is understanding where the LLM contributes useful capability and where it does not.
+
+---
+
+# 77. INTEGRATED MANUSCRIPT DIRECTION
+
+Update the integrated proposed paper using the actual research through v0.7.8.
+
+Provisional title:
+
+**Large Language Models for Stochastic Microstructure Reconstruction and Mechanical Inverse Design: Generalization, Morphology Constraints, and the Limits of Simulation Feedback**
+
+Possible alternative:
+
+**Evaluating Large Language Models in Computational Microstructure Design: Structural Reconstruction, Mechanical Generalization, and Benchmarking Against Conventional Methods**
+
+Do not finalize the title until the actual evidence supports it.
+
+A potential paper structure:
+
+## 1. Introduction
+
+- Computational microstructure design.
+- Statistical reconstruction.
+- Generative representations.
+- LLM capabilities and limitations.
+- Need for controlled validation.
+
+## 2. LLM-based reconstruction
+
+- Real microscopy references.
+- Image and descriptor information.
+- Stochastic generation.
+- Structural accuracy.
+- Hidden descriptor fidelity.
+
+## 3. Mechanical modeling and optimization
+
+- Qualified native finite-element evaluation.
+- Reference and generated response.
+- Morphology drift during stiffness maximization.
+
+## 4. Controlled mechanical-feedback experiments
+
+- Same-conversation revisions.
+- Matched randomized comparisons.
+- Fixed parametric inverse design.
+- Conventional optimization benchmarks.
+- Repeated absence of established feedback advantage.
+
+## 5. Cross-family and independent-field validation
+
+- P3 and F1.
+- Frozen-representation transfer.
+- Conventional structural calibration.
+- LLM generative adaptation.
+- Structural and mechanical reconstruction.
+
+## 6. Discussion
+
+- Appropriate roles for LLMs.
+- Limits of descriptor-based reconstruction.
+- Reliability.
+- Numerical sensitivity.
+- Hybrid scientific workflows.
+- Generalization and physical limitations.
+
+Do not force every historical experiment into the main manuscript.
+
+Some exploratory studies may be better placed in supplementary materials.
+
+The final paper should present a coherent scientific argument rather than a chronological software development log.
+
+---
+
+# 78. REPRODUCIBILITY PACKAGE
+
+Prepare a compact reproducibility package containing:
+
+- Source dataset manifest.
+- Specimen and original-image hierarchy.
+- Field-selection procedure.
+- Reference-array identities.
+- Annotation procedures.
+- Frozen generator source.
+- Shared composition-conditioning source.
+- Field-specific composition inputs.
+- Parameter definitions.
+- Conventional calibration source.
+- Genuine LLM prompts and responses.
+- Candidate-selection records.
+- Seed partitions.
+- Structural descriptor definitions.
+- Structural outcome tables.
+- Native mechanical outcome tables.
+- Numerical verification tables.
+- Statistical analysis code.
+- Figure-generation code.
+- Dependency manifest.
+- Data dictionary.
+- Native artifact manifests.
+- Reproduction instructions.
+- Known limitations.
+
+Provide separate reproduction routes for:
+
+1. Geometry generation without ANSYS.
+2. Structural evaluation.
+3. Conventional parameter calibration.
+4. Analysis of captured LLM adaptations.
+5. Manuscript figure regeneration.
+6. Native mechanical evaluation with licensed ANSYS.
+
+Do not require another researcher to rerun hundreds of native simulations merely to regenerate analysis figures.
+
+Separate private provenance records from potential public supplementary data.
+
+Do not publicly expose:
+
+- Private conversation URLs.
+- Account identifiers.
+- Credentials.
+- License information.
+- Unnecessary local system paths.
+
+Verify source microscopy redistribution rights.
+
+Do not automatically publish or upload research data.
+
+---
+
+# 79. PAPER-READINESS AUDIT
+
+Assess the research against publication-level scientific requirements.
+
+## A. Source data
+
+- Are original microscopy fields authenticated?
+- Are specimen identities verified?
+- Are annotations defensible?
+- Are independent specimens distinguished from multiple crops?
+- Are redistribution conditions known?
+
+## B. Generative methodology
+
+- Is the representation reproducible?
+- Is stochastic generation reliable?
+- Is exact composition controlled?
+- Are visible and withheld descriptors separated?
+- Is morphology-family drift measured?
+
+## C. Conventional comparison
+
+- Is the calibration baseline credible?
+- Are adaptation budgets transparent?
+- Are the differences between parameter calibration and representation modification disclosed?
+- Are failed attempts included?
+
+## D. Mechanical methodology
+
+- Are both loading directions qualified?
+- Are source geometries preserved?
+- Is explicit void treatment correct?
+- Are important mechanical results numerically resolved?
+- Are local stress limitations acknowledged?
+
+## E. Experimental design
+
+- Are actual independent experimental units identified?
+- Is external-field selection prospective?
+- Is final candidate selection isolated from held-out results?
+- Are context and model limitations documented?
+
+## F. Scientific contribution
+
+- Is the contribution distinguishable from verified literature?
+- Does the study establish meaningful generalization?
+- Is the role of LLM adaptation better understood?
+- Are negative feedback findings scientifically integrated?
+- Are claims proportionate to the evidence?
+
+Classify each area as:
+
+- Supported.
+- Partially supported.
+- Unresolved.
+- Additional experiment required.
+
+Do not declare submission readiness merely because the repository passes its tests.
+
+Determine whether remaining issues are essential scientific gaps or optional extensions.
+
+---
+
+# 80. REQUIRED REPORTS
+
+Create the following reports, adapting organization to existing repository conventions.
+
+`V0_7_8_PROTOCOL.md`
+
+`V0_7_8_SOURCE_DATASET_AUDIT.md`
+
+`V0_7_8_SPECIMEN_HIERARCHY_AND_FIELD_SELECTION.md`
+
+`V0_7_8_ANNOTATION_QUALIFICATION.md`
+
+`V0_7_8_FROZEN_GENERATOR_TRANSFER.md`
+
+`V0_7_8_COMPOSITION_CONDITIONING.md`
+
+`V0_7_8_CONVENTIONAL_STRUCTURAL_CALIBRATION.md`
+
+`V0_7_8_LLM_GENERATIVE_ADAPTATION.md`
+
+`V0_7_8_HELDOUT_STRUCTURAL_RESULTS.md`
+
+`V0_7_8_REFERENCE_MECHANICS.md`
+
+`V0_7_8_MECHANICAL_RECONSTRUCTION_RESULTS.md`
+
+`V0_7_8_NUMERICAL_VERIFICATION.md`
+
+`V0_7_8_STRUCTURE_PROPERTY_ANALYSIS.md`
+
+`V0_7_8_GENERALIZATION_ANALYSIS.md`
+
+`V0_7_8_LITERATURE_UPDATE.md`
+
+`V0_7_8_REPRODUCIBILITY.md`
+
+`V0_7_8_PAPER_READINESS.md`
+
+`V0_7_8_VALIDATION.md`
+
+`V0_7_8_HANDOFF.md`
+
+Also create:
+
+- Manuscript methods.
+- Manuscript results.
+- Manuscript discussion.
+- Compact Dr. Wang research summary.
+- Complete machine-readable outcome tables.
+
+Avoid unnecessary repetition.
+
+Prioritize actual scientific results and independently traceable evidence.
+
+---
+
+# 81. REQUIRED MACHINE-READABLE TABLES
+
+Produce at least the following.
+
+## External reference inventory
+
+- Reference ID.
+- Family.
+- Dataset.
+- Physical specimen ID.
+- Original microscopy ID.
+- Crop coordinates.
+- Independence classification.
+- Annotation identity.
+- Exact phase counts.
+- Mechanical eligibility.
+
+## Candidate representation inventory
+
+- Reference ID.
+- Condition.
+- Adaptation trajectory.
+- Candidate identity.
+- Generator source hash.
+- Parameters.
+- Development feasibility.
+- Visible structural loss.
+- Final selection status.
+
+## Held-out structural outcomes
+
+- Reference ID.
+- Condition.
+- Trajectory.
+- Seed.
+- Generation success.
+- Exact composition.
+- Structural feasibility.
+- Visible descriptor error.
+- Withheld descriptor error.
+- Diversity.
+- Failure reason.
+
+## Reference mechanics
+
+- Reference ID.
+- Source array hash.
+- Mesh level.
+- Ey.
+- Ex.
+- Directional ratio.
+- Phase stress summaries.
+- Energy shares.
+- Native acceptance.
+
+## Generated mechanics
+
+- Reference ID.
+- Condition.
+- Trajectory.
+- Seed.
+- Mesh level.
+- Ey.
+- Ex.
+- Vertical reconstruction error.
+- Horizontal reconstruction error.
+- Joint mechanical error.
+- Directional hit status.
+- Native acceptance.
+
+## Numerical verification
+
+- Source geometry.
+- Family.
+- Mesh level.
+- Loading direction.
+- Modulus.
+- Stress metrics.
+- Phase energy.
+- Relative mesh change.
+- Reconstruction-error sensitivity.
+
+## Field-level comparisons
+
+- Field ID.
+- Specimen identity.
+- Condition.
+- Structural loss.
+- Mechanical loss.
+- Feasibility.
+- Diversity.
+- Adaptation cost.
+- Paired condition differences.
+
+Use actual data and explicit missing-value classifications.
+
+---
+
+# 82. INDEPENDENT SCIENTIFIC STATUS CLASSIFICATIONS
+
+Report the following separately.
+
+## Data and provenance
+
+- `SOURCE_DATASETS_AUTHENTICATED`
+- `SPECIMEN_HIERARCHY_ESTABLISHED`
+- `REFERENCE_FIELD_SELECTION_FROZEN`
+- `DUPLICATE_AND_AUGMENTATION_EXCLUSIONS_VERIFIED`
+- `ANNOTATION_PROVENANCE_ESTABLISHED`
+- `INDEPENDENT_PHYSICAL_SPECIMEN_VALIDATION`
+- `INDEPENDENT_ORIGINAL_MICROGRAPH_VALIDATION`
+- `NONOVERLAPPING_WITHIN_IMAGE_VALIDATION`
+
+These independence classifications may differ across fields.
+
+Do not mark specimen-level validation PASS if only image-level evidence exists.
+
+## Generators
+
+- `HISTORICAL_GENERATORS_PRESERVED`
+- `SHARED_COMPOSITION_CONDITIONING_QUALIFIED`
+- `FIELD_SPECIFIC_EXACT_COMPOSITION`
+- `FROZEN_REPRESENTATION_TRANSFER_EXECUTED`
+- `CONVENTIONAL_STRUCTURAL_CALIBRATION_EXECUTED`
+- `GENUINE_LLM_ADAPTATIONS_CAPTURED`
+- `SAME_CONVERSATION_STRUCTURAL_FEEDBACK_VERIFIED`
+- `HELDOUT_DESCRIPTOR_ISOLATION_VERIFIED`
+- `STOCHASTIC_DIVERSITY_VERIFIED`
+
+## Mechanics
+
+- `EXTERNAL_REFERENCE_MECHANICS_EXECUTED`
+- `GENERATED_STRUCTURE_MECHANICS_EXECUTED`
+- `X_Y_DIRECTIONAL_MECHANICS_QUALIFIED`
+- `REFERENCE_RELATIVE_MECHANICAL_ERROR_VERIFIED`
+- `H2_PRIMARY_MECHANICS_QUALIFIED`
+- `H3_NUMERICAL_VERIFICATION`
+- `H4_NUMERICAL_VERIFICATION`
+- `ROBUST_STRESS_METRIC_SENSITIVITY_ASSESSED`
+
+## Scientific findings
+
+- `FROZEN_REPRESENTATION_GENERALIZATION_SUPPORTED`
+- `CONVENTIONAL_CALIBRATION_IMPROVEMENT_SUPPORTED`
+- `LLM_GENERATIVE_ADAPTATION_IMPROVEMENT_SUPPORTED`
+- `LLM_ADVANTAGE_OVER_MATCHED_BUDGET_CALIBRATION`
+- `LLM_ADVANTAGE_OVER_EXTENDED_CALIBRATION`
+- `WITHHELD_STRUCTURAL_RECONSTRUCTION_SUPPORTED`
+- `MECHANICAL_RECONSTRUCTION_SUPPORTED`
+- `STRUCTURAL_MECHANICAL_FIDELITY_ASSOCIATION`
+- `CROSS_FAMILY_GENERALIZATION_SUPPORTED`
+- `NUMERICAL_RESOLUTION_OF_METHOD_DIFFERENCES`
+
+## Publication
+
+- `LITERATURE_CONTRIBUTION_JUSTIFIED`
+- `MANUSCRIPT_METHODS_COMPLETE`
+- `MANUSCRIPT_RESULTS_COMPLETE`
+- `MANUSCRIPT_DISCUSSION_COMPLETE`
+- `REPRODUCIBILITY_PACKAGE_COMPLETE`
+- `DATA_REDISTRIBUTION_STATUS_ESTABLISHED`
+- `PHYSICAL_MATERIAL_CALIBRATION`
+- `REPRESENTATIVE_VOLUME_QUALIFICATION`
+- `PAPER_SUBMISSION_READINESS_ASSESSED`
+
+Use PASS, PARTIALLY_SUPPORTED, FAIL, HOLD, NOT_RUN, NOT_ESTABLISHED, or another explicit justified status.
+
+Do not collapse the research into one global success classification.
+
+---
+
+# 83. EXECUTION SEQUENCE
+
+Follow this practical order.
+
+## Phase A — Historical audit and protocol
+
+1. Verify repository and HEAD.
+2. Authenticate v0.7.7.
+3. Verify historical protection.
+4. Read previous research and literature reports.
+5. Register the independent-validation research questions.
+6. Freeze source-selection principles.
+7. Commit protocol foundation.
+
+## Phase B — Source dataset inventory
+
+8. Authenticate P3 source dataset.
+9. Authenticate F1 source dataset.
+10. Read associated metadata and annotation documentation.
+11. Construct specimen and image hierarchy.
+12. Identify original images and augmentations.
+13. Identify duplicates and overlap.
+14. Determine eligible external-field population.
+15. Commit source audit.
+
+## Phase C — External field selection
+
+16. Freeze sampling rule and random seed.
+17. Select additional reference fields.
+18. Verify actual field independence classifications.
+19. Prepare immutable categorical arrays.
+20. Authenticate annotation provenance.
+21. Measure exact phase counts.
+22. Freeze source manifests.
+23. Commit reference dataset.
+
+## Phase D — Generator transfer preparation
+
+24. Authenticate frozen P3 generator.
+25. Authenticate frozen F1 generator.
+26. Establish minimal composition-conditioning adapters.
+27. Verify historical replay or quantify differences.
+28. Define family-level feasibility.
+29. Define field-conditioned morphology policy.
+30. Commit generator preparation.
+
+## Phase E — Structural evaluation and calibration preparation
+
+31. Freeze visible descriptors.
+32. Freeze withheld descriptors.
+33. Freeze descriptor normalization.
+34. Freeze structural scoring.
+35. Register development and held-out seeds.
+36. Implement conventional structural calibration.
+37. Register matched and extended calibration budgets.
+38. Freeze candidate-selection rules.
+39. Commit structural protocol.
+
+## Phase F — Actual conventional calibration
+
+40. Evaluate common baseline transfer.
+41. Execute matched-budget conventional calibration.
+42. Execute extended calibration if registered.
+43. Preserve all candidates and failures.
+44. Freeze conventional selections using visible development data.
+45. Commit conventional calibration evidence.
+
+## Phase G — Genuine LLM adaptation
+
+46. Verify actual model interface.
+47. Freeze independent trial identities.
+48. Submit genuine field-specific initial adaptation prompts.
+49. Capture returned generators.
+50. Audit source.
+51. Execute registered development structural evaluation.
+52. Return actual structural feedback in the original conversations.
+53. Capture genuine revised generators.
+54. Preserve failures.
+55. Freeze LLM candidate selections.
+56. Commit authentic model evidence.
+
+## Phase H — Final structural evaluation
+
+57. Verify all representation decisions are frozen.
+58. Open held-out geometry seed partition.
+59. Generate every registered final structural realization.
+60. Evaluate composition.
+61. Evaluate morphology.
+62. Evaluate visible descriptors.
+63. Evaluate withheld descriptors.
+64. Evaluate distribution-level fidelity.
+65. Evaluate stochastic diversity.
+66. Preserve all failures.
+67. Commit held-out structural results.
+
+## Phase I — Native mechanical qualification
+
+68. Verify inherited P3 and F1 mechanics.
+69. Qualify P3 X loading where required.
+70. Verify F1 explicit void semantics.
+71. Register resource budgets.
+72. Verify scalar evaluation routes.
+73. Freeze numerical verification subset.
+74. Commit mechanical qualification.
+
+## Phase J — Independent mechanical reconstruction
+
+75. Execute actual external reference mechanics.
+76. Execute actual registered generated-structure mechanics.
+77. Evaluate X and Y responses.
+78. Independently reopen native results.
+79. Verify reactions, energies, and material mapping.
+80. Calculate reference-relative mechanical errors.
+81. Preserve incomplete mechanical outcomes.
+82. Commit mechanical reconstruction evidence.
+
+## Phase K — Numerical verification
+
+83. Execute registered H1/H2/H3 comparisons.
+84. Execute bounded H4 checks only if justified.
+85. Compare global modulus sensitivity.
+86. Compare directional-ratio sensitivity.
+87. Compare robust phase stress and energy metrics.
+88. Execute native full-curve confirmation.
+89. Determine numerical limitations.
+90. Commit numerical verification.
+
+## Phase L — Scientific analysis
+
+91. Calculate field-level structural comparisons.
+92. Calculate field-level mechanical comparisons.
+93. Evaluate specimen-level aggregation where possible.
+94. Compare matched-budget conventional calibration and LLM adaptation.
+95. Compare extended conventional calibration.
+96. Analyze structural versus mechanical fidelity.
+97. Analyze descriptor–response associations.
+98. Evaluate registered sensitivity checks.
+99. Produce actual manuscript-grade figures.
+100. Commit scientific analysis.
+
+## Phase M — Manuscript and reproducibility
+
+101. Complete verified literature update.
+102. Update manuscript contribution.
+103. Write actual methods.
+104. Write actual results.
+105. Write evidence-grounded discussion.
+106. Complete reproducibility package.
+107. Assess data redistribution permissions.
+108. Conduct paper-readiness audit.
+109. Identify minimum remaining scientific requirements.
+110. Commit manuscript package.
+
+## Phase N — Final verification
+
+111. Run applicable active tests.
+112. Run applicable archived verification.
+113. Run new native evidence checks.
+114. Verify source and result hashes.
+115. Verify historical protected files.
+116. Verify genuine response provenance.
+117. Verify held-out information isolation.
+118. Review scientific claims.
+119. Write final handoff.
+120. Record actual Git commits.
+121. Verify final working tree.
+122. Confirm nothing was pushed.
+
+## Phase O — STOP
+
+Do not automatically begin another optimization experiment.
+
+Do not launch new mechanical-feedback trials.
+
+Do not change the independent-field cohort after observing outcomes.
+
+Do not restart historical porous compression.
+
+Do not initiate 3D mechanical reconstruction.
+
+Do not begin presentation work.
+
+Do not push automatically.
+
+---
+
+# 84. REQUIRED FINAL HANDOFF
+
+The final handoff must answer the following using actual evidence.
+
+## Source datasets and independence
+
+- Which datasets were authenticated?
+- How many original images were available?
+- How many physical specimens were independently authenticated?
+- How many additional reference fields were selected?
+- Which fields share specimen or original-image ancestry?
+- Which augmentations and duplicates were excluded?
+- Were annotation and phase semantics authenticated?
+- What physical calibration metadata were available?
+
+## Generator generalization
+
+- Which frozen generators were transferred?
+- Which composition-conditioning changes were required?
+- Did the adapters preserve historical generator behavior?
+- How accurate was frozen-representation transfer?
+- How much did conventional calibration improve reconstruction?
+- How much did LLM-assisted adaptation improve reconstruction?
+- Did LLM adaptations modify the actual generative representation?
+- Were exact composition and stochastic diversity preserved?
+- Which generation failures occurred?
+
+## Experimental control
+
+- How many genuine LLM conversations were executed?
+- How many genuine responses were captured?
+- Did all structural-feedback rounds stay in the original chats?
+- Were visible and withheld descriptors isolated?
+- Were mechanical reference responses withheld?
+- Were calibration evaluation budgets matched?
+- What additional computational effort differed between methods?
+- Were any deviations recorded?
+
+## Structural results
+
+- What were the field-level visible descriptor errors?
+- What were the field-level withheld descriptor errors?
+- Which reconstruction condition performed best for each field?
+- Did the LLM improve withheld fidelity?
+- Did extended conventional calibration match or exceed the LLM?
+- Were improvements robust to failed-output scoring?
+- Were improvements consistent across material families?
+
+## Mechanical results
+
+- What actual reference moduli were measured?
+- What generated modulus distributions were observed?
+- How accurately were Ey and Ex reconstructed?
+- What joint mechanical target-hit rates were observed?
+- Did structural improvement translate into mechanical improvement?
+- Did lower withheld-descriptor error correspond to better mechanics?
+- Which quantities remained numerically unresolved?
+
+## Numerical verification
+
+- Which geometries received H1/H2/H3 checks?
+- Were H4 checks performed?
+- What global modulus sensitivity was observed?
+- What directional-ratio sensitivity was observed?
+- What phase-stress and energy sensitivity was observed?
+- Did reconstruction-method comparisons change under refinement?
+- Which numerical claims are defensible?
+
+## Scientific interpretation
+
+- What level of external-field generalization is supported?
+- Is independent-specimen validation supported?
+- Does conventional calibration appear sufficient for some or all fields?
+- Does LLM generative adaptation provide measurable additional value?
+- What morphology descriptors appear most informative mechanically?
+- What limitations remain in establishing a structure–property relationship?
+
+## Publication
+
+- What defensible scientific contribution has been established?
+- How does it relate to verified literature?
+- Which parts of the earlier studies belong in the main paper?
+- Which should be supplementary?
+- What essential experiments remain before submission?
+- Is additional cross-family optimization necessary?
+- Is a query-budget experiment necessary or merely optional?
+- Is physical material calibration needed for the intended manuscript claims?
+- Is the available independent-field evidence sufficient for the proposed paper scope?
+
+## Verification
+
+- How many actual native source solves ran?
+- How many independent readbacks ran?
+- How many unique geometries were evaluated?
+- What native runtime and storage were required?
+- Which software tests passed?
+- Which licensed evidence checks passed?
+- Which failures were preserved?
+- Were historical files protected?
+- Which Git commits were created?
+- Is the final working tree clean?
+- Was anything pushed?
+
+Do not invent answers for unexecuted work.
+
+---
+
+# 85. NEXT-MILESTONE DECISION RULE
+
+Select the next research milestone using the actual v0.7.8 evidence.
+
+Do not automatically propose another large mechanical-feedback replication.
+
+## If conventional calibration transfers successfully
+
+Investigate whether the LLM is most valuable in constructing the initial generative representation rather than repeatedly selecting mechanical design parameters.
+
+A future controlled study could compare:
+
+- Researcher-authored generative representations.
+- Genuine LLM-authored representations.
+- LLM-assisted adaptations of a common procedural library.
+
+Use equivalent structural information and evaluation budgets.
+
+## If LLM adaptation robustly outperforms conventional calibration
+
+Investigate which algorithmic changes produced the improvement.
+
+Replicate the representation-adaptation experiment on additional independently authenticated fields.
+
+Consider whether the resulting adapted parameterizations can support conventional inverse design.
+
+## If both methods generalize poorly
+
+Investigate whether the limitation is:
+
+- Original generator representational capacity.
+- Inadequate structural descriptors.
+- Annotation uncertainty.
+- Unsupported material-family variation.
+- Excessive morphology restrictions.
+- Generation reliability.
+
+Do not simply relax acceptance criteria until the results improve.
+
+## If structural reconstruction improves but mechanical reconstruction does not
+
+Prioritize structure–property descriptor research.
+
+Investigate which mechanically relevant descriptors are missing from the current reconstruction objective.
+
+Consider a separately registered comparison between:
+
+- Conventional structural descriptors.
+- Mechanically informed structural descriptors.
+- Direct mechanical calibration.
+
+Do not alter the completed external-field experiment.
+
+## If numerical uncertainty remains dominant
+
+Prioritize numerical verification or a more robust mechanical objective before further fine-scale mechanical optimization.
+
+Do not expand LLM sample size solely to distinguish effects smaller than unresolved numerical sensitivity.
+
+## If independent specimen identity remains unavailable
+
+Determine whether a manuscript framed around image-field validation is defensible.
+
+If stronger material generalization claims are necessary, seek additional authenticated datasets or experimentally sourced reference fields with verified specimen identities.
+
+## If external-field validation is successful
+
+Proceed toward a focused integrated manuscript.
+
+Identify the minimum remaining publication-critical experiment.
+
+Avoid indefinitely extending the research campaign merely because more experiments are possible.
+
+---
+
+# 86. ABSOLUTE RESTRICTIONS
+
+Do not:
+
+- Fabricate additional microscopy fields.
+- Fabricate physical specimen identities.
+- Count augmentations as independent specimens.
+- Hide source-field overlap.
+- Modify original microscopy images or historical annotations.
+- Invent material chemistry.
+- Invent physical pixel calibration.
+- Select fields using favorable mechanical outcomes.
+- Use historical phase counts for every new field.
+- Silently alter frozen generators.
+- Repair returned experimental LLM code.
+- Fabricate genuine ChatGPT responses.
+- Move structural feedback into fresh conversations.
+- Expose withheld structural descriptors to calibration methods.
+- Expose reference mechanical responses during structural adaptation.
+- Use held-out outcomes for candidate selection.
+- Replace failed seeds.
+- Hide invalid outputs.
+- Fabricate native mechanical results.
+- Manufacture intermediate stress–strain checkpoints.
+- Treat correlated fields, seeds, particles, or mesh levels as independent physical specimens.
+- Claim full numerical convergence without sufficient evidence.
+- Claim calibrated physical material performance.
+- Claim representative-volume homogenization.
+- Claim damage or fracture resistance from linear-elastic stress metrics.
+- Repeat mechanical-feedback optimization solely to obtain favorable results.
+- Restart historical porous compression.
+- Begin unrelated 3D mechanical analysis.
+- Create new presentation materials.
+- Push automatically.
+
+---
+
+# FINAL SCIENTIFIC INSTRUCTION
+
+The Young Dawgs project has developed a substantial body of research in LLM-assisted microstructure generation, statistical reconstruction, finite-element mechanics, and computational inverse design.
+
+The completed studies demonstrate that LLMs can generate stochastic structures, satisfy meaningful morphology constraints, and produce prescribed numerical mechanical responses.
+
+However, repeated controlled experiments have not established a robust advantage from additional measured mechanical feedback.
+
+The research must now address the more fundamental publication question:
+
+**Can the generative methodology generalize beyond the particular microscopy fields used during its development?**
+
+Pipeline v0.7.8 must establish a defensible independent-validation dataset using additional authenticated microscopy fields from the P3 and F1 source families.
+
+Verify actual specimen identities, original microscopy provenance, field relationships, annotation methodology, native phase semantics, and physical scale where available.
+
+Do not count augmented copies or overlapping crops as independent specimens.
+
+Select the external reference cohort prospectively.
+
+Preserve the original frozen P3 and F1 generators.
+
+Where necessary, establish a minimal common composition-conditioning adapter that supports exact field-specific phase fractions without otherwise redesigning the generative representation.
+
+Evaluate three primary reconstruction strategies:
+
+1. Frozen-representation transfer with field-specific composition.
+2. Conventional calibration of existing morphology parameters.
+3. Genuine LLM-assisted adaptation of the generative representation.
+
+Use a meaningful matched structural evaluation budget and an additional stronger conventional calibration benchmark where feasible.
+
+Preserve actual independent LLM conversations.
+
+Keep structural-feedback revisions in their original threads.
+
+Do not provide mechanical feedback in this experiment.
+
+Separate visible structural descriptors, public feasibility requirements, and genuinely withheld structural descriptors.
+
+Freeze all candidate-selection decisions before opening held-out evaluation results.
+
+Generate new stochastic realizations.
+
+Require exact composition.
+
+Measure structural fidelity, distribution-level fidelity, feasibility, diversity, and reliability.
+
+Execute actual licensed ANSYS mechanics for the independent reference fields and registered generated structures.
+
+Evaluate both apparent loading directions.
+
+Compare generated mechanical responses against the corresponding authenticated reference responses.
+
+Investigate whether better structural reconstruction leads to better mechanical reconstruction.
+
+Analyze which structural descriptor families are associated with mechanical response.
+
+Conduct meaningful H1/H2/H3 numerical verification and limited H4 verification only when scientifically justified.
+
+Distinguish numerical sensitivity from stochastic material variability.
+
+Do not overstate conclusions about local stress fields.
+
+Preserve the actual specimen, field, generator, realization, and mesh hierarchy in statistical analysis.
+
+Do not assume that the LLM outperforms conventional calibration.
+
+Do not conceal failed adaptations.
+
+Do not claim independent-specimen generalization if the source metadata establish only independent images or nonoverlapping crops.
+
+Produce actual manuscript-grade methods, results, discussion, figures, and reproducibility evidence.
+
+Determine whether the completed project supports a coherent peer-reviewed paper and identify the minimum remaining publication-critical experiments.
+
+Preserve all prior scientific evidence.
+
+Create descriptive Git commits after every coherent set of changes.
+
+Do not push automatically.
+
+**Execute genuine independent-field validation, determine how well the existing microstructure representations generalize, investigate whether LLM-assisted generative adaptation provides measurable value beyond conventional calibration, evaluate the corresponding mechanical reconstruction using actual native finite-element results, produce reproducible manuscript-grade evidence, document the genuine findings and limitations, commit completed work, and STOP.**
