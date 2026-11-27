@@ -257,6 +257,17 @@ def mechanics():
     fig.suptitle('Prospective | Native element-associated stress and energy')
     save(fig,'14_phase_stress_and_energy')
 
+    fig, ax = plt.subplots(figsize=(6.1, 4.1), layout='constrained')
+    for i, (method, by_direction) in enumerate(result['full_curves'].items()):
+        for direction, observation in by_direction.items():
+            if observation['accepted']:
+                ax.plot(100 * np.asarray(observation['engineering_strains']), observation['nominal_MPa'],
+                        marker=['o','s','^'][i], color=PALETTE[i], label=f'{method} {direction}')
+    ax.set(xlabel='Achieved compressive strain (%)', ylabel='Nominal compressive stress (MPa)',
+           title='Prospective | Five licensed H2 checkpoints')
+    ax.legend(frameon=False)
+    save(fig, '16_native_stress_strain')
+
 
 def main():
     plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False, 'pdf.fonttype': 42})
