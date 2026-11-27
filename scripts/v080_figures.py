@@ -118,14 +118,14 @@ def run():
     improved=next(r for r in rows if r['trial_id'] not in ('BASE','REFERENCE') and r['seed']=='2000'
                   and paired[r['trial_id'],r['seed']]['mechanically_accepted']=='True')
     evidence={}
-    for axis,row,title,panel in ((a,original,'Initial\\nseed 2000','a'),
-                                 (b,improved,'Optimized\\nseed 2000','b')):
+    for axis,row,title,panel in ((a,original,'Initial','a'),
+                                 (b,improved,'Optimized','b')):
         path=ROOT/row['array_path']
         array(axis,path,title,P3)
         native=paired[row['trial_id'],row['seed']]['native_RST_sha256']
         evidence[panel]=identity(path)+f'; RST sha256={native}'
     stronger=campaign(3)/'envelope_calibration/seed_3000.npy'
-    array(c,stronger,'Stronger screen\\nseed 3000',P3)
+    array(c,stronger,'Stronger screen',P3)
     evidence['c']=identity(stronger)
     d.bar(['Feedback','Control'],[100*data['v072'][k] for k in ('MF','NF')],color=COLORS[:2])
     d.set(ylabel='Mean paired gain (%)',ylim=(0,120))
