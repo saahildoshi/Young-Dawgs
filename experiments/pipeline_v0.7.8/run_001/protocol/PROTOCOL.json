@@ -1,0 +1,123 @@
+{
+  "boundary": "Unit square plane stress compression, fixed normal displacement on opposing faces, single tangential pin, other tangential directions free. Rotate categorical array CCW for X.",
+  "categorical_material_map": {
+    "0": 1,
+    "1": 2,
+    "2": "void excluded from mesh"
+  },
+  "cohort_sha256": "7d22d252780253a17ecb27090ae7a8e9993f9692dcff2194dbcd6632bab30235",
+  "diagnostics": [
+    "phase area-weighted Q90 and Q95 von Mises relative to nominal stress",
+    "phase mean signed axial stress relative to nominal stress",
+    "phase elastic-energy share"
+  ],
+  "failure_caps": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "frozen_utc": "2026-11-27T04:27:51.741924+00:00",
+  "full_curve_cases": {
+    "F1_EXT_02": [
+      "REF",
+      "A"
+    ]
+  },
+  "inherited_code": {
+    "metamaterial_eval/simulation/composite_elastic.py": "e92464ee484a89f863283926e8c1cb067b6249a42f4de9f2579f144584c8faa5",
+    "metamaterial_eval/simulation/three_phase_elastic.py": "cbab8a552669b47fcbc54f0928420307afb9dc31275d7e4202f66beb0fd85aef",
+    "scripts/v071_mechanics.py": "2e375de354cd1c158d6199687f028137ea8a8fd2c195fddccce15a0e04964fc2"
+  },
+  "inherited_protocol_sha256": "ed35cd71c4b575e0c7dc0729886c2215f284973a60aed7ea94e4433554f6e02f",
+  "inherited_route_sha256": "94c85907a6cfacb66b10400bb9952ee9011a1a51debcaf9c3a2fc1d4eebf16fd",
+  "joint_targets": [
+    0.01,
+    0.02
+  ],
+  "mechanical_composition_fidelity": "Exact native target counts. Categorical raster is unchanged. No physical length scale or constitutive calibration inferred.",
+  "mechanical_seeds_count_per_selected_representation": 4,
+  "mesh_levels": [
+    1,
+    2,
+    3
+  ],
+  "mesh_rule": "Compare geometry-preserving H1/H2/H3 scalar runs at the first registered mechanical seed. Field 02 has lowest authenticated fiber fraction. Field 04 has the greatest authenticated void count. Store five-point H2 results for 02 reference and A.",
+  "native_evaluator_sha256": "b2dd01a756b7dcd4e2a9c2d656e148c08226a52e6266fde49a72c3d89acf242c",
+  "optional_extensions_excluded_from_native_budget": [
+    "H4",
+    "B_EXTENDED"
+  ],
+  "phase_materials_native_ids": {
+    "1": {
+      "E_MPa": 1000.0,
+      "nu": 0.3
+    },
+    "2": {
+      "E_MPa": 10000.0,
+      "nu": 0.3
+    }
+  },
+  "primary_cap": 0.1,
+  "primary_route": "H2 scalar 0.005 strain; new F1_EXT_02 reference X and Y checked against five-solve route, relative modulus difference <= 0.001",
+  "refinement_cases": {
+    "F1_EXT_02": [
+      "REF",
+      "A",
+      "B",
+      "C1",
+      "C2"
+    ],
+    "F1_EXT_04": [
+      "REF",
+      "A"
+    ]
+  },
+  "registration_resources": {
+    "estimated_worst_case_bytes": 227133711968,
+    "free_disk_bytes": 404768436224,
+    "physical_available_bytes": 33545269248,
+    "prior_raw_sizes": {
+      "H1_full": {
+        "observed_max_bytes": 358915011,
+        "observed_median_bytes": 358632113,
+        "pairs": 22
+      },
+      "H2_full": {
+        "observed_max_bytes": 1433248404,
+        "observed_median_bytes": 1432822765,
+        "pairs": 16
+      },
+      "H2_scalar": {
+        "observed_max_bytes": 1001130350,
+        "observed_median_bytes": 1000698313,
+        "pairs": 316
+      },
+      "H3_full": {
+        "observed_max_bytes": 5730155757,
+        "observed_median_bytes": 5729818845,
+        "pairs": 4
+      }
+    },
+    "raw_root": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v078\\run_001",
+    "source_solve_ceiling": 176
+  },
+  "resource_limits": {
+    "disk_reserve_bytes": 107374182400,
+    "maximum_native_jobs": 352,
+    "native_campaign_seconds": 36000,
+    "raw_storage_budget_bytes": 257698037760,
+    "readback_timeout_s": 900,
+    "solve_timeout_s": 1800
+  },
+  "seed_registry_sha256": "3647192194754468c8abe14d35a2eeef21caff95d5cda6534cafb845d75d06f5",
+  "selection_lock_requires_closed_llm_and_conventional_development": true,
+  "solver": "Licensed ANSYS Mechanical APDL 2024 R1, SMP 2 cores; independent original RST and database reopening",
+  "source_sha256": "f363814ab18c6faff3e1db810c0012997dc19fb7022e27218bf6fbb8f71bf836",
+  "strain_checkpoints": [
+    0.001,
+    0.002,
+    0.003,
+    0.004,
+    0.005
+  ]
+}
