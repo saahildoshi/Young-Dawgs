@@ -1,0 +1,148 @@
+{
+  "E_MPa": 1548.939691298833,
+  "accepted": true,
+  "checks": {
+    "energy_work": true,
+    "envelope_stress_matches_solid_integral": true,
+    "exact_native_constraints": true,
+    "finite_native_fields": true,
+    "independent_exports_identical": true,
+    "licensed_source_and_readback": true,
+    "linear_from_origin": true,
+    "native_connectivity": true,
+    "native_counts_match": true,
+    "native_elements": true,
+    "native_material_values": true,
+    "native_nodes": true,
+    "native_plane_stress": true,
+    "negligible_pin_reaction": true,
+    "phase_1_native_constitutive": true,
+    "phase_2_native_constitutive": true,
+    "phase_area_matches_labels": true,
+    "positive_stress_energy": true,
+    "prescribed_native_displacement": true,
+    "signed_reaction_and_balance": true,
+    "solid_area_void_excluded": true,
+    "total_elastic_energy_from_elements": true
+  },
+  "engineering_strains": [
+    0.005
+  ],
+  "frame": {
+    "axis": "X",
+    "geometry_transform": "90-degree CCW",
+    "readback_axis": "Y",
+    "refinement_per_source_axis": 2
+  },
+  "identity": {
+    "catalog_sha256": "c0608a934300abcbbeed7333cd99f9d41d12464393a6f212aeec63969c366328",
+    "configuration_id": "F1_EXT_02_REF",
+    "direction": "X",
+    "geometry_array_sha256": "d954e79224d1f05e523e35625195fad722609f601815c06b69322014e910936d",
+    "mesh_level": 2,
+    "partition": "external",
+    "protocol_sha256": "15b3a4f001f1c6032bf576f020a5d6ef63306e04c228dbb23de1da894c2731c9",
+    "realization": "reference",
+    "route": "scalar"
+  },
+  "independent_field_sha256": "e3b05c26a1a8a6d8687990aea6a9fc0fa3d43f7ea0ff56c6b0515ca4256afad9",
+  "independent_reopen_directory": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v078\\run_001\\F1_EXT_02_REF_reference_X_H2_scalar_read01",
+  "matrix_stress_ratio": {
+    "50": 0.8264945603219186,
+    "90": 1.171771629655865,
+    "95": 1.3117096452029389,
+    "99": 1.6438111433290485
+  },
+  "mechanical_key": "39235a712ecc91b9a4a4bd936cdaaab2f393c358c81e414549aef328eae45557",
+  "mesh_proof": {
+    "elements": 259976,
+    "envelope_area_mm2": 1.0,
+    "free_void_edges": 264,
+    "image_row0_at_top": true,
+    "material_elements": {
+      "1": 186044,
+      "2": 73932
+    },
+    "material_envelope_area_fractions": {
+      "1": 0.7097015380859375,
+      "2": 0.2820281982421875
+    },
+    "material_solid_area_fractions": {
+      "1": 0.7156199033756963,
+      "2": 0.2843800966243038
+    },
+    "mesh_id": "709975ad45d591b0b5e9ee9a6b8916451dd51e5f2f846790ac9946680a639ef9",
+    "no_unused_nodes": true,
+    "no_void_elements": true,
+    "nodes": 261106,
+    "outer_boundary_edges": 1996,
+    "passed": true,
+    "pins": [
+      0
+    ],
+    "shared_solid_interfaces": true,
+    "solid_area_mm2": 0.991729736328125,
+    "solid_components": 1,
+    "source_phase_counts": {
+      "0": 46511,
+      "1": 18483,
+      "2": 542
+    },
+    "void_area_mm2": 0.008270263671875
+  },
+  "native_curve": [
+    [
+      1.0,
+      0.005,
+      -0.005,
+      -0.005,
+      0.0,
+      -7.744698456494165,
+      7.744698456317511,
+      5.717445229687671e-10,
+      0.01936174614239716,
+      0.991729736328125,
+      261106.0,
+      259976.0
+    ]
+  ],
+  "native_database_sha256": "34c9241336085be2a21e8ad8f73cee639339410d94d296fc20d0784ea6a15aa8",
+  "native_field_path": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v078\\run_001\\F1_EXT_02_REF_reference_X_H2_scalar_read01\\fields.csv",
+  "native_result_sha256": "c10c53ba446d350ed74ac81d8cefaf72394804fc8328096cb34483ddee8fa155",
+  "nominal_MPa": [
+    7.744698456494165
+  ],
+  "phase_results": {
+    "1": {
+      "area_weighted_equivalent_stress_MPa": {
+        "50": 6.400951145625986,
+        "90": 9.07501793155943,
+        "95": 10.15879566457171,
+        "99": 12.73082162450839
+      },
+      "constitutive_relative_error": 5.958504491275524e-08,
+      "elastic_energy_share": 0.8859367363982305,
+      "element_count": 186044,
+      "mean_axial_strain": -0.006398204900047935,
+      "mean_signed_axial_MPa": -6.420600606728645,
+      "solid_area_fraction": 0.7156199033756963
+    },
+    "2": {
+      "area_weighted_equivalent_stress_MPa": {
+        "50": 11.12025533766011,
+        "90": 16.54615310697124,
+        "95": 18.51636193525242,
+        "99": 23.32482115334088
+      },
+      "constitutive_relative_error": 4.855593135538243e-08,
+      "elastic_energy_share": 0.1140632636017694,
+      "element_count": 73932,
+      "mean_axial_strain": -0.0011360149863987742,
+      "mean_signed_axial_MPa": -11.303792846478816,
+      "solid_area_fraction": 0.2843800966243038
+    }
+  },
+  "source_directory": "C:\\Users\\sd22446\\AppData\\Local\\YoungDawgs\\artifacts\\solver\\v078\\run_001\\F1_EXT_02_REF_reference_X_H2_scalar",
+  "status": "ACCEPTED",
+  "stress_convention": "native element-associated PLANE182 ETABLE S,EQV; area-weighted inverse CDF of matrix elements only"
+}
