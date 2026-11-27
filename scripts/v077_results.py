@@ -250,6 +250,10 @@ def handoff(measured,decisions,effects,methods,contrast,mesh,associations):
         return f'{100*min(estimates):+.3f} to {100*max(estimates):+.3f} pp' if estimates else 'unavailable'
     alternatives=sensitivity['initial_registered_alternatives']
     cap_rows=[{'overall':primary['overall']},alternatives['cap_5'],alternatives['cap_20']]
+    overall=primary['overall']
+    overall_result=(f'Across {overall["eligible_pairs"]} assigned pairs, mechanical feedback changed mean improvement by '
+        f'{percent(overall["estimate"])} pp (exact p = {num(overall["p"],5)}). '
+        'The measured comparison leaves an overall or task-dependent advantage unresolved.')
     effect_robustness=(f'The effect ranged from {interval(sensitivity["pair_omission"].values())} on omitting one pair, '
         f'{interval(sensitivity["seed_omission"].values())} on omitting one seed, and {interval(cap_rows)} across the 5%, 10%, and 20% failure caps. '
         f'The maximum observed absolute mesh-induced task-loss shift was {percent(mesh["max_shift"])} pp, with {mesh["changed"]} joint 2% hit-status changes.')
@@ -267,14 +271,16 @@ def handoff(measured,decisions,effects,methods,contrast,mesh,associations):
            'All policies used four queries from the same matched starts. Random search used seeded catalog samples. The GP policy used observed task losses, and the physics policy combined geometry and illustrative material priors with task-relevant development responses. Mechanical appendices distinguish the assigned ChatGPT arms. See [comparator policies](V0_7_7_CONVENTIONAL_OPTIMIZERS.md).',
            methods,
            grid(('Task','Lowest mean loss','Physics minus NF loss (pp)','GP minus IF loss (pp)'),compared),
-           effects,contrast,effect_robustness,
+           overall_result,effects,contrast,effect_robustness,
            f'{len(complete)} of {len(realizations)} measured catalog realizations had a complete mechanics vector, with dispositions {dict(disposition)}. All-attempt losses and regret are in the above table. The tightly scoped finite-catalog results establish where registered targets can be reached under the model. Shared measurements and project context limit claims about feedback advantages. See [held-out outcomes](V0_7_7_HELDOUT_RESULTS.md) and [mesh sensitivity](V0_7_7_NUMERICAL_VERIFICATION.md).',
+           'All 72 held-out label arrays qualified against the frozen morphology rules. F02 at seed 9302 retained a failed independent X-direction result reopening and received the registered incomplete-vector penalty. The development partition separately retained the F09 seed 9202 geometry rejection.',
+           'The largest mesh-related loss shift exceeded either observed task-level feedback effect. The bounded, incomplete mesh comparison limits claims about the stability of those small effects.',
            '## Scientific scope and next milestone',
            ' '.join(maxima)+' These descriptive associations can reflect covarying morphology. Exact composition, finite-field constraints, and structural failures remain auditable. The unresolved competitive stress separation limits stiffness–stress interpretation.',
            'Historical P3 and contemporary F1 give separate demonstrations of catalog-based inverse design on selected composite fields. This study combines matched feedback assignment, authenticated native mechanics, and conventional comparisons under a shared query budget. The literature documents stochastic inversion, stress aggregation, and sequential LLM optimization separately. See [literature](V0_7_7_LITERATURE_UPDATE.md) and [cross-family interpretation](V0_7_7_CROSS_FAMILY_INTERPRETATION.md).',
            'The methods, results, and discussion are retained for manuscript use. The next publication-critical experiment is independent specimen-field validation with verified annotation and provenance. A contemporaneous P3/F1 crossed-task study is needed for a family-specific feedback claim. Budget variation is an optional extension for a separate query-efficiency claim. Physical performance claims require material characterization and calibration.',
            '## Verification',
-           'The [validation report](V0_7_7_VALIDATION.md) records actual native source and readback counts, query counts, resource use, software results, and preserved failures. The private final evidence index covers compact data and reproducibility files. Native binaries remain machine-local. Historical evidence and previous releases remain preserved, and the campaign commits are local.')
+           'The [validation report](V0_7_7_VALIDATION.md) records actual native source and readback counts, query counts, resource use, software results, and preserved failures. The [private evidence index](../../experiments/pipeline_v0.7.7/run_001/reproducibility/FINAL_EVIDENCE_SHA256.json) records the indexed artifacts and campaign commit identities. Native binaries remain machine-local. Historical evidence and previous releases remain preserved.')
 
 
 def synthesis():
