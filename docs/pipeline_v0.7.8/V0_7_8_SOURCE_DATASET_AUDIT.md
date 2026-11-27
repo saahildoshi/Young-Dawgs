@@ -1,0 +1,13 @@
+# Authenticated microscopy source inventory
+
+## F1 transverse C/PEEK
+
+The complete local version 1 archive matched its recorded historical SHA-256. The previous source TIFF and PNG annotation were also checked as individual archive members. The inventory found 2,032 paired unaugmented tiles across the four collections and 400 exact decoded-image duplicate groups across the collections. Dataset I contains the 500 original tiles documented as C/PEEK. The other collections contain reused fields or mixed materials and remain outside the primary validation pool. [Publisher metadata](https://research.utwente.nl/en/datasets/annotated-images-of-microscopy-images-from-carbon-fibre-composite-2/) and [DOI metadata](https://api.datacite.org/dois/10.4121/bf11171a-1f57-4a8a-9768-757850d13665)
+
+Dataset I has seven source filename groups. In every group, the differences across consecutive column seams were substantially smaller than differences across perpendicular seams or distant tile pairs. This corroborates the coordinate suffixes as positions within the source scans. The documentation does not map the prefixes to specific specimen or section identities, and the paired source data lack an authenticated fine-scale calibration. Field validation can proceed with those limitations. Source labels are 0 matrix, 1 transverse fiber sections, and 2 void. The annotation approximates fibers by circles and derives void boundaries from intensity thresholds.
+
+## P3 Ni-WC
+
+Both local Safdar archives matched the Zenodo MD5 checksums. The audit authenticated 405 image-mask pairs representing nine transformations of each of 45 crop stems. The paper describes four underlying SEM images and crop overlap of 50% along each axis. All published archive members are transformed. Reversing a flip or using a brightness-adjusted crop would leave the original acquisition bytes and provenance unresolved. No P3 primary reference was admitted. The author's named phase classes and annotation process are documented, while raw ID 5 remains a provisional interpretation given the missing original export legend. [Zenodo dataset](https://zenodo.org/records/17315241), [source article](https://juser.fz-juelich.de/record/1047296/files/1-s2.0-S1044580325009349-main.pdf) and [author notebooks](https://github.com/Mutahar-Safdar/SEM_Segmentation_ViTs)
+
+The minimum P3 evidence is an unaugmented SEM field with its matching native annotation, an authoritative numeric label map, and source crop, imaging, and specimen relationships. Preserve original archive provenance and cite the data under CC BY 4.0. F1 is available under CC0 1.0. Both inventories retain member hashes, categorical counts, and duplicate relationships.
