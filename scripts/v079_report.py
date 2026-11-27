@@ -238,7 +238,7 @@ def execute():
              '## Verification and manuscript', resource, f"The maintained test suite passed {software['active_passed']} tests. "
              'The [verification report](V0_7_9_VALIDATION.md) describes archive-wide test failures and the [reproduction guide](V0_7_9_REPRODUCIBILITY.md) identifies raw and compact dependencies.',
              'The narrower numerical paper is ready for manuscript integration and an independent reproducibility audit. A specimen-level claim remains on hold. '
-             'No external data, correspondence or commits were pushed by the campaign. The starting commit was ' + START + '.')
+             'No correspondence was sent. The campaign issued no push command. The origin/master reflog independently records a push that included the first two v0.7.9 commits. The starting commit was ' + START + '.')
     statuses = {
         'PASS': ['F1_SOURCE_PROVENANCE_AUDITED','ADDITIONAL_INDEPENDENT_REFERENCE_FIELDS_AVAILABLE','CONFIRMATION_COHORT_FROZEN',
                  'F1_EXT02_HISTORICAL_RESULT_AUTHENTICATED','F1_EXT02_DESCRIPTOR_LOSS_DECOMPOSED',
