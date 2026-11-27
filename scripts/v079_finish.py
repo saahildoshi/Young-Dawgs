@@ -144,6 +144,14 @@ def index():
     protect_history()
     write(ROOT / 'INFORMATION_ISOLATION.json', verify_isolation())
     mechanism_table()
+    changelog = git('log', '--reverse', '--format=%H%x09%s', START + '..HEAD').decode().splitlines()
+    write(ROOT / 'CAMPAIGN_COMMITS.json', {
+        'starting_head': START,
+        'source_branch': git('branch', '--show-current').decode().strip(),
+        'observed_origin_master': git('rev-parse', 'origin/master').decode().strip(),
+        'commits_before_final_release_index': [
+            {'commit': row.split('\t', 1)[0], 'subject': row.split('\t', 1)[1]} for row in changelog],
+    })
     write(ROOT / 'ENVIRONMENT.json', {'Python': sys.version, 'platform': platform.platform(), 'NumPy': np.__version__,
                                      'SciPy': scipy.__version__, 'Matplotlib': matplotlib.__version__, 'Pillow': pillow_version,
                                      'psutil': psutil.__version__, 'native_solver': 'ANSYS Mechanical APDL 2024 R1 SMP 2 cores'})

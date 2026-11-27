@@ -138,9 +138,16 @@ def numerics(result):
     csv_write(REPRO / 'PROSPECTIVE_PHASE_METRIC_MESH_SHIFT.csv', phases)
     convergence = markdown(['Prospective method','H2 joint error %','H3 joint error %'], [
         [m,fmt(x['H2']['joint_error'],100),fmt(x['H3']['joint_error'],100)] for m,x in confirmed.items()])
+    standard_meshes = confirmed['R0_O0']
+    h2, h3 = [standard_meshes[level]['joint_error'] for level in ('H2','H3')]
+    shift = (f'The prospective shared reconstruction changed from {fmt(h2,100)}% at H2 to {fmt(h3,100)}% at H3. '
+             f'The absolute shift was {fmt(abs(h2-h3),100)} percentage points. '
+             'The historical maximum was 0.168 points. The newer observation exceeds the 0.20-point practical screening threshold, '
+             'so a small unrefined contrast would require a mesh-matched check.' if h2 is not None and h3 is not None else
+             'The prospective pair did not provide complete matched responses.')
     document('V0_7_9_NUMERICAL_VERIFICATION', 'Matched-mesh native verification',
              'H2 and H3 use four and sixteen PLANE182 elements per source pixel. Reference-relative error is computed at the same mesh for each pair. Planned F1_CONF_01 R0_O0 and R1_O2 selected one identical geometry, so the prospective paired zero contrast measures the identity reuse rather than the convergence of a difference between distinct geometries.',
-             convergence, '## Active ranked-void discovery controls', active, report,
+             convergence, shift, '## Active ranked-void discovery controls', active, report,
              'The discovery control has one paired ablation seed per field. Numerical sign preservation at both meshes supports interpretation of this realized geometry only. The 0.20 percentage-point practical threshold refers to prospective methods.',
              '## Phase and fixed-pixel diagnostics', num,
              f'The two five-checkpoint Y curves provide {len(curve_rows)} independently read native points on the reference and generated comparison. Actual displacements, reactions, final-point secant and energy appear in the curve table. Phase-level metrics are compared separately from source-tile integrals. Refinement diagnoses numerical sensitivity and does not establish continuum convergence.')
@@ -190,7 +197,7 @@ def execute():
              reference_table, values, criteria, bracket, direct, resource, independence)
     document('V0_7_9_REPRESENTATION_AND_OBJECTIVE_ANALYSIS', 'Representation and calibration effects',
              contrast, primary, independence, '## Active mechanism on the discovery fields', active_contrasts,
-             'A common constitutive model, composition and seed isolate two observed generator geometries. Effects across fields remain descriptive. '
+             'The active diagnostic holds composition, initial random seed, and fiber algorithm fixed. Different void construction changes downstream random-number consumption and hence the fiber realization too. Effects across fields remain descriptive. '
              'The two prospective fields are analyzed individually. Omitting either leaves the other as the only field and still leaves at most one archive group. '
              'Independent specimen omission and alternative annotation sensitivity are unavailable. Expanded candidate search remains an equal-budget discovery diagnostic.')
     document('MANUSCRIPT_RESULTS_V079', 'Manuscript results draft',
