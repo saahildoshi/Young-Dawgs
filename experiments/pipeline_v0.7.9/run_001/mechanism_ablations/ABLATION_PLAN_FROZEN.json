@@ -1,0 +1,110 @@
+{
+  "common_capacity": "12 outer fiber candidates and 24 void builders for comparative mechanism arms. Six outer fiber candidates for paired effort sensitivity; original C1/C2 run unchanged in reproduction arms.",
+  "failure": "Retain all failures with structural loss 5. Common 0.10 pairwise categorical diversity floor.",
+  "frozen_utc": "2026-11-27T13:51:06.383896+00:00",
+  "geometry_only": true,
+  "mechanisms": {
+    "C1_R1": {
+      "llm": "C1"
+    },
+    "C1_R1_6": {
+      "fiber_budget": 6,
+      "llm": "C1"
+    },
+    "C2_R1": {
+      "llm": "C2"
+    },
+    "C2_R1_6": {
+      "fiber_budget": 6,
+      "llm": "C2"
+    },
+    "COMBINED": {
+      "ranked_fiber": true,
+      "ranked_void": true
+    },
+    "COMBINED_6": {
+      "fiber_budget": 6,
+      "ranked_fiber": true,
+      "ranked_void": true
+    },
+    "ORIGINAL": {},
+    "ORIGINAL_6": {
+      "fiber_budget": 6
+    },
+    "RANGE_1": {
+      "fiber_size_spread": 0.32,
+      "retarget": true,
+      "wider": {
+        "contact_scale": 0.2,
+        "radius_scale": 0.84
+      }
+    },
+    "RANGE_2": {
+      "fiber_size_spread": 0.45,
+      "retarget": true,
+      "wider": {
+        "contact_scale": 0.35,
+        "radius_scale": 0.9
+      }
+    },
+    "RANGE_3": {
+      "fiber_size_spread": 0.58,
+      "retarget": true,
+      "wider": {
+        "contact_scale": 0.5,
+        "radius_scale": 0.96
+      }
+    },
+    "RANGE_4": {
+      "fiber_size_spread": 0.7,
+      "retarget": true,
+      "wider": {
+        "contact_scale": 0.6,
+        "radius_scale": 1.03
+      }
+    },
+    "RANKED_FIBER": {
+      "ranked_fiber": true
+    },
+    "RANKED_VOID": {
+      "ranked_void": true
+    },
+    "RETARGET": {
+      "retarget": true
+    }
+  },
+  "primary": "F1_EXT_02",
+  "primary_seeds": [
+    11000,
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006,
+    11007
+  ],
+  "retrospective_conditions": [
+    "ORIGINAL",
+    "RETARGET",
+    "RANGE_1",
+    "RANKED_VOID",
+    "RANKED_FIBER",
+    "COMBINED"
+  ],
+  "retrospective_seeds": [
+    11000,
+    11001,
+    11002,
+    11003
+  ],
+  "selection": "Prefer a simple variant with >=7/8 valid primary seeds, improved strict loss relative to original and no greater than 0.1 discovery-field median strict loss degradation among retrospective fields.",
+  "sources": {
+    "experiments/pipeline_v0.7.8/run_001/composition_conditioning/F1_composition_conditioned.py": "9854fdcdbc29679f1e1dd99404a8af8fdad165f7091c63fea24d91d7a5f6b2d4",
+    "experiments/pipeline_v0.7.8/run_001/field_selection/REFERENCE_COHORT_FROZEN.json": "7d22d252780253a17ecb27090ae7a8e9993f9692dcff2194dbcd6632bab30235",
+    "experiments/pipeline_v0.7.8/run_001/llm_adaptation/V078_F1_EXT_02_C1/generator_r1.py": "ddaa07cb325974f6c0a099b531a3affa0b1d15ec71f3260af2c1840fd24d836c",
+    "experiments/pipeline_v0.7.8/run_001/llm_adaptation/V078_F1_EXT_02_C2/generator_r1.py": "388b20ed8af1c5a6386b810f981ac0dada5ebaabd64e71b3c603cc50557112e3",
+    "scripts/v079_ablations.py": "dca9672550cee3efed5cadd81c82d446c3c6c6f9bdee211de4fa260f3b761cf1",
+    "scripts/v079_hybrid.py": "15002ee489e5200fd2dd73c7cb0591b37db79b62f7c44f78e84e6528e09c8383"
+  }
+}
