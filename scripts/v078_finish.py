@@ -196,6 +196,14 @@ def summarize():
         f'was {pct(shifts["modulus"])} and the largest relative matrix Q95 change was {pct(shifts["matrix_Q95"])}. '
         'These observed differences characterize the registered refinement cohort.'
     )
+    lower_fiber = result['field_mechanical']['F1_EXT_02']
+    influential_mechanics = (
+        f'For F1_EXT_02, the corresponding mean joint mechanical loss was {pct(lower_fiber.get("B"))} '
+        f'after matched calibration and {pct(lower_fiber.get("C"))} after ChatGPT adaptation.'
+    )
+    field_ranks = result['same_mesh_method_ranks'].get('F1_EXT_02', {})
+    mesh_ranks_table = grid(('Mesh', 'Same-mesh order by joint error', 'B minus C'),
+        [(level, ', '.join(row['order']), pct(row['B_minus_C_gap'])) for level, row in field_ranks.items()])
     assoc = result['association']
     association_text = (
         f'The exploratory field-centered rank association for strict withheld loss versus joint modulus error was '
@@ -214,14 +222,16 @@ def summarize():
          mesh_note,
          grid(('Native observable', 'Maximum H2-to-H3 relative change'), [(name, pct(v)) for name, v in shifts.items()]),
          'Numerical shifts can differ across global stiffness and local stress. A change between H2 and H3 provides an empirical diagnostic. Limited mesh depth and finite pixel boundaries leave continuum convergence unresolved.',
-         'Four selected geometry-direction combinations were scheduled for five native checkpoints at H2. The source evidence retains the achieved strain, signed forces, elastic energies, native result identities, and independent reopened exports.')
+         'F1_EXT_02 has both ChatGPT trajectories and matched calibration at all registered meshes for the first mechanical seed. The same-seed comparison ranks the methods below. The all-seed primary contrasts remain separate.',
+         mesh_ranks_table,
+         'The trend table identifies shrinking, growing, nonmonotonic and unavailable shifts for each geometry and direction. The curves retain the five solved checks, achieved strain, signed forces, elastic energies and independent reopenings.')
     text('V0_7_8_STRUCTURE_PROPERTY_ANALYSIS.md', 'Structural fidelity and apparent mechanical fidelity',
          association_text,
          grid(('Descriptor', 'Field-centered Spearman rho', 'Distinct accepted realizations'),
               [(k, fmt(row['rho']), row['unique_realizations']) for k, row in assoc.items()]),
          'The paired analysis uses exact field-specific composition. Thus between-method variation within each field reflects geometry and numerical behavior at that composition. Shared reference geometry and covariation of descriptors still limit causal attribution. A predictive fit would have too few independent source groups for defensible external validation.')
     text('V0_7_8_GENERALIZATION_ANALYSIS.md', 'Field-specific generalization',
-         benchmark, structure_paired, mech_paired, association_text,
+         benchmark, influential_mechanics, structure_paired, mech_paired, association_text,
          'Each field contributes equal weight after averaging over its two independent C trajectories and their fixed seeds. The all-attempt scores, accepted-only, alternative caps, equal descriptor family weights and leave-one-field and seed results are preserved.',
          'The mechanical data support a downstream apparent-response comparison within F1. P3 remains at the original-field provenance gate. Cross-family or independent-specimen generalization remains unresolved.')
     text('MANUSCRIPT_RESULTS_V078.md', 'External-field results',
@@ -229,7 +239,7 @@ def summarize():
          f'The study retained {ordinary}. All eight initial adaptations and their single revisions were evaluated on the same four visible development seeds. The chosen representation was the revision in seven chats and the initial adaptation in one chat.',
          '## Strict held-out structural reconstruction',
          structural_table, benchmark,
-         '## Downstream mechanical reconstruction', agreement, mech_paired, mesh_note, association_text)
+         '## Downstream mechanical reconstruction', agreement, influential_mechanics, mech_paired, mesh_note, association_text)
     text('MANUSCRIPT_DISCUSSION_V078.md', 'Implications for external-field transfer',
          'A numerical composition adapter extends the same stochastic representation to unseen C/PEEK fields. Parameter search improves fitted geometry within the inherited morphology space. Actual ChatGPT modules changed disk, void and placement mechanisms while keeping the same material labels and composition. The low-fiber F1_EXT_02 provided a clear example of gains when the original representation could not reproduce structural characteristics within its registered preset range.',
          'The held-out field-level effects expose a limitation of visible development fit as a surrogate for morphology generalization. Even lower structural error does not guarantee improved X/Y stiffness. The sealed mechanical outcomes, within-field rank analysis, and refinement shifts separate these scientific questions.',
@@ -254,7 +264,7 @@ def summarize():
          f'The native workload recorded {actual["native_job_kinds"].get("LICENSED_SOURCE_SOLVE", 0)} source attempts and {actual["native_job_kinds"].get("INDEPENDENT_READ_ONLY_RST_REOPEN", 0)} readback attempts. Actual passed process counts were {successes.get("LICENSED_SOURCE_SOLVE", 0)} native sources and {successes.get("INDEPENDENT_READ_ONLY_RST_REOPEN", 0)} independent reopens. It consumed {actual["logical_raw_bytes"]/2**30:.2f} GiB of logical raw storage and {actual["cumulative_native_seconds"]/3600:.2f} cumulative native process hours.')
     text('DR_WANG_RESEARCH_SUMMARY.md', 'Research summary for Dr. Xianqiao Wang',
          'We evaluated whether our F1 generators reconstructed previously unused microscopy fields. Four authenticated transverse C/PEEK fields were selected before the outcomes were observed. The author masks supply exact matrix, fiber-section and void counts. They leave specimen identity and physical scale unresolved.',
-         benchmark, agreement, mesh_note,
+         benchmark, agreement, influential_mechanics, mesh_note,
          'The strongest result is a field-specific structural benefit from changing the generative representation. Matched and extended calibration and the other three fields bound that interpretation. Further specimen-provenance replication is the minimum next step for broader claims. The published P3 package supplies only augmented fields, so P3 remains out of the external comparison. [Full research handoff](V0_7_8_HANDOFF.md)')
     text('V0_7_8_HANDOFF.md', 'Young Dawgs v0.7.8 research handoff',
          '## Microscopy and controls',
@@ -262,7 +272,7 @@ def summarize():
          f'The shared F1 and P3 modules preserve their historical morphology logic with native composition inputs. The adapters reproduced six historical arrays exactly on six audited runs. A uses the original F1 controls. B uses three external structural evaluation opportunities including the baseline, and extended B uses sixteen. C retains {ordinary}, with two numeric-only scientific turns per trajectory. Family-wise field selection and final candidates were locked before independent stochastic and native mechanics evaluation.',
          '## Structural reconstruction', structural_table, benchmark,
          f'The all-attempt held-out structural dispositions are {dict(structure_counts)}. Profiles replayed the first development seed over {len(work["internal_geometry_diagnostics"])} attempted generator settings and recorded exact Python packing and void-builder invocations. ChatGPT token usage and billing are unavailable. [Trial and candidate evidence](V0_7_8_LLM_GENERATIVE_ADAPTATION.md)',
-         '## Mechanical reconstruction and uncertainty', ref_table, agreement, mech_paired, mesh_note, association_text,
+         '## Mechanical reconstruction and uncertainty', ref_table, agreement, influential_mechanics, mech_paired, mesh_note, association_text,
          'Numerical resolution, stochastic spread, annotation uncertainty and specimen provenance constrain the interpretation of every measured difference. The method produces finite-domain proxy responses under illustrative elastic properties.',
          '## Reproducibility and manuscript use',
          f'The tracked historical package is conserved. The new campaign records {actual["primary_directional_requests"]} logical primary directional requests and {actual["primary_unique_geometry_count"]} unique primary geometries. The exact native receipts, code, data, tables and figures accompany the manuscript methods, results and discussion. The private compact release and clean local history are verified by the index. [Validation report](V0_7_8_VALIDATION.md) and [paper-readiness audit](V0_7_8_PAPER_READINESS.md)',

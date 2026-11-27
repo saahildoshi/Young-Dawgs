@@ -285,6 +285,49 @@ def mesh_analysis(data):
     return rows, sensitivity
 
 
+def mesh_ranks(native):
+    ranks = {}
+    for level in ('1', '2', '3'):
+        effects = {}
+        for row in native['refinement']:
+            result = row['mesh'][level]['joint_reference_relative']
+            if row['role'] != 'REF' and result['complete']:
+                effects.setdefault(row['field'], {})[row['role']] = result['joint_error']
+        for field, methods in effects.items():
+            if {'C1', 'C2'} <= methods.keys():
+                methods['C'] = mean((methods.pop('C1'), methods.pop('C2')))
+            ranks.setdefault(field, {})[f'H{level}'] = {
+                'same_mesh_joint_error': methods,
+                'order': sorted(methods, key=lambda method: (methods[method], method)),
+                'B_minus_C_gap': methods['B'] - methods['C'] if {'B', 'C'} <= methods.keys() else None,
+            }
+    return ranks
+
+
+def mesh_trends(rows):
+    grouped = defaultdict(list)
+    for row in rows:
+        grouped[row['field'], row['role'], row['axis']].append(row)
+    trends = []
+    for (field, role, axis), received in grouped.items():
+        answer = {'field': field, 'role': role, 'axis': axis}
+        for key in ('modulus', 'matrix_Q95', 'fiber_energy'):
+            values = [r[key] for r in sorted(received, key=lambda r: r['level'])]
+            if any(value is None for value in values) or len(values) != 3:
+                answer[key] = 'INSUFFICIENT_NATIVE_CHECKS'
+            else:
+                coarse, fine = np.diff(values)
+                if coarse * fine < 0:
+                    answer[key] = 'NONMONOTONIC_ON_REGISTERED_MESHES'
+                elif abs(fine) <= abs(coarse):
+                    answer[key] = 'SHRINKING_PAIRED_SHIFT'
+                else:
+                    answer[key] = 'GROWING_PAIRED_SHIFT'
+        trends.append(answer)
+    table('NUMERICAL_TREND_CLASSIFICATIONS.csv', trends)
+    return trends
+
+
 def synthesis():
     stats = read(STRUCT)
     native = read(MECHANICS)
@@ -357,6 +400,7 @@ def synthesis():
               'reference_mechanics': ref, 'merged_attempts': merged, 'field_summary': by_condition,
               'field_mechanical': fields, 'mechanical_effects': mechanics_effects, 'mesh': mesh, 'H2_H3_shifts': shifts,
               'association': association, 'native_receipts': native['receipts'], 'sensitivity': sensitivity,
+              'same_mesh_method_ranks': mesh_ranks(native), 'numerical_trend_classifications': mesh_trends(mesh),
               'distinct_association_realizations': len(pairs),
               'associations_are_descriptive': True, 'specimen_generalization': 'NOT_ESTABLISHED',
               'verified_families': ['F1'], 'P3': read(COHORT)['P3_primary_status']}
