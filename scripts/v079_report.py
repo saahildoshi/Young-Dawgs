@@ -177,7 +177,9 @@ def execute():
                "describe method slots, including exact identity reuse. They do not give independent material sample sizes.")
     resource = (f"{total_sources} licensed directional source solves and {total_readbacks} independent native reopenings ran in v0.7.9. "
                 f"{receipts['scientifically_authenticated_directional_results']} unique directional results passed scientific checks, "
-                f"including {n_h3} H3 compact directional requests. The campaign used {receipts['raw_bytes']/2**30:.2f} GiB of logical "
+                f"across {receipts['unique_native_geometries']} exact source arrays, including {n_h3} H3 directional requests. "
+                f"The prospective stage reused {receipts['prospective_in_process_cache_hits']} directional responses in-process. "
+                f"The campaign used {receipts['raw_bytes']/2**30:.2f} GiB of logical "
                 f"raw storage and {receipts['cumulative_native_seconds']/3600:.2f} cumulative native process hours. "
                 f"The model reused {receipts['historical_training_directional_observations']} v0.7.8 H2 directional observations. "
                 f"The active discovery control additionally reused {receipts['historical_reference_directional_results_reused']} exact reference directions, "
@@ -269,11 +271,17 @@ def execute():
     }
     classes = {name: status for status, names in statuses.items() for name in names}
     classes['COMPLETE_X_Y_NATIVE_MECHANICS'] = ('PASS' if observed['complete_count'] == observed['attempts'] else 'PARTIALLY_SUPPORTED')
+    active_mesh = [r['R0_minus_ranked_void'] for r in active_rows if r['field'] == 'F1_EXT_02']
+    if len(active_mesh) == 2 and all(value is not None and value > 0 for value in active_mesh):
+        classes['HYBRID_MECHANICAL_RECONSTRUCTION_ADVANTAGE'] = 'PARTIALLY_SUPPORTED'
+        classes['NUMERICAL_RESOLUTION_OF_METHOD_EFFECTS'] = 'PARTIALLY_SUPPORTED'
     write(REPRO / 'SCIENTIFIC_STATUS.json', {'recorded_utc': now(),'statuses': classes, 'units': {
           'ADDITIONAL_INDEPENDENT_REFERENCE_FIELDS_AVAILABLE': 'two previously unused fields from one unused scan group',
           'HYBRID_STRUCTURAL_RECONSTRUCTION_ADVANTAGE': 'discovery only',
           'MECHANICALLY_INFORMATIVE_DESCRIPTOR_SET_SUPPORTED': 'discovery predictive evidence',
           'H3_NUMERICAL_CONFIRMATION': 'paired identical-array prospective and separate active discovery refinement'},
+          'HYBRID_MECHANICAL_RECONSTRUCTION_ADVANTAGE': 'one active discovery seed if direction of effect agrees at H2/H3',
+          'NUMERICAL_RESOLUTION_OF_METHOD_EFFECTS': 'one paired active discovery seed; prospective combined selection shares exact array',
           'prospective_specimen_gate': 'HOLD_AUTHENTICATED_REFERENCE_DATA_UNAVAILABLE',
           'native_process_counts': {'source': total_sources,'readbacks': total_readbacks}})
 
