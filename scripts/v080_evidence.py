@@ -83,6 +83,34 @@ def native():
     write(RUN/'mechanical_audit/NATIVE_FILES.json', evidence)
 
 
+
+def catalog_assignment(version, folder, filename, seed, strata, config, quality, exact_key):
+    """Check stable pairing order and allocation from pretreatment records."""
+    base = campaign(version) / folder
+    pre_path = base / 'PRETREATMENT_FROZEN.json'
+    recorded = read(base / filename)
+    assert sha(pre_path) == recorded['pretreatment_sha256']
+    pre = read(pre_path)
+    rng = np.random.Generator(np.random.PCG64(seed))
+    expected = []
+    for value in sorted({row[strata] for row in pre.values()}):
+        group = {key: row for key, row in pre.items() if row[strata] == value}
+        by_config = {}
+        for key in sorted(group):
+            if group[key][config] is not None:
+                by_config.setdefault(group[key][config], []).append(key)
+        exact = [pair for name in sorted(by_config)
+                 for pair in zip(by_config[name][::2], by_config[name][1::2])]
+        used = {key for pair in exact for key in pair}
+        remaining = sorted(set(group) - used, key=lambda key: (
+            group[key]['loss'], *(-group[key][field] for field in quality), key))
+        pairs = exact + list(zip(remaining[::2], remaining[1::2]))
+        for index, pair in enumerate(pairs):
+            flip = int(rng.integers(0, 2))
+            expected.append((value, index < len(exact), pair[flip], pair[1-flip]))
+    assert expected == [(p[strata], p[exact_key], p['IF'], p['NF']) for p in recorded['pairs']]
+    return {'seed':seed, 'pair_count':len(expected), 'verified':True}
+
 def capture():
     rules = {0:('llm_trials','RECEIPT_r*.json'), 4:('llm_trials','RECEIPT*.json'),
              5:('llm_trials','RECEIPT*.json'),6:('llm_trials','DECISION_*.json'),
@@ -110,6 +138,15 @@ def capture():
         draw=int(rng.integers(0,2))
         assert draw==pair['draw']
         assert pair['pretreatment_members'][draw]['trial_id']==pair['IF']
+    assignments = {
+        'v075': {'seed':a['seed'], 'pair_count':len(a['pairs']), 'verified':True},
+        'v076': catalog_assignment(6, 'assignment', 'MATCHED_ASSIGNMENT_FROZEN.json',
+                                   76027,'target','configuration_id',('structural_feasible',),
+                                   'initial_configuration_match'),
+        'v077': catalog_assignment(7, 'randomized_assignment', 'ASSIGNMENT_FROZEN.json',
+                                   77171,'task','initial',('structural','complete'),'same_start'),
+    }
+    write(RUN/'llm_experiment_audit/ALLOCATION_REPLAY.json', assignments)
     write(RUN/'llm_experiment_audit/CAPTURE_PATHS.json', values)
     print('capture inventories', {k:len(v) for k,v in values.items()},flush=True)
 

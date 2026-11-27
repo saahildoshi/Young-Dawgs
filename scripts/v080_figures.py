@@ -95,8 +95,8 @@ def run():
         ax.scatter(np.arange(1,len(vals)+1),vals,color=COLORS[0],s=18)
         ax.axhline(0,color='#777',lw=.7)
         ax.axhline(mean(vals),color=COLORS[2],lw=1.45)
-        ax.set(title=name,xlabel='Matched pair',ylabel='IF − control (pp)')
-    plot_end(fig,4,'v0.7.5–7 matched assignments and held-out mechanical rows','All assigned pairs per design, separate scales','C06 C07 C08','abc')
+        ax.set(title=name,xlabel='Matched pair',ylabel='IF minus control (pp)')
+    plot_end(fig,4,'v0.7.5 through v0.7.7 matched assignments and held-out mechanical rows','All assigned pairs per design, separate scales','C06 C07 C08','abc')
 
     fig,axes=figure()
     for ax,(key,tasks,methods) in zip(axes[0],[('v076',['A','B'],['IF','NF','random','model_based']),
@@ -147,8 +147,17 @@ def run():
     b.set(xticks=[0,1],xticklabels=['Field 01','Field 02'],ylabel='Joint error (%)',ylim=(0,8),title='Prospective distinct geometries')
     plot_end(fig,8,'v0.7.9 discovery training rows and prospective held-out directional outcomes',
              'All unique final geometries per field. Displaced points only for legibility.','C13 C14','ab')
+    supplement = PAPER/'supplementary/figures/fixed_pixel_mechanics.pdf'
+    entries.append({'figure':'S1','panel':'a-f',
+                    'source_data':'experiments/pipeline_v0.7.9/run_001/mesh_verification/fixed_pixel_regions/FIXED_PIXEL_VALIDATION.json',
+                    'source_geometry_or_native_identity':'F1_EXT_02 paired discovery reference, original and ranked void, H2',
+                    'analysis':'Historical fixed source-pixel aggregation',
+                    'plotting':'Archived v0.7.9 vector panel retained verbatim',
+                    'selection':'Historical paired discovery subset',
+                    'selection_timing':'Archived before manuscript assembly',
+                    'output_sha256':hashlib.sha256(supplement.read_bytes()).hexdigest(),'claims':'C12 C16'})
     with (PAPER/'FIGURE_PROVENANCE.csv').open('w',encoding='utf-8',newline='') as destination:
-        writer=csv.DictWriter(destination,fieldnames=list(entries[0]))
+        writer=csv.DictWriter(destination,fieldnames=list(entries[0]),lineterminator='\n')
         writer.writeheader()
         writer.writerows(entries)
 
