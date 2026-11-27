@@ -14,13 +14,16 @@ The external F1 study sampled four previously unused fields from different archi
 \toprule
 Reference & Source and phase semantics & Independent unit and limitations\\
 \midrule
-P3 & Safdar SEM benchmark crop, complemented by native labels 1 and 5 & One morphology-selected horizontally reflected crop. Parent identity and physical scale unknown.\\
-F1 development & Fernhout transverse sections. Matrix 0, fiber 1, void 2 & One prepared Dataset I field. Approximate fiber and pore masks.\\
+P3 & Safdar SEM benchmark crop, with 44,805 matrix-like pixels (1) and 20,731 reinforcement-like pixels (5) & One morphology-selected horizontally reflected crop. Parent identity and physical scale unknown.\\
+F1 development & Fernhout transverse sections. Matrix (0) 34,585, fiber (1) 29,668, void (2) 1,283 pixels & One prepared Dataset I field. Approximate fiber and pore masks.\\
 F1 external & Four original fields with matched masks & Four archive scan groups. Physical specimen identities unknown.\\
 F1 prospective & Two original fields with matched masks & One new archive scan group. Very low annotated porosity and unknown specimen identity.\\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+Table~\ref{tab:design} summarizes the study units and separates prospective observations from discovery results.
+\input{sections/design_table}
 
 \subsection{Procedural generation and structural evaluation}
 An executable generator receives a seed and returns a discrete phase array in the native label contract. Initial LLM prompts supplied imagery alone, imagery plus structural descriptor values, or imagery plus descriptor values followed by a structural-feedback revision. Code and intermediate evaluated arrays were retained. Parent conversations received fresh calls for independent initial scripts, while revisions continued the original chat. We used separate seed lists for development and held-out evaluation. Stochastic diversity was checked from label differences, including comparisons tolerant of geometrically equivalent transforms where specified by the campaign. Runs that exhausted their generator budgets were retained as failures.

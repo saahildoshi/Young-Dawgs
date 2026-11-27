@@ -1,7 +1,6 @@
 """Generate integrated manuscript figures from archived data and regenerated summaries."""
 import csv
 import hashlib
-from pathlib import Path
 from statistics import mean
 
 import matplotlib
@@ -19,16 +18,44 @@ COLORS = ('#246479','#2b8b78','#a25070','#ca872f','#6c6094')
 P3 = ListedColormap(['#e6decf','#236779'])
 F1 = ListedColormap(['#e6decf','#236779','#652941'])
 entries = []
+SOURCES = {
+    1: ((0,'protocol'),(8,'protocol'),(9,'frozen_methods')),
+    2: ((0,'analysis/SCRIPT_LEVEL_COMPARISON.json'),),
+    3: ((2,'optimization_analysis/HELDOUT_RESULTS.csv'),(3,'envelope_calibration/seed_3000.json')),
+    4: ((5,'script_level_analysis/HELDOUT_ATTEMPTS.csv'),(6,'analysis/TRAJECTORY_TABLE.csv'),
+        (7,'reproducibility/tables/HELDOUT_MECHANICAL_RESPONSES.csv')),
+    5: ((6,'analysis/TRAJECTORY_TABLE.csv'),(7,'reproducibility/tables/HELDOUT_MECHANICAL_RESPONSES.csv')),
+    6: ((8,'reproducibility/tables/FIELD_COMPARISONS.csv'),
+        (8,'reproducibility/tables/GENERATED_MECHANICS.csv')),
+    7: ((9,'mechanism_ablations/ABLATION_OUTCOMES.json'),
+        (9,'mechanism_ablations/native/DISCOVERY_NATIVE_RESULTS.json')),
+    8: ((9,'grouped_model_validation/GROUPED_MODEL_RESULTS.json'),
+        (9,'generated_mechanics/RESULTS.json'),
+        (9,'calibration_methods/confirmation/SELECTIONS_FROZEN.json')),
+}
 
 
-def plot_end(fig, figure, source, rule, claims, panels):
+def identity(path):
+    return f"{path.relative_to(ROOT).as_posix()} [sha256={hashlib.sha256(path.read_bytes()).hexdigest()}]"
+
+
+
+def plot_end(fig, figure, source, rule, claims, panels, identities=None):
+    if len(panels)>1:
+        for axis,panel in zip(fig.axes,panels,strict=True):
+            axis.text(.01,.98,'('+panel+')',transform=axis.transAxes,ha='left',va='top',
+                      fontsize=8,weight='bold',
+                      bbox={'facecolor':'white','edgecolor':'none','alpha':.85,'pad':.4})
     path = OUTFIG/f'fig{figure}.pdf'
     fig.savefig(path, metadata={'CreationDate':None,'ModDate':None}, dpi=320)
     plt.close(fig)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     for panel in panels:
-        entries.append({'figure':figure,'panel':panel,'source_data':source,
-                        'source_geometry_or_native_identity':'See named rows and source hash in caption and data',
+        evidence = ' | '.join((campaign(version)/relative).relative_to(ROOT).as_posix()
+                              for version,relative in SOURCES[figure])
+        entries.append({'figure':figure,'panel':panel,'source_experiment':source,'source_data':evidence,
+                        'source_geometry_or_native_identity':(identities or {}).get(
+                            panel,'All named registered outcomes for this panel in the linked sources'),
                         'analysis':'scripts/v080_recalculate.py','plotting':'scripts/v080_figures.py',
                         'selection':rule,'selection_timing':'Retrospective figure from frozen observations',
                         'output_sha256':digest,'claims':claims})
@@ -49,6 +76,7 @@ def run():
     plt.rcParams.update({'font.size':9,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
     OUTFIG.mkdir(parents=True,exist_ok=True)
     DATA.mkdir(parents=True,exist_ok=True)
+    entries.clear()
     data=read(OUT/'RECALCULATED.json')
     fig,grid=figure(n=1,h=1.5)
     ax=grid[0,0]
@@ -64,28 +92,46 @@ def run():
 
     base=campaign(0)
     fig,axes=plt.subplots(2,3,figsize=(7.15,4.35),layout='constrained',gridspec_kw={'width_ratios':[1,1,2.3]})
-    for axrow,fam,cmap in zip(axes,('P3','F1'),(P3,F1),strict=True):
-        array(axrow[0],base/f'references/{fam}/evaluation_only_labels.npy',f'{fam} annotation',cmap)
+    layout_sources={}
+    for axrow,fam,cmap,panels in zip(axes,('P3','F1'),(P3,F1),('abc','def'),strict=True):
+        reference=base/f'references/{fam}/evaluation_only_labels.npy'
+        array(axrow[0],reference,f'{fam} annotation',cmap)
         sample=sorted((base/f'llm_trials/{fam}_C_02/evaluation_r1_held').rglob('*.npy'))[0]
         array(axrow[1],sample,'Generated, first seed',cmap)
+        layout_sources[panels[0]]=identity(reference)
+        layout_sources[panels[1]]=identity(sample)
         arms=('A_0','B_0','C_0','C_1')
         for key,color in zip(('visible','withheld'),COLORS,strict=False):
             axrow[2].plot(range(4),[data['v070']['conditions'][fam+'_'+a][key] for a in arms],
                           '-o',color=color,label=key.title())
         axrow[2].set(xticks=range(4),xticklabels=['Image','Descriptors','Before','After'],ylabel='Descriptor loss',ylim=(0,None))
     axes[0,2].legend(frameon=False)
-    plot_end(fig,2,'v0.7.0 script-level comparison and prepared NPY labels','First frozen held-out NPY for C02 r1 in each family','C02','abcdef')
+    plot_end(fig,2,'v0.7.0 script-level comparison and prepared NPY labels','First frozen held-out NPY for C02 r1 in each family','C02','abcdef',layout_sources)
 
     base=campaign(2)/'optimization_analysis'
     rows=table(base/'POSTHOC_FAMILY_DIAGNOSTICS.csv')
-    fig,axes=figure(n=3)
-    a,b,c=axes[0]
-    for plot, row, title in [(a, next(r for r in rows if r['trial_id']=='BASE'),'Initial, seed 2000'),
-                             (b,next(r for r in rows if r['trial_id'] not in ('BASE','REFERENCE') and r['seed']=='2000'),'Optimized, seed 2000')]:
-        array(plot,ROOT/row['array_path'],title,P3)
-    c.bar(['Feedback','Control'],[100*data['v072'][k] for k in ('MF','NF')],color=COLORS[:2])
-    c.set(ylabel='Mean paired gain (%)',ylim=(0,120))
-    plot_end(fig,3,'v0.7.2 held-out response and family diagnostics','First archived eligible optimized trial at common seed 2000','C04','abc')
+    fig,axes=figure(n=4)
+    a,b,c,d=axes[0]
+    mechanics=table(base/'HELDOUT_RESULTS.csv')
+    paired={(r['trial_id'],r['seed']):r for r in mechanics}
+    original=next(r for r in rows if r['trial_id']=='BASE' and r['seed']=='2000')
+    improved=next(r for r in rows if r['trial_id'] not in ('BASE','REFERENCE') and r['seed']=='2000'
+                  and paired[r['trial_id'],r['seed']]['mechanically_accepted']=='True')
+    evidence={}
+    for axis,row,title,panel in ((a,original,'Initial\\nseed 2000','a'),
+                                 (b,improved,'Optimized\\nseed 2000','b')):
+        path=ROOT/row['array_path']
+        array(axis,path,title,P3)
+        native=paired[row['trial_id'],row['seed']]['native_RST_sha256']
+        evidence[panel]=identity(path)+f'; RST sha256={native}'
+    stronger=campaign(3)/'envelope_calibration/seed_3000.npy'
+    array(c,stronger,'Stronger screen\\nseed 3000',P3)
+    evidence['c']=identity(stronger)
+    d.bar(['Feedback','Control'],[100*data['v072'][k] for k in ('MF','NF')],color=COLORS[:2])
+    d.set(ylabel='Mean paired gain (%)',ylim=(0,120))
+    plot_end(fig,3,'v0.7.2 held-out response and v0.7.3 stronger screen',
+             'First eligible optimized trial and common seed 2000. First stronger-screen calibration seed.',
+             'C04 C05','abcd',evidence)
 
     fig,axes=figure(n=3,h=2.65)
     entries_m=[('P3 code revision',data['v075']['H1_main_0.1']),('P3 catalog',data['v076']['overall']),
@@ -118,6 +164,7 @@ def run():
             data_rows=sorted([r for r in field_rows if r['condition']==cond and r[key]],key=lambda r:r['field'])
             if data_rows:
                 ax.plot(range(1,5),[float(r[key])*scale for r in data_rows],'-o',color=COLORS[j],label=cond.replace('_',' '))
+        ax.axvspan(1.91,2.09,color='#d9ddd9',alpha=.65,zorder=0)
         ax.set(xticks=[1,2,3,4],xlabel='F1 external field',ylabel=ylabel,ylim=(0,None))
     axes[0,0].legend(frameon=False,ncols=2,fontsize=7)
     plot_end(fig,6,'v0.7.8 four-field structural and mechanical records','Show every field; B extended has no generated mechanics','C09 C10','ab')
@@ -148,7 +195,7 @@ def run():
     plot_end(fig,8,'v0.7.9 discovery training rows and prospective held-out directional outcomes',
              'All unique final geometries per field. Displaced points only for legibility.','C13 C14','ab')
     supplement = PAPER/'supplementary/figures/fixed_pixel_mechanics.pdf'
-    entries.append({'figure':'S1','panel':'a-f',
+    entries.append({'figure':'S1','panel':'a-f','source_experiment':'v0.7.9 discovery mesh verification',
                     'source_data':'experiments/pipeline_v0.7.9/run_001/mesh_verification/fixed_pixel_regions/FIXED_PIXEL_VALIDATION.json',
                     'source_geometry_or_native_identity':'F1_EXT_02 paired discovery reference, original and ranked void, H2',
                     'analysis':'Historical fixed source-pixel aggregation',
