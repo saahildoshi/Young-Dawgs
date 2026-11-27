@@ -2,14 +2,12 @@
 from __future__ import annotations
 
 import csv
-import hashlib
-import os
 import re
 import sys
 from pathlib import Path
 
 from scripts.v080_recalculate import ROOT, RUN, OUT, campaign, read, write
-from scripts.v080_evidence import sha, git
+from scripts.v080_evidence import sha
 
 PAPER = ROOT/'manuscript/v0.8.0'
 
@@ -17,7 +15,7 @@ PAPER = ROOT/'manuscript/v0.8.0'
 def emit(path, rows):
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('w',newline='',encoding='utf-8') as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]))
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
@@ -25,7 +23,7 @@ def emit(path, rows):
 def claims():
     data=read(OUT/'RECALCULATED.json')
     items=[
-        ('C01','Methods','P3/F1 source roles and illustrative finite-domain model',0,'references','native labels / reference',None,'Protocol and source manifests','Archive/label semantics','Physical identity and scale unknown'),
+        ('C01','Methods','P3/F1 source roles and illustrative finite-domain model',0,'references/P3/INPUT_MANIFEST.json','native labels / reference','two image fields','Protocol and source manifests','Archive/label semantics','Physical identity and scale unknown'),
         ('C02','Results 3.1','Visible improvements exceed withheld improvements across the small pilot',0,'analysis/SCRIPT_LEVEL_COMPARISON.json','parent conversation','12 initial, 4 revisions',data['v070']['conditions'],'Discovery','Two scripts per arm and family; no revision-opportunity control'),
         ('C03','Results 3.2','P3 reference apparent modulus 1693.29 MPa',1,'summary/MECHANICAL_RESPONSE.csv','one reference field','five native checkpoints',data['v071']['M2_reference'],'Verified historical checkpoint','Original native raw at recorded locations unavailable'),
         ('C04','Results 3.2','Stiffness gains accompany reinforcement lane formation',2,'optimization_analysis/HELDOUT_RESULTS.csv','one returned script','two scripts per arm',data['v072'],'Discovery','Composition tolerance ±64 pixels; lanes assessed with separate structural diagnostics'),
