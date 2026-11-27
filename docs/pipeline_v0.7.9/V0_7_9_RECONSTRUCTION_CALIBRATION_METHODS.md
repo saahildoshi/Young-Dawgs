@@ -1,0 +1,9 @@
+# Common structural calibration
+
+The primary pools contain 16 distinct settings per representation. Within each representation every objective scores identical categorical candidates from the same four development seeds. R0 uses the original controls. R1 searches eight neutral and eight ranked-void settings. Some neutral settings deliberately overlap R0. Neutral and enabled candidates use the qualified historical feasibility policy. All four development slots and at least 0.10 minimum pairwise Hamming diversity are required for selection. Failed geometries remain in the records with a score of 5.
+
+O0 is the historical visible descriptor loss. O1 mixes 65% O0 with 35% normalized spatial loss using fixed descriptor scales. O2 weights O0 at 75% and the bounded predicted reference-relative mechanical error at 25%. The O2 prediction consumes scalar differences against the reference. It uses no confirmation modulus. If the geometric residual is outside training support, O2 uses the registered O1 fallback for that slot. Candidate O2 selections additionally preserve the best eligible O0 loss within 0.15 normalized units. Ties use the lowest deterministic candidate ID.
+
+The exploratory extension identified two aliases per representation, yielding 30 distinct settings in 32 registered slots. Exact aliases reuse the same candidate arrays. The prospective primary budget remains 16 distinct settings. New withheld descriptors are computed after selection and stay out of model fitting, candidate generation and screening. Historical strict withheld fidelity remains a separate endpoint.
+
+Discovery objective comparisons used model folds excluding the evaluated field's archive group. The prospective fields use the all-discovery model frozen before the archive arrays were materialized. Direct mechanical calibration is a separately budgeted benchmark.
