@@ -1,0 +1,9 @@
+# F1_EXT_02 reconstruction discrepancy
+
+The archive tile `2_6_2_R_cut_128_6144` supplies 46,511 matrix pixels, 18,483 transverse fiber pixels and 542 void pixels. The verified v0.7.8 H2 reference is 1548.940 MPa in X and 1533.733 MPa in Y.
+
+The historical strict all-attempt structural losses were 1.029 for transfer, 1.057 for matched calibration and 0.522 for 16-candidate calibration. The two independently selected r1 revisions scored 0.156 and 0.200, yielding the reported equal-trajectory mean of 0.178. Transfer and matched calibration each had one infeasible held-out slot. The accepted-only residual table separately reports descriptor contributions, avoiding attribution of a missing geometry to a single descriptor.
+
+The largest visible discrepancies for the matched control were complete fiber count (2.54 normalized units) and void population (2.30). Among the withheld descriptors, fiber upper-tail aspect (1.44), void upper-tail aspect (1.00) and interface density (0.98) were the largest discrepancies. Extended calibration reduced the void residuals and retained substantial fiber count, aspect and interface discrepancies. The two adapted revisions markedly improved those fiber and void features, while fiber–matrix interface density remained their largest normalized residual. The withheld score excludes largest void component fraction because the original generator bounds that metric internally. The plotted diameter, shape and count measurements describe the annotated categorical sections.
+
+The archived F1_EXT_02 capped mechanical losses were 1.892% for transfer, 2.375% for matched calibration and 1.910% for adaptation. The structural ranking therefore did not carry across all three methods to native stiffness. Extended calibration was geometry-only in the historical experiment.
