@@ -1,0 +1,372 @@
+{
+  "F1_gate": {
+    "T_y_MPa": 2078,
+    "bands": [
+      0.01,
+      0.02
+    ],
+    "frozen_utc": "2026-11-26T05:20:42.811777+00:00",
+    "objectives": {
+      "T1": {
+        "weights": [
+          1.0
+        ]
+      },
+      "T2": {
+        "T_x_MPa": 2063,
+        "weights": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "private_decision_sha256": "2ae881a3c0060238ab08988e7d6988c3490c56381388d05c8e2e11904c58c048",
+    "private_observations_sha256": "5f8dc4993333939acc8e723a1cc6572ccdd7006ea83950b2aa48425c3715956f",
+    "qualification": {
+      "T1": {
+        "best_loss": 0.003108167734066439,
+        "calibration_hits_2": 35,
+        "qualified": true
+      },
+      "T2": {
+        "calibration_candidate_targets": 12,
+        "catalog_directional_ratio_spread": 0.01883556794791985,
+        "correlation": -0.17482517482517487,
+        "joint_calibration_hits": 34,
+        "observed_mesh_ratio_difference": 0.001408089852082739,
+        "qualified": true
+      },
+      "T3": {
+        "competitive_relative_stress_spread": 0.013085155655331597,
+        "paired_refinement_relative_stress_difference": 0.014956800885461365,
+        "prospective_candidate_limit": 1.3068249092796622,
+        "qualified": false,
+        "stress_quantile": 95
+      }
+    },
+    "scoring_caps": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "selection_rules_sha256": "b3e5ad32f5d8a43af976d657c2c695304a11249fb6b8a1e687bc1f7eb58d6ef5"
+  },
+  "P3_gate": {
+    "J_target": null,
+    "baseline_mean_MPa": 1691.6419768287565,
+    "baseline_mean_scope": "Only structurally feasible native accepted development outputs, with full six-attempt denominator retained; no seed replacements",
+    "baseline_n": 5,
+    "baseline_sample_SD_MPa": 34.91583604884728,
+    "development_H1_sha256": "f0e984ae1050253bc3cf45c7bcd7ff5a16b3e8fed8b374ca18948a2c2f255db2",
+    "development_H2_sha256": "a3d5fb2172968331d0bfb610015fe1f92c62277d3342664c8da7c166798287cb",
+    "development_mesh_pairs": [
+      {
+        "H1": 1751.8801289324808,
+        "H2": 1740.976773527751,
+        "absolute_mesh_change": 10.903355404729837,
+        "relative_mesh_change": 0.006223802202365218,
+        "seed": 3100,
+        "trial_id": "BASE"
+      },
+      {
+        "H1": 1750.9647165426334,
+        "H2": 1740.0380770112292,
+        "absolute_mesh_change": 10.926639531404135,
+        "relative_mesh_change": 0.006240353919283608,
+        "seed": 3100,
+        "trial_id": "V1_ELONGATION"
+      },
+      {
+        "H1": 1738.2114485764207,
+        "H2": 1727.9156450734636,
+        "absolute_mesh_change": 10.295803502957142,
+        "relative_mesh_change": 0.005923216943133881,
+        "seed": 3100,
+        "trial_id": "V2_VERTICAL"
+      },
+      {
+        "H1": 1644.6977417411847,
+        "H2": 1635.6951809658735,
+        "absolute_mesh_change": 9.002560775311167,
+        "relative_mesh_change": 0.005473687077468999,
+        "seed": 3100,
+        "trial_id": "V3_HORIZONTAL"
+      },
+      {
+        "H1": 1728.9757611489454,
+        "H2": 1718.7381067753065,
+        "absolute_mesh_change": 10.237654373638861,
+        "relative_mesh_change": 0.005921224926158419,
+        "seed": 3100,
+        "trial_id": "V4_DISPERSION"
+      }
+    ],
+    "difficulty_threshold_MPa": 69.83167209769456,
+    "feasibility_sha256": "3a72f0286033e5cd2169d29754d6d0641483bbf0733cb3556fa4cfaa43bb2156",
+    "feasible_variant_results": [
+      {
+        "mean_MPa": 1733.7308376247595,
+        "mean_difference_MPa": 42.08886079600302,
+        "mesh_effect_eligible": false,
+        "n": 3,
+        "trial_id": "V1_ELONGATION"
+      },
+      {
+        "mean_MPa": 1753.0144141128424,
+        "mean_difference_MPa": 61.37243728408589,
+        "mesh_effect_eligible": false,
+        "n": 3,
+        "trial_id": "V2_VERTICAL"
+      },
+      {
+        "mean_MPa": 1636.4457940703426,
+        "mean_difference_MPa": -55.1961827584139,
+        "mesh_effect_eligible": true,
+        "n": 3,
+        "trial_id": "V3_HORIZONTAL"
+      },
+      {
+        "mean_MPa": 1708.6697687562666,
+        "mean_difference_MPa": 17.02779192751018,
+        "mesh_effect_eligible": false,
+        "n": 3,
+        "trial_id": "V4_DISPERSION"
+      }
+    ],
+    "frozen_utc": "2026-11-15T13:29:32.660782+00:00",
+    "largest_absolute_mesh_change_MPa": 10.926639531404135,
+    "largest_relative_mesh_change": 0.006240353919283608,
+    "proposed_target_MPa": 1658.524267173708,
+    "qualified_target": false,
+    "relative_target_separation": 0.019968179127993306,
+    "rule_sha256": "e8c9c99dcfe62108190c4b503db5ad89124268c2ef22943bad3da441d55dd8f6",
+    "selected_variant": "V3_HORIZONTAL",
+    "status": "NO_TARGET_PASSES_REGISTERED_DIFFICULTY_GATE",
+    "target_MPa": null,
+    "target_hit_relative_tolerance": 0.02,
+    "uncertainty": "Observed H1/H2 changes are sensitivity diagnostics, not rigorous FE bounds or calibration uncertainty"
+  },
+  "cold_start": [
+    {
+      "campaign": "P3",
+      "final_loss": 0.010709347569895541,
+      "heldout_catalog_optimum": 0.008948987211528536,
+      "method": "IF",
+      "query_budget": 2,
+      "shared_initial_loss": 0.028743462819029047,
+      "task": "1640"
+    },
+    {
+      "campaign": "P3",
+      "final_loss": 0.011087864248813854,
+      "heldout_catalog_optimum": 0.008948987211528536,
+      "method": "NF",
+      "query_budget": 2,
+      "shared_initial_loss": 0.028743462819029047,
+      "task": "1640"
+    },
+    {
+      "campaign": "P3",
+      "final_loss": 0.01922474169419711,
+      "heldout_catalog_optimum": 0.008948987211528536,
+      "method": "random",
+      "query_budget": 2,
+      "shared_initial_loss": 0.028743462819029047,
+      "task": "1640"
+    },
+    {
+      "campaign": "P3",
+      "final_loss": 0.02836494614011073,
+      "heldout_catalog_optimum": 0.008948987211528536,
+      "method": "model_based",
+      "query_budget": 2,
+      "shared_initial_loss": 0.028743462819029047,
+      "task": "1640"
+    },
+    {
+      "campaign": "P3",
+      "final_loss": 0.014074352666886274,
+      "heldout_catalog_optimum": 0.010092870379823001,
+      "method": "IF",
+      "query_budget": 2,
+      "shared_initial_loss": 0.013279522231742464,
+      "task": "1740"
+    },
+    {
+      "campaign": "P3",
+      "final_loss": 0.014872848157702194,
+      "heldout_catalog_optimum": 0.010092870379823001,
+      "method": "NF",
+      "query_budget": 2,
+      "shared_initial_loss": 0.013279522231742464,
+      "task": "1740"
+    },
+    {
+      "campaign": "P3",
+      "final_loss": 0.013279522231742464,
+      "heldout_catalog_optimum": 0.010092870379823001,
+      "method": "random",
+      "query_budget": 2,
+      "shared_initial_loss": 0.013279522231742464,
+      "task": "1740"
+    },
+    {
+      "campaign": "P3",
+      "final_loss": 0.015190047320625297,
+      "heldout_catalog_optimum": 0.010092870379823001,
+      "method": "model_based",
+      "query_budget": 2,
+      "shared_initial_loss": 0.013279522231742464,
+      "task": "1740"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.0108401215964068,
+      "heldout_catalog_optimum": 0.0065935147007407475,
+      "method": "IF",
+      "query_budget": 4,
+      "shared_initial_loss": 0.0108401215964068,
+      "task": "T1"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.008782305325326152,
+      "heldout_catalog_optimum": 0.0065935147007407475,
+      "method": "NF",
+      "query_budget": 4,
+      "shared_initial_loss": 0.0108401215964068,
+      "task": "T1"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.010045159619655486,
+      "heldout_catalog_optimum": 0.0065935147007407475,
+      "method": "random",
+      "query_budget": 4,
+      "shared_initial_loss": 0.0108401215964068,
+      "task": "T1"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.0108401215964068,
+      "heldout_catalog_optimum": 0.0065935147007407475,
+      "method": "model_based",
+      "query_budget": 4,
+      "shared_initial_loss": 0.0108401215964068,
+      "task": "T1"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.022107691071693605,
+      "heldout_catalog_optimum": 0.0065935147007407475,
+      "method": "physics",
+      "query_budget": 4,
+      "shared_initial_loss": 0.0108401215964068,
+      "task": "T1"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.011126508605003428,
+      "heldout_catalog_optimum": 0.010278302148809065,
+      "method": "IF",
+      "query_budget": 4,
+      "shared_initial_loss": 0.012849044623061785,
+      "task": "T2"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.011393787287066783,
+      "heldout_catalog_optimum": 0.010278302148809065,
+      "method": "NF",
+      "query_budget": 4,
+      "shared_initial_loss": 0.012849044623061785,
+      "task": "T2"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.011559595868533692,
+      "heldout_catalog_optimum": 0.010278302148809065,
+      "method": "random",
+      "query_budget": 4,
+      "shared_initial_loss": 0.012849044623061785,
+      "task": "T2"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.011616884314718322,
+      "heldout_catalog_optimum": 0.010278302148809065,
+      "method": "model_based",
+      "query_budget": 4,
+      "shared_initial_loss": 0.012849044623061785,
+      "task": "T2"
+    },
+    {
+      "campaign": "F1",
+      "final_loss": 0.014211800568361733,
+      "heldout_catalog_optimum": 0.010278302148809065,
+      "method": "physics",
+      "query_budget": 4,
+      "shared_initial_loss": 0.012849044623061785,
+      "task": "T2"
+    }
+  ],
+  "interface_metadata": [
+    {
+      "campaign": "0.7.0",
+      "earliest_capture": "2026-11-13",
+      "effort": "High",
+      "latest_capture": "2026-11-13",
+      "records": 16,
+      "visible_label": "ChatGPT; exact backend/version unavailable"
+    },
+    {
+      "campaign": "0.7.2",
+      "earliest_capture": "2026-11-14",
+      "effort": "High",
+      "latest_capture": "2026-11-15",
+      "records": 4,
+      "visible_label": "ChatGPT; exact backend unavailable"
+    },
+    {
+      "campaign": "0.7.4",
+      "earliest_capture": "2026-11-17",
+      "effort": "Unrecorded in capture metadata",
+      "latest_capture": "2026-11-17",
+      "records": 16,
+      "visible_label": "Unrecorded in capture metadata"
+    },
+    {
+      "campaign": "0.7.5",
+      "earliest_capture": "2026-11-20",
+      "effort": "Unrecorded in capture metadata",
+      "latest_capture": "2026-11-21",
+      "records": 24,
+      "visible_label": "Unrecorded in capture metadata"
+    },
+    {
+      "campaign": "0.7.6",
+      "earliest_capture": "2026-11-25",
+      "effort": "High, 3 of 3.",
+      "latest_capture": "2026-11-25",
+      "records": 72,
+      "visible_label": "GPT-6.2"
+    },
+    {
+      "campaign": "0.7.7",
+      "earliest_capture": "2026-11-26",
+      "effort": "High",
+      "latest_capture": "2026-11-26",
+      "records": 120,
+      "visible_label": "GPT-6.2"
+    },
+    {
+      "campaign": "0.7.8",
+      "earliest_capture": "2026-11-27",
+      "effort": "High",
+      "latest_capture": "2026-11-27",
+      "records": 16,
+      "visible_label": "GPT-6.2"
+    }
+  ],
+  "scope": "Metadata only, no new chat or simulation requests."
+}
