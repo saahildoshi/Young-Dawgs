@@ -46,7 +46,7 @@ def handoff(s, native, tested):
         '\n'.join(seed_lines),
         f"Separated phase RNG streams left fiber-mask differences of {fmt(min(rng),100)}% to {fmt(max(rng),100)}% of pixels among complete independent-stream pairs. The fixed-fiber intervention reproduced the exact neutral fiber pixels. The original ranked first slots failed solid connectivity. The bounded topology-gated follow-up admitted three EXT02 geometries and zero EXT04 geometries. The number of complete native conditional pairs is {len(assessed)}."+
         (f" The observed neutral-minus-ranked joint error is {fmt(assessed[0],100)} pp for that anchor." if assessed else ''),
-        f"Same-mesh H3 verification has {len(meshes)} complete registered pairs and ordinary plane strain has {len(strains)}. H3 and constitutive values, the same-level responses, and missing dispositions are in their reports. Native boundary restraints and handling of corner-only contacts are specified in the supplement.",
+        f"Complete-pair counts are {len(meshes)} for same-mesh H3 verification and {len(strains)} for ordinary plane strain. H3 and constitutive values, the same-level responses, and missing dispositions are in their reports. Native boundary restraints and handling of corner-only contacts are specified in the supplement.",
         '[Paired seeds](V0_8_1_MULTISEED_MECHANISM_VALIDATION.md) · [Fixed fibers](V0_8_1_FIXED_FIBER_COUNTERFACTUALS.md) · [Mesh verification](V0_8_1_NUMERICAL_VERIFICATION.md) · [Constitutive sensitivity](V0_8_1_CONSTITUTIVE_SENSITIVITY.md)',
         '## Prospective data and statistical corrections',
         f"The archive screen identified zero unused eligible porous scan groups and zero authenticated independent specimens. Disposition `{s['prospective']}`. The selection used authenticated native-coordinate pools, prior-group exclusion, and preregistered void and topology thresholds. The active mechanism was not prospectively evaluated on a new porous field.",
@@ -120,10 +120,28 @@ def run():
         *([] if strain else ['No complete new plane-strain pair was accepted under the registered scope.']),
         'This case-specific change in constraint does not establish physically calibrated transverse composite properties.',
         NATIVE_LINK+'constitutive_sensitivity/NATIVE_RESULTS.json)'])
+    mesh_lines=[]
+    preceding={(r['field'],r['seed']):r for r in s['mechanism_pairs']}
+    for r in refined:
+        h2=preceding[r['field'],r['seed']]
+        gain,h2_gain=r['complete_delta'],h2['complete_delta']
+        mesh_lines.append(f"For {r['field']} seed {r['seed']}, neutral-minus-active gain changed from {fmt(h2_gain,100)} pp at H2 to {fmt(gain,100)} pp at H3. The contrast {'retained its sign' if gain*h2_gain>0 else 'did not retain its sign'}. The corresponding neutral/ranked joint-hit indicators are {h2['original_hit2']}/{h2['active_hit2']} at H2 and {r['original_hit2']}/{r['active_hit2']} at H3.")
+    stress_rows=['| Arm | Axis | Matrix Q95/nominal H2 → H3 | Fiber energy share H2 → H3 |',
+                 '|---|---|---:|---:|']
+    h2_slots={(r['field'],r['seed'],r['arm']):r for r in records('multiseed_mechanism')}
+    for h3 in records('mesh_verification'):
+        if not h3['complete']:
+            continue
+        h2=h2_slots[h3['field'],h3['seed'],h3['arm']]
+        for axis in ('X','Y'):
+            m2,m3=(x['phase_sharing'][axis]['1']['relative_Q95'] for x in (h2,h3))
+            f2,f3=(x['phase_sharing'][axis]['2']['elastic_energy_share'] for x in (h2,h3))
+            stress_rows.append(f"| {h3['arm']} | {axis} | {fmt(m2)} → {fmt(m3)} | {fmt(f2,100)}% → {fmt(f3,100)}% |")
     doc('NUMERICAL_VERIFICATION',['# Matched mesh verification',
         'All relative errors use generated and reference properties at the same mesh level. H2 and H3 have four and sixteen elements per labeled source pixel, respectively.',
         h3_scope,
-        *(f"{r['field']} seed {r['seed']} gives an H3 neutral-minus-active contrast of {fmt(r['complete_delta'],100)} pp. The matching H2 contrast is {fmt(next((x['complete_delta'] for x in s['mechanism_pairs'] if (x['field'],x['seed'])==(r['field'],r['seed'])),None),100)} pp." for r in refined),
+        *mesh_lines,
+        *(['\n'.join(stress_rows)] if len(stress_rows)>2 else []),
         'These are mesh sensitivity checks on the registered cases. An in-plane stress peak, averaged modulus, and directional agreement can have different resolution requirements.',
         NATIVE_LINK+'mesh_verification/NATIVE_RESULTS.json)'])
     doc('VALIDATION',['# Validation and numerical provenance',
@@ -149,9 +167,9 @@ def run():
         if row['comment_id'] in disposition:
             row['disposition'],row['response']=disposition[row['comment_id']]
     with path.open('w',encoding='utf-8',newline='') as fp:
-        table=csv.DictWriter(fp,fieldnames=list(rows[0]),lineterminator='\n')
-        table.writeheader()
-        table.writerows(rows)
+        writer=csv.DictWriter(fp,fieldnames=list(rows[0]),lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 if __name__=='__main__':

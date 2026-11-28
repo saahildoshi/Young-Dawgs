@@ -100,6 +100,7 @@ def specification():
 
 def add_native(stage, geometries, *, fixed=False):
     outcomes={(r['field'],r['arm'],r['seed']):r for r in records(stage)}
+    anchors={(r['field'],r['seed']):r['fiber_sha256'] for r in geometries if fixed and r['arm']=='FIXED_NEUTRAL'}
     rows=[]
     for geo in geometries:
         key=(geo['field'],geo['arm'],geo['seed'])
@@ -119,8 +120,11 @@ def add_native(stage, geometries, *, fixed=False):
                      native_status=('REGISTERED' if key in outcomes else 'NOT_ASSIGNED'))
         if fixed:
             digest=lambda phase: sha256((a==phase).tobytes()).hexdigest() if a is not None else None
-            entry.update(fiber_mask_sha256=digest(1),void_mask_sha256=digest(2),rng_policy='Frozen neutral fiber anchor; conditional mask seed',
-                         exact_fiber_equality=(geo.get('fiber_hamming')==0 if a is not None else None))
+            fiber_hash=digest(1)
+            anchor=anchors.get((geo['field'],geo['seed']))
+            equality=fiber_hash==anchor if fiber_hash and anchor and geo['arm']!='FIXED_NEUTRAL' else None
+            entry.update(fiber_mask_sha256=fiber_hash,void_mask_sha256=digest(2),
+                         rng_policy='Frozen neutral fiber anchor; conditional mask seed',exact_fiber_equality=equality)
         rows.append(entry)
     return rows
 
