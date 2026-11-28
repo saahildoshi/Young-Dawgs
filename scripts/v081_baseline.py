@@ -1,13 +1,10 @@
 """Finite-domain, exact-composition exchange annealing for the new comparator."""
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
-from pathlib import Path
-from statistics import mean
 from time import perf_counter
 
 import numpy as np
 
-from scripts.v077_geometry import finite_correlation, regions
+from scripts.v077_geometry import regions
 from scripts.v078_cohort import COHORT
 from scripts.v078_structure import eligible, field_bounds, reference_labels, score, visible, withheld, VISIBLE_SCALES, WITHHELD_SCALES
 from scripts.v079_discovery import csv_write, strict
@@ -105,6 +102,7 @@ def anneal(layout, target, lags, steps, temperatures, rng):
         da,db=delta(pixels,adjacency,pa,pb,a,b)
         da,db=da/den,db/den
         change=(weights[a]*np.dot(da,2*residual[a]+da)+weights[b]*np.dot(db,2*residual[b]+db))/residual.size
+        change*=n/128
         temperature=temperatures[0]*(temperatures[1]/temperatures[0])**(i/max(1,steps-1))
         if change<=0 or np.log(draw[2]) < -change/temperature:
             residual[a]+=da
