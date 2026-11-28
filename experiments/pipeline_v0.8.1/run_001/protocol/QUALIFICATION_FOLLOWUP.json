@@ -1,0 +1,43 @@
+{
+  "purpose": "Predeclare complementary feasibility tests before their outputs. Existing failed slots remain part of their registered analyses.",
+  "archived_trials_preserved": true,
+  "fixed_fiber": {
+    "name": "constrained-component-ranked-rejection",
+    "seeds": [
+      12400,
+      12401,
+      12402,
+      12403
+    ],
+    "fields": [
+      "F1_EXT_02",
+      "F1_EXT_04"
+    ],
+    "whole_mask_candidates": 8,
+    "component_candidates": 64,
+    "selection": "first candidate passing original geometry gate. Keep identical original neutral fiber mask and full composition. No change of seed or anchor on failure.",
+    "mechanical": "first eligible pair by registered seed order within each field. Retain all original fixed-fiber attempts separately."
+  },
+  "baseline": {
+    "name": "information-matched constrained exchange",
+    "seeds": [
+      12600,
+      12601,
+      12602,
+      12603
+    ],
+    "initializations": 3,
+    "move_trials": 32,
+    "acceptance": "first terminal structure with lowest independent visible score among morphology-eligible starts; use registered constraints and no withheld targets",
+    "initialization": "independent staggered jittered sites and local elliptic distance ranking from counts and visible component metrics; no reference pixel access",
+    "temperature": [
+      0.04,
+      0.003
+    ],
+    "mechanical_seed": 12600,
+    "mechanical_fields": [
+      "F1_EXT_02",
+      "F1_EXT_04"
+    ]
+  }
+}
