@@ -1,6 +1,5 @@
 """Run registered v0.8.1 geometry slots through the qualified licensed route."""
 import argparse
-import csv
 from pathlib import Path
 from time import perf_counter
 
@@ -106,7 +105,7 @@ def resources(mesh, options, allowed=None):
             and free-estimate>=options['reserve_GiB']*GIB and psutil.virtual_memory().available>=options['memory_GiB']*GIB)
 
 
-def evaluate(name, index, arms=None):
+def evaluate(name, index, arms=None, *, strain=False):
     output=RUN/name/'NATIVE_RESULTS.json'
     payload=read(index)
     config=read(PLAN)
@@ -114,10 +113,14 @@ def evaluate(name, index, arms=None):
     assert policy['evaluator_sha256']==sha(ENGINE) and policy['registration_sha256']==sha(PLAN)
     assert payload['registration_sha256']==sha(PLAN)
     rows=[r for r in payload['observations'] if arms is None or r['arm'] in arms]
-    lookup=prior_cache()
+    lookup={} if strain else prior_cache()
+    prefix='V081PS_' if strain else 'V081_'
     RAW.mkdir(parents=True,exist_ok=True)
     engine=load_generator(ENGINE)
     engine.RUN, engine.DOC, engine.BASE, engine.PROTOCOL, engine.CATALOG = RUN, ROOT/'docs/pipeline_v0.8.1', RAW, PROTOCOL, index
+    if strain:
+        from scripts.v081_strain import source, extract
+        engine.source_solid,engine.extract_verified=source,extract
     results=read(output)['observations'] if output.is_file() else []
     completed={(r['field'],r['arm'],r['seed'],r['mesh']) for r in results}
     known={}
@@ -125,7 +128,7 @@ def evaluate(name, index, arms=None):
     authorized={}
     for r in rows:
         if r['eligible']:
-            key='V081_'+r['sha256'][:20]
+            key=prefix+r['sha256'][:20]
             authorized[key,r['seed'],r['mesh']]=r['sha256']
 
     def check(identity):
@@ -147,7 +150,7 @@ def evaluate(name, index, arms=None):
                 return known[key]
         path=ROOT/row['array']
         assert sha(path)==row['sha256']
-        case='V081_'+row['sha256'][:20]
+        case=prefix+row['sha256'][:20]
         identity={'configuration_id':case,'realization':str(row['seed']),'direction':axis,
                   'mesh_level':row['mesh'],'route':'scalar'}
         stem,_=engine.paths(identity)
@@ -165,7 +168,7 @@ def evaluate(name, index, arms=None):
             continue
         ref_key=(row['field'],row['mesh'])
         if ref_key not in phase_refs:
-            phase_refs[ref_key]=referenced(*ref_key)
+            phase_refs[ref_key]={} if strain else referenced(*ref_key)
         ref=phase_refs[ref_key]
         observations={axis:measure(row,axis) if row['eligible'] else (None,'STRUCTURAL_FAILURE',None) for axis in AXES}
         if row['reference']:
@@ -185,7 +188,7 @@ def evaluate(name, index, arms=None):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=('register','extended','mechanism','fixed','baseline','prospective','refine'))
+    parser.add_argument('stage',choices=('register','extended','mechanism','fixed','baseline','prospective','refine','strain','visible'))
     args=parser.parse_args()
     archive=RUN/'protocol/HISTORICAL_NATIVE_COHORT.json'
     if args.stage=='register':
@@ -196,6 +199,8 @@ if __name__=='__main__':
         evaluate('multiseed_mechanism',archive,{'ORIGINAL','RANKED_VOID'})
     else:
         stages={'fixed':'fixed_fiber_counterfactuals','baseline':'external_reconstruction_baseline',
-                'prospective':'prospective_porous_fields','refine':'mesh_verification'}
+                'prospective':'prospective_porous_fields','refine':'mesh_verification',
+                'strain':'constitutive_sensitivity','visible':'visible_exchange_baseline'}
         name=stages[args.stage]
-        evaluate(name,RUN/name/'NATIVE_COHORT.json')
+        index=RUN/name/('NATIVE_COHORT_COMBINED.json' if args.stage=='fixed' else 'NATIVE_COHORT.json')
+        evaluate(name,index,strain=args.stage=='strain')
