@@ -43,6 +43,7 @@ def p3_failures():
         failures.append({'mesh':mesh,'arm':arm,'revision':stage,'total':len(items),'complete':len(complete),
             'failures':dict(status),'uncapped_complete_mean':mean(complete) if complete else None})
     decomposition=[]
+    pair_rows=[]
     for mesh,scope,seeds in [(1,'main',range(7100,7106)),(1,'matched',range(7100,7103)),(2,'matched',range(7100,7103))]:
         mutually_complete=[]
         for pair in pairs:
@@ -59,8 +60,13 @@ def p3_failures():
                             -mean(max(0,v-cap) if v is not None else 0 for v in errors),
                             mean(cap if v is None else 0 for v in errors))
                 a,b,c,d=(components(arm,stage) for arm in ('IF','NF') for stage in (0,1))
-                for target,x,y,z,w in zip(contrast,a,b,c,d,strict=True):
-                    target.append(x-y-z+w)
+                effects=[x-y-z+w for x,y,z,w in zip(a,b,c,d,strict=True)]
+                for target,change in zip(contrast,effects,strict=True):
+                    target.append(change)
+                pair_rows.append({'study':'v0.7.5','task':'1640 MPa','pair':pair['pair_id'],'mesh':mesh,
+                    'scope':scope,'cap':cap,'IF_initial':sum(a),'IF_final':sum(b),'NF_initial':sum(c),'NF_final':sum(d),
+                    'paired_improvement':sum(effects),'tie':sum(effects)==0,
+                    'accepted_clipping_contribution':effects[1],'failure_contribution':effects[2]})
             means=list(map(mean,contrast))
             decomposition.append({'mesh':mesh,'scope':scope,'cap':cap,
                 'accepted_error_component':means[0],'accepted_clipping_component':means[1],
@@ -68,7 +74,31 @@ def p3_failures():
                 'paired_complete_seed_slots':len(mutually_complete),
                 'paired_complete_IF_improvement':mean(a for a,b in mutually_complete),
                 'paired_complete_NF_improvement':mean(b for a,b in mutually_complete)})
-    return failures,decomposition
+    return failures,decomposition,pair_rows
+
+
+def catalog_pair_rows():
+    output=[]
+    for version in (6,7):
+        base=campaign(version)
+        if version==6:
+            results=table(base/'analysis/TRAJECTORY_TABLE.csv')
+            pairs=read(base/'assignment/MATCHED_ASSIGNMENT_FROZEN.json')['pairs']
+            initial,final='heldout_initial_loss','heldout_final_loss'
+        else:
+            results=table(base/'reproducibility/tables/HELDOUT_TASK_OUTCOMES.csv')
+            pairs=table(base/'reproducibility/tables/MATCHED_FEEDBACK_EFFECTS.csv')
+            initial,final='initial_loss','final_loss'
+        lookup={r['trial_id']:r for r in results}
+        for p in pairs:
+            a,b=lookup[p['IF']],lookup[p['NF']]
+            i,f,j,g=(float(row[key]) for row in (a,b) for key in (initial,final))
+            effect=(i-f)-(j-g)
+            output.append({'study':f'v0.7.{version}','task':p['target' if version==6 else 'task'],
+                'pair':p['pair_id'],'mesh':2,'scope':'catalog','cap':.1,'IF_initial':i,'IF_final':f,
+                'NF_initial':j,'NF_final':g,'paired_improvement':effect,'tie':effect==0,
+                'accepted_clipping_contribution':None,'failure_contribution':None})
+    return output
 
 
 def historical():
@@ -120,12 +150,13 @@ def run():
     assert all(row['exact_weak_tail']==row['reduced_exact_weak_tail'] for row in stats.values())
     weights=[100,90,80,70,60,1]
     assert pvalue(weights)==2/64 and pvalue(weights[:-1]+[-1])==4/64
-    failures,decomposition=p3_failures()
+    failures,decomposition,pair_rows=p3_failures()
     story,ablations=historical()
     root=RUN/'statistical_reanalysis'
     sets={'MATCHED_TESTS':[{'comparison':k,**v} for k,v in stats.items()],
           'P3_FAILURE_COMPONENTS':failures,'P3_CAP_DECOMPOSITION':decomposition,
-          'F1_EXT02_TRAJECTORIES':story,'ABLATION_ALL_ARMS':ablations,'RIDGE_FALLBACK':fallback()}
+          'F1_EXT02_TRAJECTORIES':story,'ABLATION_ALL_ARMS':ablations,'RIDGE_FALLBACK':fallback(),
+          'MATCHED_PAIR_LOSSES':pair_rows+catalog_pair_rows()}
     for key,rows in sets.items():
         csv_write(root/f'{key}.csv',rows)
     write(root/'AUDIT.json',sets|{'PILOT':pilot(),

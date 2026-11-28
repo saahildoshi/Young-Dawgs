@@ -1,0 +1,59 @@
+descriptor,formula,scale,target,group,units,bounds,implementation
+reinforcement_fraction,N(label 5)/N(all),0.2,0.3163299560546875,P3 pilot visible,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+complete_regions,count of complete four-connected carbide components,60,57,P3 pilot visible,components,"[0,65536]",metamaterial_eval/composites/microscopy.py:describe
+diameter_mean_px,mean(2*sqrt(A/pi)) over complete carbide components,20,15.706688295952011,P3 pilot visible,pixel,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+diameter_std_px,population SD(2*sqrt(A/pi)) over complete carbide components,15,8.893419110493891,P3 pilot visible,pixel,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+aspect_mean,mean(sqrt(lambda_max/lambda_min)) of defined carbide moment ratios,1.5,1.9159686370225526,P3 pilot visible,1,"[1,+inf) when defined",metamaterial_eval/composites/microscopy.py:describe
+nearest_neighbor_mean_px,mean of complete-carbide centroid nearest-neighbor distances,20,19.453905493199287,P3 pilot withheld,pixel,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+nearest_neighbor_cv,population SD/mean of complete-carbide centroid nearest-neighbor distances,1,0.48701196275684683,P3 pilot withheld,1,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+interface_density,N(unlike horizontal or vertical edges)/N(all),0.15,0.11260986328125,P3 pilot withheld,1,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+S2_x_8,"finite S2(carbide,8,x)",0.2,0.16236139112903225,P3 pilot withheld,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+S2_y_8,"finite S2(carbide,8,y)",0.2,0.15287928427419356,P3 pilot withheld,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+matrix_lcc,max(area of four-connected matrix component)/matrix area,0.25,0.9906037272625823,P3 pilot withheld,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+fiber_fraction,N(label 1)/N(all),0.2,0.45269775390625,F1 pilot visible,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+void_fraction,N(label 2)/N(all),0.05,0.0195770263671875,F1 pilot visible,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+complete_fiber_regions,count of complete four-connected fiber components,600,464,F1 pilot visible,components,"[0,65536]",metamaterial_eval/composites/microscopy.py:describe
+fiber_diameter_mean_px,mean(2*sqrt(A/pi)) over complete fibers,6,7.9049316424275915,F1 pilot visible,pixel,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+fiber_diameter_std_px,population SD(2*sqrt(A/pi)) over complete fibers,6,2.8121048146429577,F1 pilot visible,pixel,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+fiber_nearest_neighbor_mean_px,mean of complete-fiber centroid nearest-neighbor distances,10,8.346434499113078,F1 pilot withheld,pixel,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+fiber_S2_x_8,"finite S2(fiber,8,x)",0.2,0.2295709425403226,F1 pilot withheld,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+fiber_S2_y_8,"finite S2(fiber,8,y)",0.2,0.21375693044354838,F1 pilot withheld,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+matrix_fiber_interface,N(unordered matrix-fiber adjacent edges)/N(all),0.25,0.395050048828125,F1 pilot withheld,1,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+matrix_lcc,max(area of four-connected matrix component)/matrix area,0.25,0.9299985542865404,F1 pilot withheld,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+void_regions,count of four-connected void annotation components including boundary,10,4,F1 pilot withheld,components,"[0,65536]",metamaterial_eval/composites/microscopy.py:describe
+void_diameter_mean_px,mean(2*sqrt(A/pi)) over complete voids,20,21.899223274319386,F1 pilot withheld,pixel,"[0,+inf)",metamaterial_eval/composites/microscopy.py:describe
+void_S2_x_8,"finite S2(void,8,x)",0.05,0.011482484879032258,F1 pilot withheld,1,"[0,1]",metamaterial_eval/composites/microscopy.py:describe
+fiber.complete,count of complete four-connected fiber components,80.0,field conditioned,v078 visible,components,"[0,65536]",scripts/v078_structure.py
+fiber.diameter_mean_px,mean(2*sqrt(A/pi)) over complete fibers,2.0,field conditioned,v078 visible,pixel,"[0,+inf)",scripts/v078_structure.py
+fiber.diameter_sd_px,population SD(2*sqrt(A/pi)) over complete fibers,1.5,field conditioned,v078 visible,pixel,"[0,+inf)",scripts/v078_structure.py
+fiber.centroid_nn_mean_px,mean of complete-fiber centroid nearest-neighbor distances,3.0,field conditioned,v078 visible,pixel,"[0,+inf)",scripts/v078_structure.py
+fiber.S2_x_minus_y_8,"finite S2(fiber,8,x) - finite S2(fiber,8,y)",0.025,field conditioned,v078 visible,1,"[-1,1]",scripts/v078_structure.py
+void.count4,count of four-connected void components including boundary,3.0,field conditioned,v078 visible,components,"[0,65536]",scripts/v078_structure.py
+void.diameter_mean_px,mean(2*sqrt(A/pi)) over complete void components,12.0,field conditioned,v078 visible,pixel,"[0,+inf)",scripts/v078_structure.py
+fiber.aspect_q90,q90 of defined sqrt(lambda_max/lambda_min) for complete fibers,0.6,field conditioned,v078 inclusive withheld,1,"[1,+inf) when defined",scripts/v078_structure.py
+fiber.centroid_nn_cv,population SD/mean of complete-fiber centroid nearest-neighbor distances,0.16,field conditioned,v078 inclusive withheld,1,"[0,+inf)",scripts/v078_structure.py
+fiber.window_32px_fraction_sd,population SD of fiber area fractions in disjoint 32x32 blocks,0.055,field conditioned,v078 inclusive withheld,1,"[0,1]",scripts/v078_structure.py
+fiber.window_16px_fraction_sd,population SD of fiber area fractions in disjoint 16x16 blocks,0.055,field conditioned,v078 inclusive withheld,1,"[0,1]",scripts/v078_structure.py
+fiber.S2_mean_16,"mean of finite S2(fiber,16,x) and finite S2(fiber,16,y)",0.035,field conditioned,v078 inclusive withheld,1,"[0,1]",scripts/v078_structure.py
+fiber.S2_mean_32,"mean of finite S2(fiber,32,x) and finite S2(fiber,32,y)",0.035,field conditioned,v078 inclusive withheld,1,"[0,1]",scripts/v078_structure.py
+interface_density_0_1,N(unordered matrix-fiber adjacent edges)/N(all),0.075,field conditioned,v078 inclusive withheld,1,"[0,+inf)",scripts/v078_structure.py
+void.largest_component_fraction,max(four-connected void area)/void area,0.35,field conditioned,v078 inclusive withheld,1,"[0,1]",scripts/v078_structure.py
+void.aspect_q90,q90 of defined sqrt(lambda_max/lambda_min) for complete voids,1.1,field conditioned,v078 inclusive withheld,1,"[1,+inf) when defined",scripts/v078_structure.py
+fiber_void.fiber_pixels_within_2px_of_void_fraction,N(fiber within Euclidean distance 2 of void)/fiber area,0.015,field conditioned,v078 inclusive withheld,1,"[0,1]",scripts/v078_structure.py
+fiber_pair16_x,"Mean product of fiber indicators 16 pixels apart, divided by valid pairs. Along x.",0.035,field conditioned,enhanced spatial,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_pair16_y,"Mean product of fiber indicators 16 pixels apart, divided by valid pairs. Along y.",0.035,field conditioned,enhanced spatial,1,"[0,1]",scripts/v079_descriptors.py:describe
+void_pair8_x,"Mean product of void indicators 8 pixels apart, divided by valid pairs. Along x.",0.003,field conditioned,enhanced spatial,1,"[0,1]",scripts/v079_descriptors.py:describe
+void_pair8_y,"Mean product of void indicators 8 pixels apart, divided by valid pairs. Along y.",0.003,field conditioned,enhanced spatial,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_void_proximity4,Fraction of fiber pixels with Euclidean distance to a void pixel at most 4 px.,0.025,field conditioned,enhanced spatial,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_local_sd24,"SD of fiber fraction across complete, centered 24×24 blocks.",0.055,field conditioned,enhanced spatial,1,"[0,1]",scripts/v079_descriptors.py:describe
+solid_section_q01_x,First percentile of solid area fractions over sections orthogonal to load. Along x.,0.035,field conditioned,mechanical feature,1,"[0,1]",scripts/v079_descriptors.py:describe
+solid_section_q01_y,First percentile of solid area fractions over sections orthogonal to load. Along y.,0.035,field conditioned,mechanical feature,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_section_q10_x,Tenth percentile of fiber area fractions over sections orthogonal to load. Along x.,0.08,field conditioned,mechanical feature,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_section_q10_y,Tenth percentile of fiber area fractions over sections orthogonal to load. Along y.,0.08,field conditioned,mechanical feature,1,"[0,1]",scripts/v079_descriptors.py:describe
+matrix_clearance_q20,Twentieth percentile of matrix-pixel Euclidean distance to another phase divided by N.,0.008,field conditioned,mechanical feature,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_void_proximity4,Fraction of fiber pixels with Euclidean distance to a void pixel at most 4 px.,0.025,field conditioned,mechanical feature,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_pair27_x,"Mean product of fiber indicators 27 pixels apart, divided by valid pairs. Along x.",0.035,field conditioned,independent withheld,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_pair27_y,"Mean product of fiber indicators 27 pixels apart, divided by valid pairs. Along y.",0.035,field conditioned,independent withheld,1,"[0,1]",scripts/v079_descriptors.py:describe
+void_chord_q75_x,75th percentile of complete contiguous void-run lengths divided by N. Along x.,0.035,field conditioned,independent withheld,1,"[0,1]",scripts/v079_descriptors.py:describe
+void_chord_q75_y,75th percentile of complete contiguous void-run lengths divided by N. Along y.,0.035,field conditioned,independent withheld,1,"[0,1]",scripts/v079_descriptors.py:describe
+fiber_local_iqr48,"Interquartile range of fiber fraction across complete, centered 48×48 blocks.",0.1,field conditioned,independent withheld,1,"[0,1]",scripts/v079_descriptors.py:describe
