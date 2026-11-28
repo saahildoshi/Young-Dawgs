@@ -1,0 +1,30 @@
+{
+  "adapter_sha256": "9c58fe9cfc98a20109172a89369f13ff07becb582415e3e102698f63661da259",
+  "boundary": "Periodic objective; finite nonperiodic independent categorical evaluator",
+  "budget_rule": "250 steps if both 100-step development executions finish in <110 s; otherwise 125",
+  "condition": "D2",
+  "development_sha256": "b92247b46ae9f24281a21e8e3283702f9d93172b1806c2d8a996de2d0714037f",
+  "evaluator_sha256": "5cfb466ebcceb426d1be250a56b84c1bc07d7aa8233b432e377a1b9e82ad37a1",
+  "fft_max_axis_lag": 15,
+  "independent_initialization": "Upstream NumPy Normal(0.5, 0.1 SD), clipped, seeded 12720\u201312723",
+  "max_iterations": 250,
+  "no_source_raster_optimizer_arguments": true,
+  "objective": {
+    "FFTCorrelations": 1.0,
+    "Variation": 100.0,
+    "VolumeFractions": 10.0
+  },
+  "optimizer": "MCRpy LBFGSB, MSE, phase-sum penalty 1000, one full-resolution start, 1e-12 declared tolerance",
+  "periodic_historical_overlap_excluded_from_independent": [
+    "fiber.S2_mean_16",
+    "fiber.S2_mean_32",
+    "interface_density_0_1",
+    "fiber.window_16px_fraction_sd",
+    "fiber.window_32px_fraction_sd"
+  ],
+  "projection_sha256": "f40ce03679809dc123907999dd7532459d23297d000711559eb792c6f0b4e38a",
+  "qualification_note": "Prospectively narrowed independent descriptor set before held-out runs. The development timing and loss reductions are unchanged.",
+  "qualification_sha256": "0431a5691286aba39883c843a54335684315d3582c8081936cf10ce725c83cb4",
+  "target_registry_sha256": "e35ba6092f31b2e1677530e5a9eca20ce685b49aaecdde711920ca2054fffad0",
+  "timeout_seconds_per_process": 480
+}

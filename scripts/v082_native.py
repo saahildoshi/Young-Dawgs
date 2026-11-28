@@ -18,7 +18,7 @@ from scripts.v081_baseline import references
 RUN = ROOT / 'experiments/pipeline_v0.8.2/run_001'
 NATIVE = artifact_root() / 'solver/v082/run_001'
 PLAN = RUN / 'protocol/REGISTRATION.json'
-PROTOCOL = RUN / 'protocol/NATIVE_PROTOCOL.json'
+PROTOCOL = RUN / 'protocol/PROTOCOL.json'
 GIB = 2**30
 HISTORY = old.RUN / 'fixed_fiber_counterfactuals'
 
@@ -120,6 +120,21 @@ def cached_plane_stress():
     return result
 
 
+def same_mesh_reference(field, mesh):
+    if field!='F1':
+        return old.referenced(field,mesh)
+    original=ROOT/'experiments/pipeline_v0.7.0/run_002_real_microscopy/references/F1/evaluation_only_labels.npy'
+    cohort=ROOT/'experiments/pipeline_v0.7.7/run_001/directional_mechanics'
+    values={}
+    for axis in old.AXES:
+        path=cohort/f'reference_original_{axis}_H{mesh}_scalar.json'
+        if path.is_file():
+            row=old.verify_prior(path)
+            if row and row['identity']['geometry_array_sha256']==sha(original):
+                values[axis]=row
+    return values
+
+
 def main(stage):
     if stage=='register':
         register()
@@ -127,6 +142,7 @@ def main(stage):
     executor=load_generator(Path(old.__file__))
     executor.RUN,executor.PLAN,executor.PROTOCOL,executor.RAW=RUN,PLAN,PROTOCOL,NATIVE
     executor.prior_cache=cached_plane_stress
+    executor.referenced=same_mesh_reference
     executor.evaluate(stage,RUN/stage/'NATIVE_COHORT.json')
 
 
