@@ -1,0 +1,3 @@
+# Optimizer and model crosswalk
+
+The common start consumes a logical query. P3 allows one additional measured query and F1 allows three. The terminal recommendation can be unqueried. The supplement specifies the GP feature map and exploration schedule, terminal clipping and observed overrides, physics anchor and target losses, and M0–M4, O0–O2, and R0–R1. O1 uses enhanced weight 0.35. O2 uses M4 predictions in support and O1 outside, with the O0 eligibility margin of 0.15. Separately report the 64 attempted slots, eligible-candidate slots, and the four winning slots. [Physics and GP](../../scripts/v077_optimizers.py) · [Model](../../scripts/v079_model.py) · [Fallback denominators](../../experiments/pipeline_v0.8.2/run_001/reconciliation/FALLBACK_DENOMINATORS.csv)

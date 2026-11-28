@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from metamaterial_eval.composites.morphology_v073 import describe, limited_gap_run
+from scripts.v082_audit import catalog_pair_rows
 from scripts.v082_projection import project
 from scripts.v077_geometry import topology
 
@@ -38,3 +39,12 @@ def test_finite_gaps_direction_and_path_connectivity():
     assert not topology(mask)['jointly_admissible']
     solid=~mask
     assert topology(solid)['jointly_admissible']
+
+
+def test_catalog_pairs_use_assigned_arms_despite_shared_trial_ids():
+    rows=catalog_pair_rows()
+    assert len(rows)==24
+    particles=[r for r in rows if r['study']=='v0.7.6']
+    assert sum(r['tie'] for r in particles)==5
+    assert any(r['paired_improvement']<0 for r in particles)
+    assert any(r['paired_improvement']>0 for r in particles)

@@ -1,0 +1,3 @@
+# Figure verification
+
+The native directional records reproduce every Fig. 9 paired point. The field 04 effects are approximately +1.600, −2.845, +0.159, and −1.239 percentage points. Their mean is −0.581. The first point is the historical seed 11000, whose displayed arm values give +1.599 points. No cap changed any of the eight offsets. S1 displays the full domain as a 16×16 grid of 16-pixel-square tiles. The upper row sums normalized area-weighted matrix equivalent stress. The lower row divides each tile's fiber elastic energy by its total. [Plot offsets](../../experiments/pipeline_v0.8.2/run_001/reconciliation/FIGURE9_OFFSETS.csv) · [Stress aggregation](../../scripts/v079_spatial_mechanics.py)

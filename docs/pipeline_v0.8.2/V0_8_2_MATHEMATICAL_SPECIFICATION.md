@@ -1,0 +1,3 @@
+# Source-traced mathematical conventions
+
+The supplement specifies finite P3 axial order, limited-gap runs and long-range pair discrepancy, component covariance and degeneracy, interface normalization, directional quantiles, centered block grids, and missing values. It specifies the discrete structured start and component moves, ranked pore placement and area allocation, orientation tie-breaking, and exact-fiber search window. [Exact conventions](../../manuscript/v0.8.2/supplementary/exact_conventions.tex) · [P3 source](../../metamaterial_eval/composites/morphology_v073.py) · [F1 source](../../scripts/v078_structure.py)

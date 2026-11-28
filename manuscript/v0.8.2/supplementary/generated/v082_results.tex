@@ -1,0 +1,66 @@
+\section{Differentiable benchmark and exact pair values}
+
+The official MCRpy API uses periodic FFT autocorrelation with \(|h_x|,|h_y|\le 15\), its implementation of mean variation, and phase fractions. Their specified loss weights are \(1,100,10\), with an upstream phase-sum and out-of-range penalty multiplier of 1000. Upstream L-BFGS-B runs a single full-resolution stochastic start with a ceiling of 250 SciPy iterations. Callback indices can include additional evaluation and final-report events. Three synthetic fixtures verified independent CPU replay.
+
+For one-hot phase \(p\), circular autocorrelation is \(\sum_{u\in\Omega}I_p(u)I_p((u+h)\bmod\Omega)/|\Omega|\). The soft form replaces the indicators with relaxed phase scores. Finite-domain scoring divides by valid pairs. The independent F1 set excludes pair, interface, and block heterogeneity terms and retains component shape, centroid spacing CV, and fiber--void proximity. The independent P3 set includes centroid spacing mean and CV and matrix largest-component fraction. This condition compares richer target information and a distinct objective.
+
+Native multiphase decoding takes argmax in ascending channel order. The deterministic projection moves each cheapest available surplus pixel to a phase in deficit. Equal costs resolve by row-major position then channel order. For two phases it maximizes the summed assigned score. For three it excludes indirect assignments and guarantees quotas without optimizing the global score. No component repair or raster copying was applied.
+
+\begin{longtable}{@{}llrrrrr@{}}\toprule Study & Pair & IF before & IF after & NF before & NF after & Diff.\\\midrule\endhead
+v0.7.5 & PAIR\_01 & 0.60878449 & 0.66402326 & 0.84006383 & 0.86077723 & -0.03452536 \\
+v0.7.5 & PAIR\_02 & 0.64687086 & 0.42783419 & 1.32649238 & 1.79864164 & 0.69118594 \\
+v0.7.5 & PAIR\_03 & 1.45583533 & 0.93723510 & 1.17113714 & 2.62940539 & 1.97686849 \\
+v0.7.5 & PAIR\_04 & 1.19146680 & 0.62324670 & 2.03259289 & 3.90205490 & 2.43768210 \\
+v0.7.5 & PAIR\_05 & 1.46266144 & 10.00000000 & 2.18604970 & 10.00000000 & -0.72338826 \\
+v0.7.5 & PAIR\_06 & 4.31073624 & 0.91567956 & 10.00000000 & 1.13244624 & -5.47249708 \\
+v0.7.6 & A01 & 3.22481379 & 1.12200873 & 3.22481379 & 1.12200873 & 0.00000000 \\
+v0.7.6 & A02 & 3.22481379 & 1.12200873 & 3.22481379 & 1.12200873 & 0.00000000 \\
+v0.7.6 & A03 & 3.22481379 & 0.89489872 & 3.22481379 & 1.12200873 & 0.22711001 \\
+v0.7.6 & A04 & 3.22481379 & 0.89489872 & 3.22481379 & 0.89489872 & 0.00000000 \\
+v0.7.6 & A05 & 3.22481379 & 1.12200873 & 3.22481379 & 1.12200873 & 0.00000000 \\
+v0.7.6 & A06 & 1.12200873 & 1.26978491 & 1.12200873 & 1.26978491 & 0.00000000 \\
+v0.7.6 & B01 & 1.00928704 & 1.29586580 & 1.00928704 & 1.00928704 & -0.28657876 \\
+v0.7.6 & B02 & 1.00928704 & 1.29586580 & 1.00928704 & 1.96528259 & 0.66941679 \\
+v0.7.6 & B03 & 1.00928704 & 1.29586580 & 1.00928704 & 1.00928704 & -0.28657876 \\
+v0.7.6 & B04 & 1.00928704 & 1.29586580 & 1.00928704 & 1.96528259 & 0.66941679 \\
+v0.7.6 & B05 & 1.96528259 & 1.96528259 & 1.96528259 & 1.00928704 & -0.95599556 \\
+v0.7.6 & B06 & 1.96528259 & 1.29586580 & 1.96528259 & 1.96528259 & 0.66941679 \\
+v0.7.7 & T1\_01 & 1.08401216 & 1.08401216 & 1.08401216 & 1.09710959 & 0.01309744 \\
+v0.7.7 & T1\_02 & 1.08401216 & 1.08401216 & 1.08401216 & 0.65935147 & -0.42466069 \\
+v0.7.7 & T1\_03 & 1.08401216 & 1.08401216 & 1.08401216 & 1.09710959 & 0.01309744 \\
+v0.7.7 & T1\_04 & 1.08401216 & 1.08401216 & 1.08401216 & 0.65935147 & -0.42466069 \\
+v0.7.7 & T1\_05 & 1.08401216 & 1.08401216 & 1.08401216 & 1.09710959 & 0.01309744 \\
+v0.7.7 & T1\_06 & 1.08401216 & 1.08401216 & 1.08401216 & 0.65935147 & -0.42466069 \\
+v0.7.7 & T2\_01 & 1.28490446 & 1.12017152 & 1.28490446 & 1.16168843 & 0.04151691 \\
+v0.7.7 & T2\_02 & 1.28490446 & 1.09760954 & 1.28490446 & 1.16168843 & 0.06407889 \\
+v0.7.7 & T2\_03 & 1.28490446 & 1.12017152 & 1.28490446 & 1.16168843 & 0.04151691 \\
+v0.7.7 & T2\_04 & 1.28490446 & 1.12017152 & 1.28490446 & 1.16168843 & 0.04151691 \\
+v0.7.7 & T2\_05 & 1.28490446 & 1.09760954 & 1.28490446 & 1.02783021 & -0.06977932 \\
+v0.7.7 & T2\_06 & 1.28490446 & 1.12017152 & 1.28490446 & 1.16168843 & 0.04151691 \\
+\bottomrule\end{longtable}
+
+The table uses percentage units and retains eight decimals for inspection. The compact CSV carries full precision, task strata, every cap sensitivity, and both clipping and missing-slot components.
+
+\begin{table}[tbp]\centering\small
+\caption{Independent random streams by seed. Pixel disagreement percentages are over all 65,536 pixels. Joint eligibility and paired strict loss need both realized fields. All slots were geometry-only.}
+\label{tab:rng82seeds}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Field & Seed & Eligible & Fiber (\%) & Void (\%) & Strict gain \\
+\midrule
+F1 field 02 & 12400 & Yes & 23.932 & 1.654 & 0.072 \\
+F1 field 02 & 12401 & Yes & 39.404 & 1.654 & 0.067 \\
+F1 field 02 & 12402 & Yes & 40.488 & 1.654 & 0.043 \\
+F1 field 02 & 12403 & Yes & 40.042 & 1.654 & 0.167 \\
+F1 field 04 & 12400 & No & -- & -- & -- \\
+F1 field 04 & 12401 & No & -- & -- & -- \\
+F1 field 04 & 12402 & No & -- & -- & -- \\
+F1 field 04 & 12403 & No & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.92\linewidth]{supplementary/figures/mcrpy_particle.pdf}
+\caption{Particle field under the registered first differentiable seed. Native phase label 5 is teal. The exact-count output passed the common categorical gate. Figures 9 and 10 in the article also show the discrete and differentiable controls for the fiber discovery field.}
+\end{figure}

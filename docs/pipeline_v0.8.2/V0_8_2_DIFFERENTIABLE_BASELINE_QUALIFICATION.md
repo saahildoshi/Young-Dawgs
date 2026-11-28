@@ -1,0 +1,5 @@
+# Differentiable reconstruction qualification
+
+Official MCRpy ran dispersed binary particles, binary directional stripes, and a three-phase fiber/void fixture. The objective declined and paired CPU runs reproduced exact relaxed bytes on all three fixtures. Independent circular pair counts agreed with the tested FFT entry, while finite counts use a different denominator. Two 256×256 development runs reduced their callback objectives from 0.24195 to 0.0000123 and 4.79747 to 0.0000464. Both were within the preregistered timing threshold, so the 250-step ceiling was frozen before held-out evaluation. Callback indices can exceed the configured SciPy iteration ceiling because they include line evaluations and the final report.
+
+[Qualification](../../experiments/pipeline_v0.8.2/run_001/differentiable/QUALIFICATION.json) · [Development](../../experiments/pipeline_v0.8.2/run_001/differentiable/development/GEOMETRY.json) · [Frozen method](../../experiments/pipeline_v0.8.2/run_001/differentiable/METHOD_FROZEN.json)

@@ -8,9 +8,9 @@ import numpy as np
 
 from scripts.v079_discovery import csv_write
 from scripts.v080_evidence import sha
-from scripts.v080_recalculate import ROOT, campaign, read, table, write
+from scripts.v080_recalculate import ROOT, campaign, catalog_trials, read, table, write
 from scripts.v081_native import RUN as OLD
-from scripts.v081_reanalysis import p3_failures, catalog_pair_rows
+from scripts.v081_reanalysis import p3_failures
 from scripts.v081_results import paired
 from scripts.v082_native import RUN
 
@@ -76,6 +76,38 @@ def independent_streams():
     csv_write(AUDIT/'RNG_SLOT_EFFECTS.csv',comparison)
     csv_write(AUDIT/'RNG_SUMMARY.csv',summary)
     return summary
+
+
+def catalog_pair_rows():
+    results=[]
+    for version in (6,7):
+        root=campaign(version)
+        if version==6:
+            trials=table(root/'analysis/TRAJECTORY_TABLE.csv')
+            pairs=read(root/'assignment/MATCHED_ASSIGNMENT_FROZEN.json')['pairs']
+            task,before,after='target','heldout_initial_loss','heldout_final_loss'
+        else:
+            directory=root/'reproducibility/tables'
+            trials=table(directory/'HELDOUT_TASK_OUTCOMES.csv')
+            pairs=table(directory/'MATCHED_FEEDBACK_EFFECTS.csv')
+            task,before,after='task','initial_loss','final_loss'
+        named={(r['trial_id'],r['method']):r for r in trials}
+        effects={}
+        for pair in pairs:
+            a,b=(named[pair[arm],arm] for arm in ('IF','NF'))
+            assert a[task]==b[task]==pair[task]
+            i,f,j,g=(float(r[k]) for r in (a,b) for k in (before,after))
+            effect=(i-f)-(j-g)
+            effects.setdefault(pair[task],[]).append(effect)
+            results.append({'study':f'v0.7.{version}','task':pair[task],'pair':pair['pair_id'],
+                'mesh':2,'scope':'catalog','cap':.1,'IF_initial':i,'IF_final':f,'NF_initial':j,
+                'NF_final':g,'paired_improvement':effect,'tie':abs(effect)<=1e-12,
+                'accepted_clipping_contribution':None,'failure_contribution':None})
+        actual=catalog_trials(version)['by_task']
+        assert set(actual)==set(effects)
+        for name,values in effects.items():
+            assert np.allclose(values,actual[name]['pairs'],atol=1e-12,rtol=0),name
+    return results
 
 
 def statistics():
