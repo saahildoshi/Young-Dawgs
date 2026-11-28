@@ -183,8 +183,13 @@ def statistics():
 
 def mechanism():
     raw = read(PRIOR/'multiseed_mechanism/NATIVE_RESULTS.json')['observations']
+    reference_records = {r['field']: r for r in
+                         read(campaign(8)/'generalization_analysis/COMPARATIVE_ANALYSIS.json')['reference_mechanics']}
+    generation = read(campaign(9)/'mechanism_ablations/ABLATION_PLAN_FROZEN.json')
+    adapter = next(p for p in generation['sources'] if p.endswith('/F1_composition_conditioned.py'))
+    hybrid = 'scripts/v079_hybrid.py'
     fields = sorted(set(r['field'] for r in raw))
-    output, stats = [], []
+    output, stats, arm_stats = [], [], []
     for field in fields:
         subset = [r for r in raw if r['field'] == field and r['mesh'] == 'H2']
         if not subset:
@@ -194,14 +199,30 @@ def mechanism():
             n, a = sorted((r for r in subset if r['seed'] == seed), key=lambda r: r['arm'])
             assert n['arm'] == 'ORIGINAL' and a['arm'] == 'RANKED_VOID' and n['complete'] and a['complete']
             gain = n['joint_error'] - a['joint_error']
+            capped = [r['loss_by_cap']['0.1'] for r in (n, a)]
+            assert np.isclose(gain, capped[0]-capped[1], atol=1e-14)
             offset.append(gain)
-            output.append({'field': field, 'seed': seed, 'gain': gain} |
+            ref = reference_records[field]
+            output.append({'field': field, 'seed': seed, 'gain': gain, 'mesh': 2,
+                           'neutral_capped_joint_error': capped[0], 'ranked_capped_joint_error': capped[1],
+                           'strict_gain': n['strict_loss']-a['strict_loss'],
+                           'reference_X_record': ref['X_record'], 'reference_Y_record': ref['Y_record'],
+                           'parent_generator_source': adapter, 'parent_generator_sha256': generation['sources'][adapter],
+                           'branch_implementation': hybrid, 'branch_implementation_sha256': generation['sources'][hybrid]} |
                           {f'{kind}_{k}': r[k] for r, kind in ((n, 'neutral'), (a, 'ranked'))
                            for k in ('array', 'sha256', 'reference_Ex_MPa', 'reference_Ey_MPa', 'Ex_MPa',
-                                     'Ey_MPa', 'X_error', 'Y_error', 'joint_error', 'strict_loss', 'joint_hit_2')})
+                                     'Ey_MPa', 'X_error', 'Y_error', 'joint_error', 'strict_loss', 'joint_hit_2',
+                                     'eligible', 'complete', 'native_compact', 'direction_status')})
         assert len(offset) == 4
         stats.append({'field': field, 'gain': mean(offset), 'sample_sd': stdev(offset)})
+        for arm in ('ORIGINAL', 'RANKED_VOID'):
+            records = [r for r in subset if r['arm'] == arm]
+            arm_stats.append({'field': field, 'arm': arm, 'mesh': 2, 'n': len(records),
+                              **{k: mean(r[k] for r in records)
+                                 for k in ('Ex_MPa', 'Ey_MPa', 'joint_error', 'strict_loss')},
+                              'capped_error_10pct': mean(r['loss_by_cap']['0.1'] for r in records)})
     csv_write(OUT/'WHOLE_GENERATOR_PER_SEED.csv', output)
+    csv_write(OUT/'WHOLE_GENERATOR_ARM_MEANS.csv', arm_stats)
     pairs = read(PREVIOUS/'fixed_fiber/PAIR_GEOMETRY.json')
     gated = read(PRIOR/'fixed_fiber_counterfactuals/TOPOLOGY_GATED.json')['observations']
     native = read(PREVIOUS/'fixed_fiber/NATIVE_RESULTS.json')['observations']
