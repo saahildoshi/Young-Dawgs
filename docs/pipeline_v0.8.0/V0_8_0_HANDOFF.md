@@ -2,7 +2,7 @@
 
 ## Manuscript and decisions
 
-The integrated narrow computational manuscript and separate supplement are ready for internal supervisor review. The working title is **Large Language Models for Stochastic Microstructure Reconstruction: Generative Representation, Mechanical Fidelity, and the Limits of Simulation Feedback**. The 16-page article has approximately 5,530 extracted words before references, eight figures and four tables. The supplement contains six pages. Read the [article](../../manuscript/v0.8.0/build/manuscript.pdf), [supplement](../../manuscript/v0.8.0/build/supplementary.pdf) and [Dr. Wang review guide](DR_WANG_MANUSCRIPT_REVIEW_GUIDE.md). Edit the [LaTeX source](../../manuscript/v0.8.0/main.tex). IMMI is the provisional target, subject to author approval. The cover letter, attribution, data and disclosure materials are review drafts.
+The integrated narrow computational manuscript and separate supplement are ready for internal supervisor review. The working title is **Large Language Models for Stochastic Microstructure Reconstruction: Generative Representation, Mechanical Fidelity, and the Limits of Simulation Feedback**. The 16-page article has approximately 5,520 extracted words before references, eight figures and four tables. The supplement contains six pages. Read the [article](../../manuscript/v0.8.0/build/manuscript.pdf), [supplement](../../manuscript/v0.8.0/build/supplementary.pdf) and [Dr. Wang review guide](DR_WANG_MANUSCRIPT_REVIEW_GUIDE.md). Edit the [LaTeX source](../../manuscript/v0.8.0/main.tex). IMMI is the provisional target, subject to author approval. The cover letter, attribution, data and disclosure materials are review drafts.
 
 ## Evidence that survived the audit
 

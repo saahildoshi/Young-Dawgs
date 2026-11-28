@@ -4,7 +4,7 @@ The draft asks where a language model contributes to microstructure reconstructi
 
 ## Suggested reading order
 
-1. Read the abstract, Results 3.3 and Figures 4–5 for the feedback findings and conventional comparisons.
+1. Read the abstract, Results 3.3 and Figures 4–5 for the feedback findings, matched assignments, decision budgets, and conventional comparisons.
 2. Read Results 3.5–3.7 and Figures 6–8 for the influential field, controlled mechanism and prospective outcome.
 3. Review Supplement S5, S6, S9 and S11 for mechanics, penalties, generation effort and mesh sensitivity.
 4. Check the claim registry and release constraints for any statement you want to strengthen.
