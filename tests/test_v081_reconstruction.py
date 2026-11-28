@@ -3,6 +3,7 @@ import numpy as np
 
 from scripts.v081_baseline import anneal, correlations, delta, exact_counts, integer_counts, neighbours, pairs
 from scripts.v081_controls import constrained_ranked, fiber_delta
+from scripts.v081_strain import strain_and_out_of_plane_stress
 
 
 def test_local_delta_matches_direct_count_including_neighbor_swap():
@@ -49,3 +50,16 @@ def test_fixed_fiber_support_and_identity():
     observed=fiber_delta(neutral,ranked)
     assert observed['fiber_hamming']==0 and observed['mean_symmetric_nearest_center_distance_px']==0
     assert observed['void_hamming']==30/(256**2)
+
+
+def test_plane_strain_inverts_isotropic_stiffness_for_two_materials():
+    target=np.array([[-.005,.001,.002],[.0003,-.003,-.0007]])
+    for modulus,poisson in ((1000.,.30),(10000.,.30)):
+        lame=modulus*poisson/((1+poisson)*(1-2*poisson))
+        shear=modulus/(2*(1+poisson))
+        volume=target[:,:2].sum(axis=1)
+        stress=np.column_stack((2*shear*target[:,0]+lame*volume,
+                                2*shear*target[:,1]+lame*volume,shear*target[:,2]))
+        reconstructed, normal=strain_and_out_of_plane_stress(stress,modulus,poisson)
+        assert np.allclose(reconstructed,target)
+        assert np.allclose(normal,lame*volume)
