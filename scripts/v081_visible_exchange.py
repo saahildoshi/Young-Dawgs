@@ -94,7 +94,8 @@ def result(value,reference,p3,hidden=False):
     if p3:
         native=np.where(value==1,5,1).astype(np.uint8)
         keys=HIDDEN['P3'] if hidden else VISIBLE['P3']
-        return errors(describe(native,'P3'),reference,'P3',keys)['mean_scaled_absolute_error']
+        loss=errors(describe(native,'P3'),reference,'P3',keys)['mean']
+        return loss if loss is not None else 5.
     scales=WITHHELD_SCALES if hidden else VISIBLE_SCALES
     observed=withheld(value) if hidden else visible(value)
     return score(observed,reference,scales)['loss']
