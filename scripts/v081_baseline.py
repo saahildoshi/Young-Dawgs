@@ -1,6 +1,7 @@
 """Finite-domain, exact-composition exchange annealing for the new comparator."""
 from concurrent.futures import ProcessPoolExecutor
 from time import perf_counter
+from pathlib import Path
 
 import numpy as np
 
@@ -193,7 +194,7 @@ def run():
         raise FileExistsError(out)
     cfg=read(PLAN)['baseline']
     refs=references()
-    base={'registration_sha256':sha(PLAN),'source_sha256':sha(__file__)}
+    base={'registration_sha256':sha(PLAN),'source_sha256':sha(Path(__file__))}
     jobs=[(field,seed,refs[field],cfg) for field in cfg['fields']
           for seed in cfg['development_seeds']+cfg['heldout_seeds']]
     rows=[]

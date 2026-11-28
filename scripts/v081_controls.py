@@ -23,7 +23,10 @@ def save(stage, field, arm, seed, labels, ref, failure=None):
     if labels is not None:
         stored=RUN/stage/'arrays'/field/arm/f'seed_{seed}.npy'
         stored.parent.mkdir(parents=True,exist_ok=True)
-        np.save(stored,labels,allow_pickle=False)
+        if stored.exists():
+            assert np.array_equal(np.load(stored,allow_pickle=False),labels), stored
+        else:
+            np.save(stored,labels,allow_pickle=False)
     if not failed:
         loss=score(withheld(labels),strict(withheld(ref)),WITHHELD_SCALES)['loss']
         public=score(visible(labels),visible(ref),VISIBLE_SCALES)['loss']
@@ -114,8 +117,6 @@ def run():
     from hashlib import sha256
     cfg=read(PLAN)
     fields=read(COHORT)['sampled_fields']
-    archived=read(RUN/'protocol/HISTORICAL_NATIVE_COHORT.json')['observations']
-    historic={(r['field'],r['arm']):r for r in archived if r['seed']==11000}
     source=ROOT/'experiments/pipeline_v0.7.9/run_001/mechanism_ablations/ABLATION_OUTCOMES.json'
     options={(r['field'],r['method']):r['parameters'] for r in read(source)['observations'] if r['seed']==11000}
     fixed_stage='fixed_fiber_counterfactuals'
@@ -167,7 +168,7 @@ def run():
                 save(fixed_stage,field,'FIXED_RANKED',seed,active_fixed,ref,error) | {'fiber_sha256':anchor}])
             contrasts.append({'field':field,'seed':seed,'method':'FIXED'}
                 | (fiber_delta(fixed,active_fixed) if active_fixed is not None else {}))
-    base={'registration_sha256':sha(PLAN),'source_sha256':sha(__file__),'archived_parameters_sha256':sha(source)}
+    base={'registration_sha256':sha(PLAN),'source_sha256':sha(Path(__file__)),'archived_parameters_sha256':sha(source)}
     for stage,rows in ((fixed_stage,fixed_rows),(rng_stage,stream_rows),('multiseed_mechanism',fresh_rows)):
         write(RUN/stage/'GEOMETRY.json',base|{'observations':rows})
         csv_write(RUN/stage/'GEOMETRY.csv',rows)
