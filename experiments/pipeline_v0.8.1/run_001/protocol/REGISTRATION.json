@@ -1,0 +1,201 @@
+{
+  "start": "b02b450cbed8dfc5059ddf9571012c9f9edc3bda",
+  "pdf_hashes": {
+    "main": "1b7dc66f41df441e9ed6cc001e9e0329747fdba5139926f33d11fd3c43f45fb4",
+    "supplement": "b26f9b2458e9cb002e081ac954128dc01fb284f5018e455a2ffdce8e59d4c9a0"
+  },
+  "source_selection": {
+    "prior_archive_groups_excluded": true,
+    "void_count_inclusive": [
+      128,
+      1280
+    ],
+    "minimum_components": 2,
+    "native_unaugmented": true,
+    "topology": "single edge-connected solid, both axes",
+    "maximum_fields": 2,
+    "strata": [
+      "128–511",
+      "512–1280"
+    ],
+    "ordering": "lexicographic scan group then tile member; at most one tile per group"
+  },
+  "native": {
+    "max_source": 66,
+    "raw_GiB": 65,
+    "reserve_GiB": 50,
+    "memory_GiB": 12,
+    "minutes": 180,
+    "H2_estimated_per_direction_GiB": 0.95,
+    "H3_estimated_per_direction_GiB": 3.8,
+    "axes": [
+      "X",
+      "Y"
+    ],
+    "primary_mesh": 2,
+    "route": "scalar .005; plane stress PLANE182 enhanced strain; exact prior references",
+    "scope_order": [
+      "extended",
+      "mechanism",
+      "fixed_fiber",
+      "external_baseline",
+      "prospective",
+      "H3",
+      "plane_strain"
+    ],
+    "failure_caps": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "free_at_registration_bytes": 125658673152,
+    "free_ram_at_registration_bytes": 35540815872
+  },
+  "extended": {
+    "F1_EXT_01": [
+      10200,
+      10201
+    ],
+    "F1_EXT_02": [
+      10200,
+      10201,
+      10202,
+      10203
+    ],
+    "F1_EXT_03": [
+      10200,
+      10201
+    ],
+    "F1_EXT_04": [
+      10200,
+      10201
+    ]
+  },
+  "mechanism": {
+    "fields": [
+      "F1_EXT_02",
+      "F1_EXT_04"
+    ],
+    "arms": [
+      "ORIGINAL",
+      "RANKED_VOID"
+    ],
+    "archived_seeds": [
+      11000,
+      11001,
+      11002,
+      11003
+    ],
+    "fresh_geometry_seeds": [
+      12300,
+      12301
+    ],
+    "refinement": "First registered seed per field, both arms, matched reference. Reuse existing H3; F1_EXT_04 only if capacity remains."
+  },
+  "counterfactual": {
+    "fields": [
+      "F1_EXT_02",
+      "F1_EXT_04"
+    ],
+    "seeds": [
+      12400,
+      12401,
+      12402,
+      12403
+    ],
+    "native_seeds": [
+      12400
+    ],
+    "trials_per_void_arm": 64,
+    "structural_failure_loss": 5
+  },
+  "baseline": {
+    "fields": [
+      "P3",
+      "F1",
+      "F1_EXT_01",
+      "F1_EXT_02",
+      "F1_EXT_03",
+      "F1_EXT_04"
+    ],
+    "style": "Yeong–Torquato-inspired nonperiodic multiscale phase-preserving exchange annealing, researcher implementation",
+    "development_seeds": [
+      12100,
+      12101
+    ],
+    "heldout_seeds": [
+      12200,
+      12201,
+      12202,
+      12203
+    ],
+    "primary_native_seed": 12200,
+    "sweeps_per_level": [
+      8000,
+      12000,
+      20000
+    ],
+    "levels": [
+      4,
+      2,
+      1
+    ],
+    "temperatures": [
+      [
+        0.03,
+        0.001
+      ],
+      [
+        0.01,
+        0.0003
+      ],
+      [
+        0.003,
+        0.00005
+      ]
+    ],
+    "lags": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "visible_loss": "phase-specific axis correlations + registered visible component metrics for frozen terminal selection; no withheld features; finite windows",
+    "outer_candidates": 3,
+    "initialization": "random exact target counts at coarse level, nearest expansion and uniformly randomized exact count correction; target descriptor vectors only",
+    "mechanical_fields": [
+      "F1_EXT_02",
+      "F1_EXT_04"
+    ]
+  },
+  "prospective": {
+    "geometry_seeds": [
+      12500,
+      12501,
+      12502,
+      12503
+    ],
+    "native_seed": 12500,
+    "arms": [
+      "ORIGINAL",
+      "RANKED_VOID"
+    ],
+    "calibration": "prospectively fixed parent controls with measured phase counts and enabled ranked void target descriptors; no FEA tuning"
+  },
+  "constitutive": {
+    "field": "F1_EXT_02",
+    "seed": 11000,
+    "arms": [
+      "REF",
+      "ORIGINAL",
+      "RANKED_VOID"
+    ],
+    "axes": [
+      "X",
+      "Y"
+    ],
+    "mesh": 2,
+    "conditional": "Only after acceptance path is qualified and headroom remains"
+  }
+}
