@@ -95,13 +95,12 @@ def referenced(field, mesh):
     return refs
 
 
-def resources(mesh, options, allowed=None):
+def resources(mesh, options, directions=1):
     free=psutil.disk_usage(str(RAW)).free
     used=sum(p.stat().st_size for p in RAW.rglob('*') if p.is_file())
     receipt_count=len([p for p in RAW.glob('*/process_receipt.json') if '_read01' not in p.parent.name])
-    estimate=(1.05 if mesh==2 else 4.1)*GIB
-    maximum=min(options['raw_GiB'], allowed) if allowed else options['raw_GiB']
-    return (receipt_count<options['max_source'] and used+estimate<=maximum*GIB
+    estimate=(1.05 if mesh==2 else 4.1)*GIB*directions
+    return (receipt_count+directions<=options['max_source'] and used+estimate<=options['raw_GiB']*GIB
             and free-estimate>=options['reserve_GiB']*GIB and psutil.virtual_memory().available>=options['memory_GiB']*GIB)
 
 
@@ -125,6 +124,21 @@ def evaluate(name, index, arms=None, *, strain=False):
     completed={(r['field'],r['arm'],r['seed'],r['mesh']) for r in results}
     known={}
     phase_refs={}
+    blocked=set()
+    if name in ('mesh_verification','constitutive_sensitivity'):
+        for field in {r['field'] for r in rows}:
+            subset=[r for r in rows if r['field']==field and r['eligible']]
+            missing=set()
+            for row in subset:
+                for axis in AXES:
+                    key=(row['sha256'],axis,row['mesh'])
+                    part=prefix+row['sha256'][:20]
+                    compact=engine.source_path(f"{part}_{row['seed']}_{axis}_H{row['mesh']}_scalar")
+                    if key not in lookup and not compact.exists():
+                        missing.add(key)
+            if missing and not resources(subset[0]['mesh'],config['native'],len(missing)):
+                blocked.add(field)
+
     authorized={}
     for r in rows:
         if r['eligible']:
@@ -155,7 +169,7 @@ def evaluate(name, index, arms=None, *, strain=False):
                   'mesh_level':row['mesh'],'route':'scalar'}
         stem,_=engine.paths(identity)
         compact=engine.source_path(stem)
-        if not compact.is_file() and not resources(row['mesh'],config['native']):
+        if not compact.is_file() and (row['field'] in blocked or not resources(row['mesh'],config['native'])):
             return None,'RESOURCE_HOLD',None
         native,cached=engine.solve_case(case,row['seed'],name,axis,row['mesh'],'scalar',path)
         result=(native,'LOCAL_EXACT_REUSE' if cached else native['status'],compact.relative_to(ROOT).as_posix())
