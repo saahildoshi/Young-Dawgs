@@ -1,0 +1,90 @@
+{
+  "starting_head": "faefbaa55a18642eb615c56d04d21111d64cd9e9",
+  "branch": "master",
+  "reviewed_release": "v0.8.2",
+  "reviewed_pdf_sha256": {
+    "manuscript": "0d3ad17df199034884d593072a21d3cd918b49396209e2d963019db53048f099",
+    "supplementary": "f0b3ec9d40aa6cdb8d3b9ffd87ed0c73b4774a6112acc2e886492dab84a7856f"
+  },
+  "upstream": "08b51b7c3be4dd9336d0b45c542fe8a18904a00e",
+  "fields": [
+    "F1",
+    "F1_EXT_02",
+    "F1_EXT_04"
+  ],
+  "seeds": [
+    12720,
+    12721,
+    12722,
+    12723
+  ],
+  "qualification": {
+    "fixture": "Synthetic three-phase 128-square",
+    "seed": 12704,
+    "maxfun_per_level": 16,
+    "executions": 2,
+    "criteria": "64 then 128, finite scores, objective decreased at both levels, bitwise CPU replay",
+    "resolution_abort": "If the criterion or resource envelope fails, retain HOLD pending a documented implementation diagnosis."
+  },
+  "method": {
+    "resolution": [
+      64,
+      128,
+      256
+    ],
+    "target_pooling_factors": [
+      1,
+      2,
+      4
+    ],
+    "minimal_resolution": 32,
+    "descriptor_limit": 16,
+    "weighting": "Upstream multigrid descriptor 2^m weights and MSE, native Variation and soft VolumeFractions",
+    "descriptor_weights": {
+      "FFTCorrelations": 1,
+      "Variation": 100,
+      "VolumeFractions": 10
+    },
+    "phase_sum_multiplier": 1000,
+    "oor_multiplier": 1000,
+    "maxfun_per_level": 250,
+    "maxiter_per_level": 250,
+    "actual_scipy_tol": 0,
+    "declared_tol": 1e-12,
+    "timeout_seconds": 480,
+    "coarse_initialization": "Clipped Normal(0.5,0.1 SD), CPU; same integer seed, different initialization dimensions.",
+    "transfer": "Upstream linear interpolation of phase scores.",
+    "projection": "Unchanged v0.8.2 greedy direct-surplus projection after native argmax.",
+    "independent_loss_failure_penalty": 5
+  },
+  "mechanics": {
+    "seeds": [
+      12720
+    ],
+    "mesh": "H2",
+    "directions": [
+      "X",
+      "Y"
+    ],
+    "maximum_new_directional_source_solves": 8,
+    "maximum_new_H3_solutions": 0,
+    "free_disk_reserve_bytes": 46170898432,
+    "minimum_additional_pair_capacity_bytes": 2254857831,
+    "rule": "Freeze the 3 slots now. Evaluate only eligible slots with authenticated same-mesh reference and enough room for both directions. Preserve failures, no replacement."
+  },
+  "resources": {
+    "maximum_final_geometry_slots": 12,
+    "maximum_added_structure_bytes": 201326592,
+    "booking_disk_free_bytes": 46881857536
+  },
+  "excluded": [
+    "New LLM experiments",
+    "New archive or specimen search",
+    "New ranked-void, fixed-fiber, or RNG experiments",
+    "New H3",
+    "Model retraining",
+    "Additional differentiable methods",
+    "Public release"
+  ],
+  "inference": "Retrospective configuration sensitivity on three already studied reference fields. Independent morphology metric excludes overlap with optimized descriptors."
+}
