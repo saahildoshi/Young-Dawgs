@@ -62,7 +62,9 @@ def verify(checkout):
         pages=page_text(ROOT/pos)
         assert pages==page_text(checkout/pos),name
         documents[name]={'pages':len(pages),'entire_page_text_match':True}
+    sparse=checkout/'.git/info/sparse-checkout'
     write(RUN/'validation/CLEAN_CHECKOUT.json',{'checkout_commit':revision,'modules':steps,
+        'sparse_checkout_patterns':sparse.read_text(encoding='utf-8').splitlines() if sparse.is_file() else [],
         'hash_verified_files':matched,'documents':documents,'representative_array_sha256':hash_replayed,
         'exact_fiber_comparisons_verified':int(masks),'focused_test_summary':tests.splitlines()[-1],
         'native_execution':False,'machine_local_native_required':False})

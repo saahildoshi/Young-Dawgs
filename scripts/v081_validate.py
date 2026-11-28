@@ -75,6 +75,7 @@ def summarize_native():
         rows[path.stem]=record
         if record['accepted']:
             assert verify_prior(path), path
+    native_paths={p.relative_to(ROOT).as_posix():read(p) for p in (RUN/'directional_mechanics').glob('*.json')}
     receipt_paths=list((RUN/'native_result_manifests').glob('*/EXECUTION.json'))
     executions=[read(p) for p in receipt_paths]
     assert {x['kind'] for x in executions}<={'LICENSED_SOURCE_SOLVE','INDEPENDENT_READ_ONLY_RST_REOPEN'}
@@ -85,14 +86,30 @@ def summarize_native():
     for f in RUN.glob('*/NATIVE_RESULTS.json'):
         for row in read(f)['observations']:
             reuse.update(row['direction_status'].values())
+            for axis in ('X','Y'):
+                path=row['native_compact'][axis]
+                if row['direction_status'][axis] in ('ACCEPTED','AUTHENTICATED_EXACT_REUSE','LOCAL_EXACT_REUSE'):
+                    assert path
+                    if path not in native_paths:
+                        native_paths[path]=verify_prior(ROOT/path)
+                    native=native_paths[path]
+                    assert native and native['accepted']
+                    identity=native['identity']
+                    assert (identity['geometry_array_sha256'],identity['direction'],identity['mesh_level'],identity['route'])==(
+                        row['sha256'],axis,row['mesh'],'scalar')
+                    assert row['E'+axis.lower()+'_MPa']==native['E_MPa']
             if not row['complete']:
                 assert row['joint_error'] is None and row['loss_by_cap']['0.1']==.1
                 continue
             error=mean(abs(row[d+'_MPa']/row['reference_'+d+'_MPa']-1) for d in ('Ex','Ey'))
             assert abs(error-row['joint_error'])<1e-12
-    return {'executions':dict(Counter(r['kind'] for r in executions)),
+    exec_counts=Counter(r['kind'] for r in executions)
+    assert len(process)==sum(exec_counts.values())
+    return {'executions':dict(exec_counts),
             'accepted_directions':sum(r['accepted'] for r in rows.values()),
             'new_directional_receipts':len(rows),
+            'unique_new_geometry_hashes':len({r['identity']['geometry_array_sha256'] for r in rows.values()}),
+            'new_direction_mesh_levels':dict(Counter(str(r['identity']['mesh_level']) for r in rows.values())),
             'execution_seconds':time,'logical_raw_bytes':use,
             'registered_submissions':dict(reuse)}
 

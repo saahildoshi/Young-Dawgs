@@ -120,14 +120,17 @@ def external(results):
 
 
 def mechanism(data,ablation):
-    f,axes=plt.subplots(1,2,figsize=(7.2,3.0),layout='constrained')
+    f,axes=plt.subplots(1,2,figsize=(7.2,4.2),layout='constrained',gridspec_kw={'width_ratios':[1.65,1]})
     ax,b=axes
-    choose=['ORIGINAL','RANGE_2','RANKED_FIBER','RANKED_VOID','COMBINED']
+    choose=['ORIGINAL','ORIGINAL_6','RETARGET','RANGE_1','RANGE_2','RANGE_3','RANGE_4',
+            'RANKED_FIBER','RANKED_VOID','COMBINED','COMBINED_6','C1_R1','C1_R1_6','C2_R1','C2_R1_6']
     values={r['arm']:r['strict_loss'] for r in ablation if r['field']=='F1_EXT_02'}
     loc=np.arange(len(choose))
-    ax.bar(loc,[values[n] for n in choose],color=COLORS)
-    ax.set(xticks=loc,xticklabels=['Original','Wider\nbounds','Ranked\nfiber','Ranked\nvoid','Combined'],
-           ylabel='Strict structural loss',title='Discovery ablations')
+    fills=[COLORS[1] if n=='RANKED_VOID' else COLORS[2] if n.startswith('COMBINED') else COLORS[0] for n in choose]
+    ax.barh(loc,[values[n] for n in choose],color=fills)
+    ax.set(yticks=loc,yticklabels=[n.replace('_',' ').title() for n in choose],
+           xlabel='Strict structural loss',title='F1 EXT 02 discovery ablations')
+    ax.invert_yaxis()
     for i,arm in enumerate(('ORIGINAL','RANKED_VOID')):
         pairs=sorted((r for r in data['active'] if r['field']=='F1_EXT_02' and r['arm']==arm),key=lambda r:r['mesh'])
         b.plot([r['mesh'] for r in pairs],[r['error']*100 for r in pairs],'o-',color=COLORS[i],
@@ -197,32 +200,86 @@ def spatial():
     export(f,PAPER/'supplementary/figures/fixed_pixel_mechanics.pdf')
 
 
+def conditional(summary):
+    f,axes=plt.subplots(1,3,figsize=(7.1,2.55),layout='constrained')
+    cases=summary['fixed']
+    pair=next((row for row in summary['fixed_pairs'] if row['complete_delta'] is not None),None)
+    if pair:
+        for axis,arm,name,letter in zip(axes[:2],('FIXED_NEUTRAL','FIXED_RANKED_GATED'),
+                                       ('Neutral pore map','Ranked pore map'),'ab',strict=True):
+            row=next(r for r in cases if (r['field'],r['seed'],r['arm'])==(pair['field'],pair['seed'],arm))
+            image(axis,np.load(ROOT/row['array'],allow_pickle=False),name,F1,letter)
+    else:
+        for ax in axes[:2]:
+            ax.text(.5,.5,'No accepted native pair',ha='center',va='center',transform=ax.transAxes)
+            ax.set_axis_off()
+    panel=axes[2]
+    strain=next((p for p in summary['strain_pairs'] if p['complete_delta'] is not None),None)
+    if strain:
+        stress=next(p for p in summary['mechanism_pairs'] if (p['field'],p['seed'])==(strain['field'],strain['seed']))
+        for i,(name,key) in enumerate((('Neutral','original_error'),('Ranked','active_error'))):
+            panel.plot([0,1],[100*p[key] for p in (stress,strain)],'-o',color=COLORS[i],label=name)
+        panel.set(xticks=[0,1],xticklabels=['Plane stress','Plane strain'],ylabel='Joint error (%)',ylim=(0,None))
+        panel.legend(frameon=False,fontsize=7)
+    else:
+        panel.text(.5,.5,'Plane-strain pair unavailable',ha='center',va='center',fontsize=8,transform=panel.transAxes)
+        panel.set_axis_off()
+    label(panel,'c')
+    export(f,PAPER/'supplementary/figures/conditional_checks.pdf')
+
+
 def provenance():
-    files={1:'v0.8.1 study design schematic',2:str(RECALC.relative_to(ROOT)),4:str(RECALC.relative_to(ROOT)),
-           6:'v0.7.8 FIELD_COMPARISONS.csv and v0.8.1 extended mechanical records',
-           7:'v0.7.9 all ablation arms and native discovery results',
-           9:'v0.8.1 measurement summary, field manifest, frozen baseline and fixed-fiber arrays'}
+    def relative(path):
+        return path.relative_to(ROOT).as_posix()
+
+    ext=relative(campaign(8)/'reproducibility/tables/FIELD_COMPARISONS.csv')
+    calc=relative(RECALC)
+    figures={
+        '1':[('a',relative(RUN/'protocol/REGISTRATION.json'),'Design schematic','C01')],
+        '4':[(p,calc,selection,'C06 C07 C08') for p,selection in zip('abc',(
+            'Every assigned v0.7.5 H1 code-revision pair',
+            'Every assigned v0.7.6 pair by target threshold',
+            'Every assigned v0.7.7 pair by loading task'),strict=True)],
+        '6':[('a',ext,'All four historical external structural means','C09 C10'),
+             ('b',ext+' | '+relative(RUN/'tables/EXTENDED_CALIBRATION.csv'),
+              'All original external means and registered extended same-reference responses','C09 C10 C19')],
+        '7':[('a',relative(RUN/'statistical_reanalysis/ABLATION_ALL_ARMS.csv'),'All 15 ablation arms for F1_EXT_02','C11'),
+             ('b',calc,'Historical F1_EXT_02 seed 11000 matched mesh pair','C12')],
+    }
     old=list(csv.DictReader((HIST/'FIGURE_PROVENANCE.csv').open(encoding='utf-8')))
-    rows=[]
-    for line in old:
-        key=line['figure']
-        if key in ('3','5','8'):
-            rows.append(line)
-    for n,src in files.items():
-        path=OUT/f'fig{n}.pdf'
-        rows.append({'figure':str(n),'panel':'all','source_experiment':'v0.8.1 revised evidence','source_data':src,
-                     'source_geometry_or_native_identity':'First registered example and complete registered results as stated in caption',
-                     'analysis':'scripts/v081_results.py','plotting':'scripts/v081_figures.py',
-                     'selection':'Registered seed or all outcomes','selection_timing':'Source records frozen before rendering',
-                     'output_sha256':sha256(path.read_bytes()).hexdigest(),'claims':{1:'C01',2:'C02',4:'C06 C07 C08',6:'C09 C10 C19',7:'C11 C12',9:'C18 C20 C21'}[n]})
-    path=PAPER/'supplementary/figures/fixed_pixel_mechanics.pdf'
-    rows.append({'figure':'S1','panel':'all','source_experiment':'v0.7.9 discovery numerical fields',
-        'source_data':'experiments/pipeline_v0.7.9/run_001/mesh_verification/fixed_pixel_regions',
-        'source_geometry_or_native_identity':'F1_EXT_02 reference and paired 11000 realization, H2 Y',
-        'analysis':'Historical fixed-pixel diagnostics','plotting':'scripts/v081_figures.py',
-        'selection':'Original historical spatial output subset','selection_timing':'Archived before v0.8.1',
-        'output_sha256':sha256(path.read_bytes()).hexdigest(),'claims':'C12 C16'})
-    rows.sort(key=lambda r:(r['figure']=='S1', int(r['figure']) if r['figure']!='S1' else 0,r['panel']))
+    rows=[r for r in old if r['figure'] in ('3','5','8')]
+    figures['2']=[(r['panel'],r['source_data'],r['source_geometry_or_native_identity'],'C02')
+                  for r in old if r['figure']=='2']
+    ref=read(COHORT)['sampled_fields']['F1_EXT_02']
+    direct=[]
+    for stage in ('external_reconstruction_baseline','visible_exchange_baseline'):
+        manifest=RUN/stage/'GEOMETRY.json'
+        sample=next(r for r in read(manifest)['observations'] if r['field']=='F1_EXT_02')
+        direct.append((relative(manifest),sample['array']+' [sha256='+sample['sha256']+']'))
+    figures['9']=[('a',relative(COHORT),ref['categorical_array_path']+' [sha256='+ref['categorical_array_sha256']+']','C18'),
+                  ('b',*direct[0],'C18'),('c',*direct[1],'C18'),
+                  ('d',relative(RUN/'manuscript_figures/BASELINE.csv'),'All registered held-out external exchange structures','C18'),
+                  ('e',relative(RUN/'manuscript_figures/MECHANISM_PAIRS.csv'),'All registered archived seed pairs','C20'),
+                  ('f',relative(RUN/'tables/COUNTERFACTUALS.csv'),'First admitted fixed-fiber native pair','C21')]
+    old_spatial=campaign(9)/'mesh_verification/fixed_pixel_regions'
+    figures['S1']=[(phase+'-'+name.lower(),relative(old_spatial/f'{name}_2_Y.npz'),
+                    f'F1_EXT_02 {name} H2 Y spatial fixed-pixel aggregation','C12 C16')
+                   for phase in ('matrix','fiber') for name in ('REF','ORIGINAL','RANKED_VOID')]
+    figures['S2']=[(p,relative(RUN/'tables/COUNTERFACTUALS.csv'),arm+' on the first admitted fixed anchor','C21')
+                   for p,arm in (('a','Fixed neutral'),('b','Fixed ranked'))]
+    figures['S2'].append(('c',relative(RUN/'tables/CONSTITUTIVE_SENSITIVITY.csv'),
+                          'F1_EXT_02 seed 11000, paired with its same-formulation reference','C23'))
+    spatial_names={'S1':'fixed_pixel_mechanics.pdf','S2':'conditional_checks.pdf'}
+    for number,panels in figures.items():
+        path=PAPER/'supplementary/figures'/spatial_names[number] if number in spatial_names else OUT/f'fig{number}.pdf'
+        digest=sha256(path.read_bytes()).hexdigest()
+        for panel,source,identity,claims in panels:
+            rows.append({'figure':number,'panel':panel,'source_experiment':'Revised evidence or archived observations',
+                         'source_data':source,'source_geometry_or_native_identity':identity,
+                         'analysis':'scripts/v081_results.py','plotting':'scripts/v081_figures.py',
+                         'selection':'Registered seed subset or all listed outcomes',
+                         'selection_timing':'Source cohort fixed before rendering','output_sha256':digest,'claims':claims})
+    rows.sort(key=lambda r:(r['figure'].startswith('S'),int(r['figure'].lstrip('S')),r['panel']))
     with (PAPER/'FIGURE_PROVENANCE.csv').open('w',encoding='utf-8',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
         writer.writeheader()
@@ -241,6 +298,7 @@ def run():
     mechanism(original['v079'],audit['ABLATION_ALL_ARMS'])
     new_experiments(summary)
     spatial()
+    conditional(summary)
     provenance()
 
 

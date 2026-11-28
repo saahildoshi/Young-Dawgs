@@ -6,7 +6,7 @@
 \renewcommand{\thefigure}{S\arabic{figure}}
 \title{Supplementary information\\[4pt]\large Large Language Models for Stochastic Microstructure Reconstruction}
 \author{Supervisor review draft}
-\date{27 November 2026}
+\date{28 November 2026}
 \begin{document}
 \maketitle
 \makeatletter
@@ -75,10 +75,14 @@ The original range, broadened controls, ranked fibers, ranked voids, and combine
 The candidate descriptor inventory augments composition and the visible structural metrics with finite spatial terms. A small fixed ridge penalty and train-only weighted scaling are used to predict signed directional response residuals. The grouped validation omits a whole scan group. The discovery dataset uses source identity and separate phases, with distinct possible overlaps in chemistry or physical specimens left unresolved. The all-discovery model coefficients and applicability ranges are frozen before prospective microscopy was opened. Independent recomputation by augmented least squares reproduces the recorded fold scores. In the prospective conditions, either the learned objective or its fallback selected the same configuration as the standard comparison within each representation. This is an observed decision comparison.
 
 \section{Numerical sensitivity and spatial output}
-F1\_EXT\_02 active discovery errors are 1.501\% versus 0.818\% at H2, and 1.309\% versus 0.740\% at H3. F1\_EXT\_04 provides an H2-only comparison. The prospective H2/H3 check used the shared selected array with different mesh density and same-level reference moduli. The magnitude of one reconstruction error changed by 0.478 points. Native source calculations retain signed force and energy and reported phase stress statistics. These metrics diagnose the observed pixel model. Local mesh sensitivity and image annotation uncertainty preclude inferences about physical damage.
+For the historical F1\_EXT\_02 discovery pair, neutral and active errors are 1.501\% and 0.818\% at H2, and 1.309\% and 0.740\% at H3. The historical F1\_EXT\_04 pair was originally evaluated at H2. The separate low-void prospective H2/H3 check used the shared selected array with different mesh density and same-level reference moduli. The magnitude of that reconstruction error changed by 0.478 points. Native source calculations retain signed force and energy and reported phase stress statistics. These metrics diagnose the observed pixel model. Local mesh sensitivity and image annotation uncertainty preclude inferences about physical damage.
 
 \begin{figure}[tbp]\centering\includegraphics[width=.95\linewidth]{supplementary/figures/fixed_pixel_mechanics.pdf}
-\caption{Fixed-pixel phase stress and energy for F1\_EXT\_02 at H2. Native element outputs are aggregated on the original pixel frame. The comparison is a paired discovery diagnostic.}
+\caption{Fixed-pixel phase stress and energy for F1\_EXT\_02 at H2 in Y loading. The top row integrates element-equivalent stress over the matrix area of each source pixel. The bottom row gives the share of each pixel's total elastic energy carried by fiber elements, with empty-energy pixels displayed as zero. These are paired discovery diagnostics on the original pixel frame.}
+\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=.97\linewidth]{supplementary/figures/conditional_checks.pdf}
+\caption{Conditional controls on the influence of pore placement and model assumption. The two maps compare matrix--void layouts at exactly identical fiber pixels on one topology-qualified anchor. The right panel, where accepted, uses a separate whole-algorithm seed pair and its correspondingly modeled same-mesh reference. The source audit left prospective independent porous validation on hold.}
 \end{figure}
 
 \section{Failed attempts, deviations and unavailable evidence}

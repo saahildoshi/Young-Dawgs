@@ -2,16 +2,18 @@
 from hashlib import sha256
 
 import numpy as np
+from scipy.stats import wasserstein_distance
 
 from metamaterial_eval.composites.microscopy import SCALES, VISIBLE
 from scripts.v078_cohort import PLAN as PRIOR_DRAW, archive_positions
 from scripts.v078_sources import INVENTORY
-from scripts.v078_structure import VISIBLE_SCALES, WITHHELD_SCALES
+from scripts.v078_structure import VISIBLE_SCALES, WITHHELD_SCALES, distributions
 from scripts.v079_descriptors import DEFINITIONS, ENHANCED_SCALES, MECHANICAL_SCALES
 from scripts.v079_descriptors import WITHHELD_SCALES as NOVEL_WITHHELD
 from scripts.v079_discovery import csv_write
 from scripts.v080_recalculate import ROOT, campaign, read, table
-from scripts.v081_native import RUN
+from scripts.v081_baseline import references
+from scripts.v081_native import PLAN, RUN
 from scripts.v081_results import paired, records
 
 
@@ -112,6 +114,8 @@ def add_native(stage, geometries, *, fixed=False):
         entry={k:v for k,v in geo.items() if k not in ('array','candidates','attempt_failures')}
         entry.update(composition=composition,failures=failure,Ex_MPa=result.get('Ex_MPa'),Ey_MPa=result.get('Ey_MPa'),
                      joint_error=result.get('joint_error'),direction_status=result.get('direction_status'),
+                     joint_hit_1=result.get('joint_hit_1'),joint_hit_2=result.get('joint_hit_2'),
+                     failure_aware_mechanical_loss=result.get('loss_by_cap'),
                      native_status=('REGISTERED' if key in outcomes else 'NOT_ASSIGNED'))
         if fixed:
             digest=lambda phase: sha256((a==phase).tobytes()).hexdigest() if a is not None else None
@@ -122,12 +126,32 @@ def add_native(stage, geometries, *, fixed=False):
 
 
 def outcomes():
+    reference=references()
+    target_distributions={field:distributions(a) for field,a in reference.items()}
     for stage in ('visible_exchange_baseline','external_reconstruction_baseline'):
-        rows=add_native(stage,records(stage,'GEOMETRY.json'))
-        objective=('Registered visible morphology; feasibility first' if stage.startswith('visible')
+        geometry=records(stage,'GEOMETRY.json')
+        rows=add_native(stage,geometry)
+        common_information=stage.startswith('visible')
+        objective=('Registered visible morphology; feasibility first' if common_information
                    else 'Finite multiscale pair-count loss; supplemental terminal visible morphology')
-        for row in rows:
+        for row,geo in zip(rows,geometry,strict=True):
             row['objective']=objective
+            candidates=geo['candidates']
+            row['complete_layout_starts']=len(candidates)
+            row['full_visible_evaluations']=(sum(r['visible_evaluations'] for r in candidates)
+                                             if common_information else len(candidates))
+            row['incremental_pair_count_updates']=(0 if common_information else len(candidates)*
+                                                   sum(read(PLAN)['baseline']['sweeps_per_level']))
+            row['accepted_exchanges']=(sum(r['eligible_proposals'] for r in candidates) if common_information else
+                                        sum(sum(r['accepted_swaps']) for r in candidates))
+            array=np.load(ROOT/geo['array'],allow_pickle=False)
+            if row['field']=='P3':
+                array=(array==5).astype(np.uint8)
+            d=distributions(array)
+            target=target_distributions[row['field']]
+            for key in target:
+                row['distribution_W1_'+key]=(wasserstein_distance(d[key],target[key])
+                                            if d[key] and target[key] else None)
         csv_write(OUT/(stage.upper()+'.csv'),rows)
     prior=table(campaign(8)/'reproducibility/tables/HELDOUT_STRUCTURAL_OUTCOMES.csv')
     ext_lookup={(r['field'],int(r['seed'])):r for r in prior if r['condition']=='B_EXTENDED'}
