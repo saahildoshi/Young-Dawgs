@@ -1,0 +1,89 @@
+{
+  "discrete": {
+    "annealer_multiplier": "side^2/128",
+    "development_seeds": [
+      12100,
+      12101
+    ],
+    "fields": [
+      "P3",
+      "F1",
+      "F1_EXT_01",
+      "F1_EXT_02",
+      "F1_EXT_03",
+      "F1_EXT_04"
+    ],
+    "heldout_seeds": [
+      12200,
+      12201,
+      12202,
+      12203
+    ],
+    "initialization": "random exact target counts at coarse level, nearest expansion and uniformly randomized exact count correction; target descriptor vectors only",
+    "lags": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "levels": [
+      4,
+      2,
+      1
+    ],
+    "mechanical_fields": [
+      "F1_EXT_02",
+      "F1_EXT_04"
+    ],
+    "normalization": "side*(side-lag) pairs, both axes. Mean over all registered channels and 10 axis-lag entries.",
+    "outer_candidates": 3,
+    "phase_channels": {
+      "F1_native": [
+        0,
+        1,
+        2
+      ],
+      "P3_native": [
+        1,
+        5
+      ]
+    },
+    "primary_native_seed": 12200,
+    "style": "Yeong\u2013Torquato-inspired nonperiodic multiscale phase-preserving exchange annealing, researcher implementation",
+    "sweeps_per_level": [
+      8000,
+      12000,
+      20000
+    ],
+    "target": "Full reference at lags s*h on its 256 grid, with s=4,2,1; no downsampled raster",
+    "temperatures": [
+      [
+        0.03,
+        0.001
+      ],
+      [
+        0.01,
+        0.0003
+      ],
+      [
+        0.003,
+        5e-05
+      ]
+    ],
+    "visible_loss": "phase-specific axis correlations + registered visible component metrics for frozen terminal selection; no withheld features; finite windows",
+    "weight": "inverse max(quota_fraction, .02)^2"
+  },
+  "projection": {
+    "cost": "raw score[p]-raw score[q]",
+    "order": [
+      "cost",
+      "row-major pixel index",
+      "donor phase",
+      "receiver phase"
+    ],
+    "scope": "Direct from initial argmax surplus pixels to initially deficit phases. Optimum for two phases only.",
+    "sha256": "f40ce03679809dc123907999dd7532459d23297d000711559eb792c6f0b4e38a",
+    "source": "scripts/v082_projection.py"
+  }
+}
