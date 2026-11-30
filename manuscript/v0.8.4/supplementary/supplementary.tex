@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{graphicx,amsmath,booktabs,tabularx,xcolor,longtable,float,placeins}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplementary information\\[4pt]\large Large Language Models for Stochastic Microstructure Reconstruction}
+\author{Supervisor review draft}
+\date{v0.8.4, 30 November 2026}
+\begin{document}
+\maketitle
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.75em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.75em}{3.1em}}
+\makeatother
+\tableofcontents
+
+Section~\ref{sec:crosswalk} maps each study to its archived experiment. Section~\ref{sec:correction} records the endpoint amendment, categorical gate, and solver evidence. Section~\ref{sec:complete-tables} gives the complete assigned-slot tables for the mechanism and prospective comparisons.
+
+\section{Source microscopy and identity}
+P3 comes from the Safdar augmented SEM dataset \cite{safdar2025,safdarpaper}. The project crop preserves the supplied horizontal reflection at native sampling. The morphology-selected crop represents dispersed reinforcement-like features within a restricted field. Native labels 1 and 5 are kept throughout. Label 5 supports provisional computational semantics. Parent-image labels, original source mappings and physical calibration are unresolved. The project retains the historical crop, annotation, transformation record and exact hash.
+
+F1 comes from the Fernhout archive \cite{fernhout2023}. The Dataset I development field contains 34,585 matrix pixels, 29,668 fiber-section pixels and 1,283 void pixels. The original and prepared images are paired with researcher-audited source masks. Fiber instances approximate circles and void segmentation is threshold-based. Four earlier external fields are distinct archive filename scan groups. Two new fields selected after method freeze share group \texttt{2\_3\_3\_R}. They contain 0 and 20 annotated void pixels. The later screen found no remaining eligible unused porous scan group in this archive. Retained data distinguish archive, tile, physical specimen, and acquisition metadata, including explicit nulls. No independent physical specimen identities were authenticated.
+
+\section{Generative representations}
+The historical code pilot passed prepared microscopy images and phase definitions to independent ordinary ChatGPT conversations. Descriptor-informed prompts included prescribed geometry numbers. Supplied quantitative feedback was based on development-seed observations. Outputs used the frozen discrete label contract and separate stochastic seed sets. F1 counts preserve an explicit void label. P3 controls include anisotropic particle shape and placement, with later exact-count corrections. F1 controls include spreading of transverse sections, placement organization, candidate rejection, and void organization. The development and held-out arrays remain linked to the generator source and relevant parameter manifests.
+
+The final hybrid uses researcher integration of an idea present in captured code. For an enabled branch, area budgets are assigned to void components and pixel placement is ranked by a finite elliptical function. The fiber algorithm is inherited. For a neutral branch, the original generator is invoked with the same parameter set and random seed. Eight qualification outputs passed pixel-exact neutral replay. Active ranked void passed all forty-eight fresh qualification cases. The more restrictive ranked fiber option is not part of the final hybrid because it failed in three dense discovery fields.
+
+\section{Structural metrics and boundaries}
+A feature's scaled absolute error is $|g-t|/s$, with $s$ fixed in the historical descriptor definition, and groups are averaged equally unless their preregistered objective supplies separate weights. Connected-component geometry reports equivalent diameter $2\sqrt{A/\pi}$, aspect defined from region moments, and displacement to the nearest other eligible centroid. Finite-lag pair terms average products of phase indicators over pairs with both endpoints in the array. The evaluation excludes periodic wrap and uses the phase and directional conventions fixed per experiment. Hamming diversity is the fraction of different labels among realizations, with a separate equivalence-aware check where registered. Boundary-intersecting objects are treated according to the registered complete-region definition rather than silently closed at the edge.
+
+Later F1 terms include a directional solid-section lower quantile, matrix clearance, fiber--void proximity and finite block heterogeneity. Their definitions, scales and fixture tests accompany the evidence. New withheld groups include longer-lag pair terms, censored void chord terms, and block statistics not used in calibration. Binary hole and solid topology checks are separate from descriptor losses. Reference field bounds govern morphology feasibility. A failed generator or mechanically incomplete outcome remains identifiable in the logical slot table.
+
+\section{LLM conditions and conversation controls}
+The original image-only, image-plus-descriptor and structural-feedback conditions share the native label contract. Examples of intervention content are developmental phase fractions, size/shape or correlation targets, and the corresponding observed residuals. The mechanics experiments compare measured simulation values against control packets with the same registered scientific opportunities. The later experiments constrain output to a catalog choice. Mechanical observations are development-only and held-out values are reserved for scoring.
+
+The frozen capture inventory provides exact prompts, recorded responses, chronological interface observations, executable code or selected configuration, and observed interface settings. Researchers did not substitute newly authored code for captured trials. Final public release of prompt and response text awaits rights and privacy review. Exact conversational identity, assigned arm, source and response hashes remain in the private audit. The v0.7.4 control NF\_01 has an extra nonscientific URL turn. For the F1 catalog, capture records document five registered decision turns per conversation, continuation under the original identity, and the actual feedback delivered. The frozen assignment and held-out evaluation records link each decision trajectory to its analysis.
+
+\section{Mechanical model and native verification}
+P3 labels 1/5 and F1 labels 0/1 map to two solids with illustrative moduli 1000 and 10000 MPa and Poisson ratio 0.30. F1 label 2 contributes no elements. PLANE182 elements with small-strain plane stress fill the structured normalized domain. Adjacent solids use shared nodes. Equivalent boundary constraints rotate for X/Y evaluation. Area for nominal stress is the full computational envelope. Meshing changes the elements per pixel while keeping the original phase pixels. H1, H2 and H3 use one, four and sixteen elements per source pixel, respectively, where those levels are compared.
+
+The full-curve controls use five solved compressive checkpoints spanning 0.1--0.5\% strain. Native acceptance uses phase and boundary inventories, displacement controls, force balance, elastic energy, and independent reopening. Slope estimates are recalculated from the stored strain and nominal stress. A scalar route is used after checking it against the respective full curve route. The earlier v0.7.1 P3 baseline recalculated from five points is 1693.29 MPa. Older native ANSYS result files (RSTs) for selected early campaigns are no longer present at their recorded paths, while compact checkpoint evidence remains. The reason for the absence is unresolved. The v0.7.7--9 accepted native records were freshly authenticated from their expected local RST, database and reopened field hashes. These are archival checks of existing solves.
+
+\section{Historical feedback effects and sensitivity}
+The table shows the independently recomputed effects. Positive values favor informative feedback. The pair is the unit of each contrast. The cap and refinement rows reuse the same six assigned P3 pairs. Each catalog summary combines two tasks within its own design. No pooled effect is reported across experiments.
+
+\begin{table}[tbp]\centering\caption{Historical randomized contrasts.}\label{tab:historical-matched}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Study or sensitivity & Pairs & Effect (pp) & Exact two-sided $p$\\
+\midrule
+P3 code revision, 5\% cap & 6 & 0.569 & 0.43750\\
+P3 code revision, 10\% cap & 6 & $-0.187$ & 0.84375\\
+P3 code revision, 20\% cap & 6 & $-1.854$ & 0.84375\\
+Fixed refinement subset, H1 & 6 & $-0.455$ & 0.84375\\
+Fixed refinement subset, H2 & 6 & $-0.897$ & 0.56250\\
+P3 catalog, assigned & 12 & 0.059 & 0.65625\\
+F1 catalog, T1 & 6 & $-0.206$ & 0.25000\\
+F1 catalog, T2 & 6 & 0.027 & 0.21875\\
+F1 catalog, assigned across tasks & 12 & $-0.090$ & 0.23193\\
+\bottomrule
+\end{tabular}\end{table}
+The P3 code-revision H1 denominator is 144, of which 126 completed. The fixed refinement subset has 72 slots at each of H1 and H2, with 63 complete at each mesh level. The registered 10\% cap clips accepted errors and assigns that loss to missing outcomes, whose apparent moduli remain undefined. The accepted-only descriptive v0.7.4 analysis follows a distinct scoring convention. Omitting NF\_01 reverses the direction of the accepted-only improvement contrast.
+
+\section{Conventional optimization policies}
+The P3 catalog uses two logical development queries and F1 uses four. Random search is seeded and excludes an already evaluated candidate under its registered rule. The model-based approach uses a fixed squared-exponential Gaussian-process acquisition with signed tasks mapped to capped losses. The F1 physics comparator combines inexpensive shape and organization features with the known illustrative phase contrast. All comparisons preserve common starts under their relevant catalog protocol. Mechanically identical configurations across policies point to shared stored outcomes. The full catalogs, selected IDs and reported acquisition budgets are stored with the private evidence.
+
+\section{External-field reconstruction}
+Four previously unused F1 archive groups were sampled for the initial external exercise. A transfers the original generator, B is matched conventional calibration, C is selected genuine LLM adaptation and B extended is expanded conventional search. The registered strict structural discrepancies are dimensionless.
+
+The main paper gives the field totals. See the disaggregated trajectory scores in Section~\ref{supp:ablations}.
+The leave-one-field-out sensitivity that excludes the strongest field gives a mean B-minus-C contrast of $-0.039$. The generated mechanics cohort used 64 declared slots, with 63 complete. The sole joint 2\% match belongs to original transfer. The incomplete adaptation slot remains in the capped loss denominator. Extended calibration had zero mechanical slots in that campaign. The later H2 follow-up used ten slots in total, four on field 02 and two each on fields 01, 03 and 04. Further analysis of structural/mechanical rank association uses field grouping and shared geometry identity, so the observations cannot represent independent material specimens.
+
+\section{Mechanism ablations}
+The original range, broadened controls, ranked fibers, ranked voids, and combined placement were compared on registered discovery partitions. Equal outer-loop ceilings provide one effort control. The selected combination and original also had similar observed center-proposal counts. Their replays retained the algorithm and actual stochastic arrays. The program changes candidate construction and random consumption. Disabling the active change retains neutral replay. F1\_EXT\_02 is the discovery field for the mechanism. It was never part of the prospective test. The compact outcome records preserve packing failures so that the effective design domain can be reviewed.
+
+\section{Mechanically informed descriptor model}
+The candidate descriptor inventory augments composition and the visible structural metrics with finite spatial terms. A small fixed ridge penalty and train-only weighted scaling are used to predict signed directional response residuals. The grouped validation omits a whole scan group. The discovery dataset uses source identity and separate phases, with distinct possible overlaps in chemistry or physical specimens left unresolved. The all-discovery model coefficients and applicability ranges are frozen before prospective microscopy was opened. Independent recomputation by augmented least squares reproduces the recorded fold scores. In the prospective conditions, either the learned objective or its fallback selected the same configuration as the standard comparison within each representation. This is an observed decision comparison.
+
+\section{Numerical sensitivity and spatial output}
+For the historical F1\_EXT\_02 discovery pair, neutral and active errors are 1.501\% and 0.818\% at H2, and 1.309\% and 0.740\% at H3. The historical F1\_EXT\_04 pair was originally evaluated at H2. The separate low-void prospective H2/H3 check used the shared selected array with different mesh density and same-level reference moduli. The magnitude of that reconstruction error changed by 0.478 points. Figure~\ref{fig:stress_tiles} displays the fixed-frame integrations. Native source calculations retain signed force and energy and reported phase stress statistics. These metrics diagnose the observed pixel model. Local mesh sensitivity and image annotation uncertainty preclude inferences about physical damage.
+
+\begin{figure}[tbp]\centering\includegraphics[width=.95\linewidth]{supplementary/figures/fixed_pixel_mechanics.pdf}
+\caption{Fixed-pixel phase stress and energy for F1\_EXT\_02 at H2 in Y loading. The top row sums matrix element-equivalent stress divided by nominal stress, weighted by element area, in each $16\times16$ source-pixel block, without division by block area. The bottom row gives the share of each block's total elastic energy carried by fiber elements, with blocks of zero total energy displayed as zero. These are paired discovery diagnostics on the original pixel frame, yielding 16 blocks per side.}\label{fig:stress_tiles}
+\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=.97\linewidth]{supplementary/figures/conditional_checks.pdf}
+\caption{Conditional controls on the influence of pore placement and model assumption. The two maps compare matrix--void layouts at exactly identical fiber pixels on F1\_EXT\_02 at seed 12400 in panels (a)--(b). Panel (c) uses the separate F1\_EXT\_02 whole-generator pair at seed 11000 and its same-mesh reference under each constitutive setting. The source audit left prospective independent porous validation on hold.}
+\end{figure}
+
+\section{Failed attempts, deviations, and unavailable evidence}
+Retained failure types include code audit or execution failures, generation budget exhaustion, no qualified design at the target gate, and an incomplete X readback. One low-void prospective field shared a seed-11509 generation failure across three logical structural methods. Its final registered mechanical seed was different and complete. Source availability, code failure, mechanical failure and logical slot reuse have distinct dispositions in the data. No failed cases were replaced.
+
+\section{Reproducibility and staged data}
+Tier 1 uses compact data and independent scripts to regenerate the result calculations and figures, and then builds both PDFs. Tier 2 uses archived geometry source, seed and reference masks to check replay and descriptor values. Tier 3 uses licensed ANSYS 2024 R1, the exact model and material policies, new native execution where independently undertaken, and comparable source and readback validation. The archived audit verifies existing native receipts and hashes where the artifacts are available. Matching an input deck or regenerating its mesh establishes input identity. Native response evidence requires the solve and independent result reopening. The associated evidence and README distinguish executed tasks, unavailable archived dependencies and work that remains pending. RSTs, unredacted chat metadata, local paths and private artifacts are excluded from the proposed public bundle.
+\input{supplementary/protocol_specification}
+\input{supplementary/exact_conventions}
+\input{supplementary/generated/v082_results}
+\input{supplementary/v083_specification}
+\input{supplementary/generated/v083_results}
+\FloatBarrier
+\raggedright
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
